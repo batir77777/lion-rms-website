@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "description": "Standing authorisation for unattended publication. Inactive. Activation needs the director's written decision, four supervised items and a date no more than 90 days ahead. Changing this file needs the human approval step.",
+  "categories": {
+    "news-brief": {
+      "active": false,
+      "activatedOn": null,
+      "expiresOn": null,
+      "requiredSupervisedItems": 4,
+      "supervisedItems": [],
+      "maxDays": 90
+    }
+  }
+}

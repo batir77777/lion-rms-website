@@ -1,0 +1,253 @@
+name: Editorial gate
+
+# The single required check for pull requests into main is the job named "gate".
+#
+# SECURITY MODEL
+# * Triggered by pull_request_target, so this workflow file and every script under
+#   .github/gate always come from the BASE branch. A pull request cannot edit the
+#   rules that judge it.
+# * The policy job only READS the pull request through git. It never executes it.
+# * The build job does execute the pull request's own build, but with a read-only
+#   token, no secrets, no cache write and no credentials left in the checkout.
+# * Forks are never eligible.
+# * Whatever the outcome, nothing here merges or deploys. Publication is a separate,
+#   deliberate act: the director's approval in the "publish-approval" environment,
+#   or (only once activated) a standing authorisation recorded in
+#   .github/standing-authorisation.json.
+# Emergency stop: set the repository variable PUBLISHING_PAUSED to true.
+
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review, edited]
+
+permissions: {}
+
+concurrency:
+  group: editorial-gate-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  policy:
+    name: policy
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      kind: ${{ steps.gate.outputs.kind }}
+      needs_approval: ${{ steps.gate.outputs.needs_approval }}
+      editorial: ${{ steps.gate.outputs.editorial }}
+      file: ${{ steps.gate.outputs.file }}
+      policy_report: ${{ steps.gate.outputs.policy_report }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Fetch the pull request head (read only, never executed)
+        run: git fetch --no-tags origin "+refs/pull/${{ github.event.pull_request.number }}/head:refs/remotes/pr/head"
+      - name: Policy checks
+        id: gate
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          PUBLISHING_PAUSED: ${{ vars.PUBLISHING_PAUSED }}
+          FROM_FORK: ${{ github.event.pull_request.head.repo.full_name != github.repository }}
+        run: node .github/gate/cli.mjs policy
+
+  sources:
+    name: sources
+    needs: policy
+    if: needs.policy.outputs.editorial == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      sources_report: ${{ steps.src.outputs.sources_report }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: git fetch --no-tags origin "+refs/pull/${{ github.event.pull_request.number }}/head:refs/remotes/pr/head"
+      - name: Resolve every cited source
+        id: src
+        shell: bash
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          KIND: ${{ needs.policy.outputs.kind }}
+          FILE: ${{ needs.policy.outputs.file }}
+        run: node .github/gate/cli.mjs sources
+
+  # Builds the BASE branch once per base commit and caches two small facts about
+  # it: its sitemap URLs and which tests already fail. Only trusted code runs here.
+  base-facts:
+    name: base-facts
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      day: ${{ steps.day.outputs.day }}
+    steps:
+      - id: day
+        run: echo "day=$(date -u +%F)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+      - id: cache
+        uses: actions/cache@v4
+        with:
+          path: base-facts
+          key: gate-base-facts-v2-${{ github.event.pull_request.base.sha }}-${{ steps.day.outputs.day }}
+      - uses: actions/setup-node@v4
+        if: steps.cache.outputs.cache-hit != 'true'
+        with:
+          node-version: 22
+      - name: Build the base branch and record its sitemap and failing tests
+        if: steps.cache.outputs.cache-hit != 'true'
+        shell: bash
+        run: |
+          npm ci
+          npm run build
+          mkdir -p base-facts
+          node .github/gate/cli.mjs sitemap . > base-facts/urls.txt
+          node --import tsx --test --test-reporter=tap tests/*.test.mjs > base-facts/tap.txt 2>&1 || true
+          node .github/gate/cli.mjs tap base-facts/tap.txt > base-facts/tests.json
+          rm base-facts/tap.txt
+          npm run content:audit > base-facts/audit.txt 2>&1 || true
+
+  build:
+    name: build
+    needs: [policy, base-facts]
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      build_report: ${{ steps.compare.outputs.build_report }}
+    steps:
+      - name: Trusted base checkout (gate scripts live here)
+        uses: actions/checkout@v4
+        with:
+          path: base
+          persist-credentials: false
+      - name: Restore the base facts (read only)
+        uses: actions/cache/restore@v4
+        with:
+          path: base-facts
+          key: gate-base-facts-v2-${{ github.event.pull_request.base.sha }}-${{ needs.base-facts.outputs.day }}
+          fail-on-cache-miss: true
+      - name: Pull request checkout (untrusted)
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: head
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install and build the pull request
+        working-directory: head
+        run: |
+          npm ci
+          npm run build
+      - name: Content audit (warnings count as failures; only new issues are judged here)
+        working-directory: head
+        shell: bash
+        run: npm run content:audit > "$GITHUB_WORKSPACE/head-audit.txt" 2>&1 || true
+      - name: Run the full test suite
+        working-directory: head
+        shell: bash
+        run: node --import tsx --test --test-reporter=tap tests/*.test.mjs > "$GITHUB_WORKSPACE/head-tap.txt" 2>&1 || true
+      - name: Compare with the base branch
+        id: compare
+        working-directory: base
+        shell: bash
+        run: |
+          node .github/gate/cli.mjs sitemap "$GITHUB_WORKSPACE/head" > "$GITHUB_WORKSPACE/head-urls.txt"
+          node .github/gate/cli.mjs tap "$GITHUB_WORKSPACE/head-tap.txt" > "$GITHUB_WORKSPACE/head-tests.json"
+          node .github/gate/cli.mjs compare \
+            --kind "${{ needs.policy.outputs.kind }}" \
+            --base-urls "$GITHUB_WORKSPACE/base-facts/urls.txt" \
+            --head-urls "$GITHUB_WORKSPACE/head-urls.txt" \
+            --base-tests "$GITHUB_WORKSPACE/base-facts/tests.json" \
+            --head-tests "$GITHUB_WORKSPACE/head-tests.json" \
+            --base-audit "$GITHUB_WORKSPACE/base-facts/audit.txt" \
+            --head-audit "$GITHUB_WORKSPACE/head-audit.txt" \
+            --head-dir "$GITHUB_WORKSPACE/head"
+
+  # The human step. The "publish-approval" environment must exist with the director
+  # as the only required reviewer and "Prevent self-review" OFF. If the environment
+  # is missing, GitHub would create it with no reviewer and this job would pass
+  # unattended: the runbook says to create it first and verify it.
+  approval:
+    name: approval
+    needs: [policy, sources, build]
+    if: >-
+      needs.policy.result == 'success' && needs.build.result == 'success' &&
+      (needs.sources.result == 'success' || needs.sources.result == 'skipped') &&
+      needs.policy.outputs.needs_approval == 'true'
+    runs-on: ubuntu-latest
+    environment: publish-approval
+    permissions: {}
+    steps:
+      - run: echo "Approved by the director in the publish-approval environment."
+
+  # THE REQUIRED CHECK.
+  gate:
+    name: gate
+    needs: [policy, sources, build, approval]
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github
+          persist-credentials: false
+      - name: Decide
+        shell: bash
+        env:
+          R_POLICY: ${{ needs.policy.result }}
+          R_SOURCES: ${{ needs.sources.result }}
+          R_BUILD: ${{ needs.build.result }}
+          R_APPROVAL: ${{ needs.approval.result }}
+          NEEDS_APPROVAL: ${{ needs.policy.outputs.needs_approval }}
+        run: node .github/gate/cli.mjs decide
+
+  # Exception reporting: a failed gate leaves one comment and a label on the pull
+  # request, and GitHub notifies the owner. It never merges or closes anything.
+  report:
+    name: report
+    needs: [policy, sources, build, gate]
+    if: always() && needs.gate.result == 'failure'
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+      issues: write
+    steps:
+      - uses: actions/github-script@v7
+        env:
+          POLICY: ${{ needs.policy.outputs.policy_report }}
+          SOURCES: ${{ needs.sources.outputs.sources_report }}
+          BUILD: ${{ needs.build.outputs.build_report }}
+          RESULTS: "policy ${{ needs.policy.result }}, sources ${{ needs.sources.result }}, build ${{ needs.build.result }}"
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        with:
+          script: |
+            const marker = "<!-- editorial-gate -->";
+            const parts = [process.env.POLICY, process.env.SOURCES, process.env.BUILD].filter(Boolean);
+            const body = `${marker}\n## Editorial gate: needs your judgement\n\nResults: ${process.env.RESULTS}.\n\n${parts.join("\n\n")}\n\n[Full run](${process.env.RUN_URL})`;
+            const { owner, repo } = context.repo;
+            const issue_number = context.payload.pull_request.number;
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number });
+            const mine = comments.find((c) => c.body && c.body.startsWith(marker));
+            if (mine) await github.rest.issues.updateComment({ owner, repo, comment_id: mine.id, body });
+            else await github.rest.issues.createComment({ owner, repo, issue_number, body });
+            await github.rest.issues.addLabels({ owner, repo, issue_number, labels: ["needs-judgement"] });

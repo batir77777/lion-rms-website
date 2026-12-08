@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "description": "Rules applied by the editorial gate to pull requests. Changing this file is a sensitive change and needs the human approval step.",
+  "automationPaths": {
+    "news-brief": { "collection": "news", "newFilePattern": "^content/news/[a-z0-9]+(-[a-z0-9]+)*\\.mdx$" },
+    "article": { "collection": "guides", "newFilePattern": "^content/guides/[a-z0-9]+(-[a-z0-9]+)*\\.mdx$" }
+  },
+  "forbiddenFrontmatterForAutomation": ["reviewerId", "complianceReviewerId", "verifiedBy", "reviewedDate", "nextReviewDue"],
+  "sourceDomains": [
+    "gov.uk", "gov.wales", "gov.scot", "legislation.gov.uk", "hse.gov.uk", "nationalarchives.gov.uk",
+    "london-fire.gov.uk", "nfcc.org.uk", "bsigroup.com", "iosh.com", "ife.org.uk", "nebosh.org.uk", "bafe.org.uk"
+  ],
+  "maxSourceCheckAgeDays": 7,
+  "duplicateTitleSimilarity": 0.75,
+  "tier2": {
+    "category": "news-brief",
+    "disclosureText": "This brief was prepared and checked automatically against the cited primary source. It has not been individually reviewed by a professional.",
+    "prerequisites": {
+      "nonHumanReviewerModeImplemented": false,
+      "note": "The content schema currently requires a named human reviewer on published news. Unattended publication stays disabled until a clearly labelled 'automatically verified, not professionally reviewed' mode exists and has been approved by the director."
+    }
+  },
+  "approvalEnvironment": "publish-approval"
+}
