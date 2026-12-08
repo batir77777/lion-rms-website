@@ -341,6 +341,13 @@ describe("Nothing outside the tags line moved", () => {
    * 7829a83. Recorded literally rather than diffed against git, so the guard
    * works in a shallow clone and so that changing one of these values requires
    * changing this table — which is a review, not an accident.
+
+   *
+   * The two legislation entries carry the 8 December 2026 re-verification:
+   * reviewedDate and nextReviewDue moved from 2026-07-29 / 2026-10-29 to
+   * 2026-12-08 / 2027-03-08 with the nine-page legislation currency check.
+   * Both values are still pinned exactly; publishedDate, status and category
+   * are unchanged.
    */
   const FROZEN = {
     "content/downloads/workplace-health-safety-inspection-checklist.mdx": {
@@ -363,15 +370,15 @@ describe("Nothing outside the tags line moved", () => {
       status: "published",
       category: "health-safety",
       publishedDate: "2026-07-29",
-      reviewedDate: "2026-07-29",
-      nextReviewDue: "2026-10-29",
+      reviewedDate: "2026-12-08",
+      nextReviewDue: "2027-03-08",
     },
     "content/legislation/management-of-health-and-safety-at-work-regulations-1999.mdx": {
       status: "published",
       category: "health-safety",
       publishedDate: "2026-07-29",
-      reviewedDate: "2026-07-29",
-      nextReviewDue: "2026-10-29",
+      reviewedDate: "2026-12-08",
+      nextReviewDue: "2027-03-08",
     },
     "content/news/hse-asbestos-inspection-campaign-2026.mdx": {
       status: "published",
