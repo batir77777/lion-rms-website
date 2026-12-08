@@ -194,8 +194,9 @@ jobs:
   approval:
     name: approval
     needs: [policy, sources, build]
+    # always() is needed: without it a skipped 'sources' job (human changes) silently skips this job too.
     if: >-
-      needs.policy.result == 'success' && needs.build.result == 'success' &&
+      always() && needs.policy.result == 'success' && needs.build.result == 'success' &&
       (needs.sources.result == 'success' || needs.sources.result == 'skipped') &&
       needs.policy.outputs.needs_approval == 'true'
     runs-on: ubuntu-latest
