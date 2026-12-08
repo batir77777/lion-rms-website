@@ -175,6 +175,14 @@ jobs:
         working-directory: head
         shell: bash
         run: node --import tsx --test --test-reporter=tap tests/*.test.mjs > "$GITHUB_WORKSPACE/head-tap.txt" 2>&1 || true
+      # TEMPORARY DEBUG STEP - remove before merge
+      - name: Debug failing tests
+        shell: bash
+        run: |
+          grep -c '^ *not ok' head-tap.txt || true
+          grep -n '^ *not ok' head-tap.txt | head -80
+          grep -n -m3 -A25 '^ *not ok' head-tap.txt | head -120
+          cat base-facts/tests.json | head -c 1500
       - name: Compare with the base branch
         id: compare
         working-directory: base
