@@ -113,7 +113,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: base-facts
-          key: gate-base-facts-v2-${{ github.event.pull_request.base.sha }}-${{ steps.day.outputs.day }}
+          key: gate-base-facts-v3-${{ github.event.pull_request.base.sha }}-${{ steps.day.outputs.day }}
       - uses: actions/setup-node@v4
         if: steps.cache.outputs.cache-hit != 'true'
         with:
@@ -126,7 +126,7 @@ jobs:
           npm run build
           mkdir -p base-facts
           node .github/gate/cli.mjs sitemap . > base-facts/urls.txt
-          node --import tsx --test --test-reporter=tap tests/*.test.mjs > base-facts/tap.txt 2>&1 || true
+          node --import tsx --test --test-concurrency=1 --test-reporter=tap tests/*.test.mjs > base-facts/tap.txt 2>&1 || true
           node .github/gate/cli.mjs tap base-facts/tap.txt > base-facts/tests.json
           rm base-facts/tap.txt
           npm run content:audit > base-facts/audit.txt 2>&1 || true
@@ -150,7 +150,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: base-facts
-          key: gate-base-facts-v2-${{ github.event.pull_request.base.sha }}-${{ needs.base-facts.outputs.day }}
+          key: gate-base-facts-v3-${{ github.event.pull_request.base.sha }}-${{ needs.base-facts.outputs.day }}
           fail-on-cache-miss: true
       - name: Pull request checkout (untrusted)
         uses: actions/checkout@v4
@@ -174,15 +174,7 @@ jobs:
       - name: Run the full test suite
         working-directory: head
         shell: bash
-        run: node --import tsx --test --test-reporter=tap tests/*.test.mjs > "$GITHUB_WORKSPACE/head-tap.txt" 2>&1 || true
-      # TEMPORARY DEBUG STEP - remove before merge
-      - name: Debug failing tests
-        shell: bash
-        run: |
-          grep -c '^ *not ok' head-tap.txt || true
-          grep -n '^ *not ok' head-tap.txt | head -80
-          grep -n -m3 -A25 '^ *not ok' head-tap.txt | head -120
-          cat base-facts/tests.json | head -c 1500
+        run: node --import tsx --test --test-concurrency=1 --test-reporter=tap tests/*.test.mjs > "$GITHUB_WORKSPACE/head-tap.txt" 2>&1 || true
       - name: Compare with the base branch
         id: compare
         working-directory: base
