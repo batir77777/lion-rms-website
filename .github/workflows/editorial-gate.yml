@@ -17,9 +17,6 @@ name: Editorial gate
 # Emergency stop: set the repository variable PUBLISHING_PAUSED to true.
 
 on:
-  # TEMPORARY TEST TRIGGER - remove before merge (the workflow does not exist on main yet)
-  pull_request:
-    branches: [main]
   pull_request_target:
     branches: [main]
     types: [opened, synchronize, reopened, ready_for_review, edited]
@@ -101,14 +98,6 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.base.sha }}
           persist-credentials: false
-      # TEMPORARY TEST STEP - remove before merge. The gate scripts do not exist on main yet,
-      # so borrow them from the pull request head for this draft only.
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.pull_request.head.sha }}
-          path: gate-src
-          persist-credentials: false
-      - run: mkdir -p .github && cp -r gate-src/.github/gate .github/gate && rm -rf gate-src
       - id: cache
         uses: actions/cache@v4
         with:
@@ -200,7 +189,7 @@ jobs:
     name: approval
     needs: [policy, sources, build]
     if: >-
-      false && needs.policy.result == 'success' && needs.build.result == 'success' &&
+      needs.policy.result == 'success' && needs.build.result == 'success' &&
       (needs.sources.result == 'success' || needs.sources.result == 'skipped') &&
       needs.policy.outputs.needs_approval == 'true'
     runs-on: ubuntu-latest
