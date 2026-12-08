@@ -47,16 +47,23 @@ Unattended publication stays **off**. It needs all of: the director's decision r
 * **A bad page is live:** in Vercel, Deployments, find the last good production deployment, Promote / Instant Rollback. This is immediate and does not touch GitHub.
 * **Then fix the source:** open the merged pull request in GitHub and press **Revert**. That creates a revert pull request, which goes through the same gate and approval.
 
-## One-time setup order (do not skip the first step)
-1. Create the environment **`publish-approval`** (Settings, Environments): required reviewer = the director only, **Prevent self-review off**. If the workflow runs before this exists, GitHub creates the environment with *no* reviewer and the approval step would pass by itself. Check the reviewer is shown before proceeding.
-2. Merge the pull request that adds these files.
-3. Open any test pull request, confirm the `gate` check appears, then add **`gate`** to the required checks of the "Protect main" ruleset. Never add it before it has reported once, or every merge will be blocked.
-4. Install the ChatGPT Codex Connector for this repository only, then repeat the isolated branch and draft pull request test.
+## One-time setup order
+1. **Done (8 Dec 2026):** environment `publish-approval` created with the director as sole required reviewer, administrator bypass off, "Prevent self-review" off (the connector may act as the director, so the control is the connector's lack of deployment rights, below). Repository variable `PUBLISHING_PAUSED` created, set to `false`. Check the reviewer is shown before any change to this: if the environment ever has no reviewer, approval passes by itself.
+2. Merge the pull request that adds these files (director's explicit authorisation).
+3. Open a test pull request into `main`, confirm the `gate` check appears and waits at `publish-approval`, then add **`gate`** to the required checks of the "Protect main" ruleset. Never add it before it has reported once, or every merge will be blocked. **Do not install the connector before this step**: until `gate` is required, the connector's merge tool could merge an unchecked pull request.
+4. Install the ChatGPT Codex Connector for this repository only, then follow `.github/CONNECTOR-TEST.md`.
+
+## What has been tested on GitHub (before merge, on throwaway pull requests)
+* The policy, source, build, approval and gate jobs run end to end; build and regression comparison against `main` reported no violations.
+* **Approval gate:** a human change stopped at `publish-approval` ("requested your review"), the `gate` check did not pass, and it passed only after the reviewer approved.
+* **Emergency stop:** with `PUBLISHING_PAUSED=true` the policy job failed, build and approval never ran, and the gate failed. Reset to `false` afterwards.
+* A real bug found and fixed by this test: a skipped `sources` job silently skipped the approval job.
+* **Not yet tested:** the `pull_request_target` trigger (GitHub did not start it for a pull request into a non-default branch, and it cannot be tested on `main` before merge). The first test after merge must confirm it.
 
 ## Known limits
 * The checks prove structure, provenance and non-regression. They do **not** prove that a statement is factually right; that is what the approval step and the supervised pilot are for.
 * A ruleset cannot tell the ChatGPT connector from the director. The gate and the approval environment are the controls, not the author's name.
 * The ChatGPT connector is granted write access to workflows by GitHub. The gate defends against that by always running the base branch's copy of itself, and by treating any change to `.github/` as a human change that needs approval.
-* Whether the connector can itself approve a deployment is **not yet verified**. Test this before relying on it.
+* Whether the connector can itself approve a deployment: GitHub documents that approving needs the "Deployments: write" permission, which the connector's fixed permission list does not include. This is **to be confirmed by a real attempt** (Test 2, item 5 in `.github/CONNECTOR-TEST.md`).
 * Public repositories cannot use GitHub push rules, so file-path restriction lives in the gate, not in the ruleset.
 * Actions are referenced by major version tag (`@v4`), not commit hash.
