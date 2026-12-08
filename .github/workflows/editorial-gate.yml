@@ -18,7 +18,7 @@ name: Editorial gate
 
 on:
   pull_request_target:
-    branches: [main]
+    branches: [main, test/gate-base-2026-12]
     types: [opened, synchronize, reopened, ready_for_review, edited]
 
 permissions: {}
