@@ -38,8 +38,11 @@ function existingCollection(base, collection) {
 }
 
 async function main() {
-  const policy = readJson(".github/editorial-policy.json");
-  const auth = readJson(".github/standing-authorisation.json");
+  // sitemap and tap only parse build output, so they must work without the policy files
+  // (the base branch may not have them yet).
+  const needsConfig = !["sitemap", "tap"].includes(cmd);
+  const policy = needsConfig ? readJson(".github/editorial-policy.json") : null;
+  const auth = needsConfig ? readJson(".github/standing-authorisation.json") : null;
 
   if (cmd === "policy") {
     const base = env.BASE_SHA, head = env.HEAD_SHA;
