@@ -545,3 +545,51 @@ export const ADAPTATION_STATEMENT_PATTERNS: readonly RegExp[] = [
   /does not replace/i,
   /is not a substitute for/i,
 ];
+
+// ---------------------------------------------------------------------------
+// Automatically source-checked news (director's decision, 8 December 2026).
+//
+// A narrow, labelled alternative to a named human reviewer, for ROUTINE
+// FACTUAL NEWS BRIEFS ONLY. It exists so that a brief reporting a published
+// primary source can be published without a professional being named as its
+// reviewer when none has reviewed it. It never applies to guides, legislation,
+// standards, glossary terms or downloadable resources, which keep their
+// professional review requirements.
+//
+// The disclosure below is rendered by the page template whenever a news item
+// uses this mode, so it cannot be omitted or reworded by a content author.
+// ---------------------------------------------------------------------------
+
+export const NAMED_REVIEW_MODE = "named-professional";
+export const AUTOMATED_REVIEW_MODE = "automated-source-verification";
+
+/** Author id for automatically source-checked briefs. An organisation, not a person. */
+export const NEWS_DESK_AUTHOR_ID = "lion-rms-news-desk";
+export const NEWS_DESK_NAME = "Lion RMS automated news desk";
+
+export const AUTOMATED_NEWS_DISCLOSURE =
+  "This article has undergone automated source verification and has not been individually reviewed by a named professional.";
+
+/**
+ * News categories that may use the automated mode. `regulatory-change` is
+ * deliberately excluded: reporting that a regulation has been made or has
+ * commenced shades into interpreting what it requires, which needs a
+ * professional.
+ */
+export const AUTOMATED_NEWS_CATEGORIES: readonly string[] = [
+  "enforcement",
+  "prosecution",
+  "consultation",
+  "standards-update",
+  "product-recall",
+  "government-guidance",
+];
+
+/** Fields that record a human sign-off. None may be present in the automated mode. */
+export const AUTOMATED_NEWS_FORBIDDEN_FIELDS: readonly string[] = [
+  "reviewerId",
+  "complianceReviewerId",
+  "reviewedDate",
+  "nextReviewDue",
+  "verifiedBy",
+];

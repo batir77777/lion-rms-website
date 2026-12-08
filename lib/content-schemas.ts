@@ -30,6 +30,7 @@ import {
   JURISDICTION_SLUGS,
 } from "./taxonomy";
 import { AUTHOR_IDS, REVIEWER_IDS } from "./people";
+import { NEWS_DESK_AUTHOR_ID, NAMED_REVIEW_MODE, AUTOMATED_REVIEW_MODE } from "./editorial-rules";
 
 // ---------------------------------------------------------------------------
 // Shared base fields (mirrors `ContentBase` in the Phase 5A architecture
@@ -157,6 +158,13 @@ export const newsArticleSchema = s.object({
   contentType: s.literal("news"),
   slug: s.slug("news"),
   body: s.mdx(),
+
+  // Who stands behind the page. Defaults to a named professional, which is how
+  // every existing item is read. The automated mode is for routine factual
+  // briefs only and is policed by rule A9 in lib/editorial-validation.ts.
+  reviewMode: s.enum([NAMED_REVIEW_MODE, AUTOMATED_REVIEW_MODE]).default(NAMED_REVIEW_MODE),
+  // Organisation author for automated briefs; every other author is a person.
+  authorId: s.enum([...AUTHOR_IDS, NEWS_DESK_AUTHOR_ID]),
 
   // -------------------------------------------------------------------------
   // Classification — two orthogonal axes (Phase 5A PR 7).

@@ -37,6 +37,11 @@ import { LEGISLATION_PATH } from "@/lib/legislation";
 import { downloadsForNews, DOWNLOADS_PATH } from "@/lib/downloads";
 import { buildNewsArticleSchema, buildCollectionPageSchema, DEFAULT_OG_IMAGE } from "@/lib/content-jsonld";
 import { getAuthor, getReviewer } from "@/lib/people";
+import {
+  AUTOMATED_NEWS_DISCLOSURE,
+  AUTOMATED_REVIEW_MODE,
+  NEWS_DESK_NAME,
+} from "@/lib/editorial-rules";
 import { SITE, getCategory, getSector } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -235,7 +240,9 @@ function NewsDetail({ slug }: { slug: string }) {
 
   const crumbs = buildNewsBreadcrumbs(item);
   const author = getAuthor(item.authorId);
-  const reviewer = item.reviewerId ? getReviewer(item.reviewerId) : undefined;
+  const automated = item.reviewMode === AUTOMATED_REVIEW_MODE;
+  // An automatically source-checked brief never shows a named reviewer.
+  const reviewer = !automated && item.reviewerId ? getReviewer(item.reviewerId) : undefined;
   const path = `${NEWS_PATH}/${item.slug}`;
   const facts = datedFacts(item);
   const corrected = wasCorrected(item);
@@ -394,6 +401,12 @@ function NewsDetail({ slug }: { slug: string }) {
                 </dd>
               </div>
             )}
+            {automated && (
+              <div>
+                <dt className="font-semibold text-navy-900">Prepared by</dt>
+                <dd className="text-slate-600">{NEWS_DESK_NAME}</dd>
+              </div>
+            )}
             {author && (
               <div>
                 <dt className="font-semibold text-navy-900">Written by</dt>
@@ -416,6 +429,15 @@ function NewsDetail({ slug }: { slug: string }) {
               </div>
             )}
           </dl>
+
+          {automated && (
+            <p
+              className="mt-5 rounded-md border border-slate-200 bg-slate-50 px-4 py-3 text-sm leading-relaxed text-slate-700"
+              data-automated-disclosure
+            >
+              {AUTOMATED_NEWS_DISCLOSURE}
+            </p>
+          )}
 
           <p className="mt-5 text-sm leading-relaxed text-slate-600">
             <Link
