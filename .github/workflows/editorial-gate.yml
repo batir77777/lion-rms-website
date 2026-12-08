@@ -156,6 +156,12 @@ jobs:
         run: |
           npm ci
           npm run build
+      - name: Check what the build actually parsed for the added page
+        working-directory: base
+        env:
+          KIND: ${{ needs.policy.outputs.kind }}
+          FILE: ${{ needs.policy.outputs.file }}
+        run: node .github/gate/cli.mjs verify-built "$GITHUB_WORKSPACE/head"
       - name: Content audit (warnings count as failures; only new issues are judged here)
         working-directory: head
         shell: bash

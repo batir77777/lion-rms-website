@@ -33,6 +33,30 @@ export function parseFrontmatter(text) {
   return { data, body: text.slice(m[0].length) };
 }
 
+/**
+ * The gate reads front matter with a deliberately simple parser. Anything that parser
+ * might read differently from the real YAML parser used by the site build is refused,
+ * so a page cannot hide a field from the gate. The built output is checked as well
+ * (verifyBuilt), which is the authoritative test.
+ */
+export function lintFrontmatter(text) {
+  const problems = [];
+  const m = text.replace(/\r\n/g, "\n").match(/^---\n([\s\S]*?)\n---(?:\n|$)/);
+  if (!m) return ["front matter is missing or does not start the file"];
+  if (text.charCodeAt(0) === 0xfeff) problems.push("file starts with a byte order mark");
+  const seen = new Set();
+  for (const line of m[1].split("\n")) {
+    if (line.trim() === "" || /^\s*#/.test(line)) continue;
+    if (/^[\s-]/.test(line)) continue; // continuation or list item
+    const kv = line.match(/^([A-Za-z][A-Za-z0-9_]*):(\s|$)/);
+    if (!kv) { problems.push(`front matter line is not a plain "key: value": ${line.slice(0, 60)}`); continue; }
+    if (seen.has(kv[1])) problems.push(`front matter repeats the key "${kv[1]}"`);
+    seen.add(kv[1]);
+  }
+  if (/(^|[\s:\[,])[&*]\w|!!\w|<<:/.test(m[1])) problems.push("front matter uses YAML anchors, aliases or tags");
+  return problems;
+}
+
 export function hostOf(url) {
   try {
     const u = new URL(url);
@@ -80,8 +104,8 @@ export function authorisationStatus(auth, policy, category, today) {
   const c = auth?.categories?.[category];
   if (!c) return { ok: false, reason: `no standing authorisation recorded for ${category}` };
   if (policy?.tier2?.category !== category) return { ok: false, reason: `${category} is not a Tier 2 category in the policy` };
-  if (!policy.tier2.prerequisites || policy.tier2.prerequisites.nonHumanReviewerModeImplemented !== true) {
-    return { ok: false, reason: "prerequisite not met: no approved 'automatically verified, not professionally reviewed' mode exists" };
+  if (policy.siteSupportsAutomatedNews !== true) {
+    return { ok: false, reason: "the site on the base branch does not yet support automatically source-checked news" };
   }
   if (c.active !== true) return { ok: false, reason: "standing authorisation is not active" };
   const on = toDay(c.activatedOn), exp = toDay(c.expiresOn);
@@ -175,6 +199,9 @@ export function policyCheck(ctx) {
     return { kind, tier: 1, needsApproval: true, violations, notes };
   }
 
+  if (file.mode && file.mode !== "100644") violations.push(`the added file has mode ${file.mode}; only ordinary files are allowed (no symbolic links or executables).`);
+  for (const problem of lintFrontmatter(file.text)) violations.push(`Front matter: ${problem}.`);
+
   const slug = file.path.split("/").pop().replace(/\.mdx$/, "");
   const expectedType = rule.collection === "news" ? "news" : "guide";
   if (data.slug !== slug) violations.push(`slug "${data.slug}" does not match the file name "${slug}".`);
@@ -188,6 +215,27 @@ export function policyCheck(ctx) {
   const published = toDay(data.publishedDate);
   if (!published) violations.push("publishedDate is missing or invalid.");
   else if (published > today) violations.push(`publishedDate ${published} is in the future.`);
+
+  // Publication state and review mode.
+  const auto = policy.automatedNews;
+  const isAutomated = kind === "news-brief" && data.reviewMode === auto.reviewMode;
+  if (data.reviewMode && !isAutomated) {
+    violations.push(`reviewMode "${data.reviewMode}" is not allowed here${kind === "news-brief" ? "" : ": automated source verification is for news briefs only"}.`);
+  }
+  if (data.authorId === auto.authorId && !isAutomated) {
+    violations.push(`authorId "${auto.authorId}" may only be used by an automatically source-checked news brief.`);
+  }
+  if (isAutomated) {
+    if (data.authorId !== auto.authorId) violations.push(`an automated brief must have authorId "${auto.authorId}".`);
+    if (data.newsFormat !== "single-item") violations.push("an automated brief must be a single-item brief, not a round-up.");
+    if (!auto.allowedCategories.includes(data.newsCategory)) violations.push(`newsCategory "${data.newsCategory}" is not allowed for automated briefs (allowed: ${auto.allowedCategories.join(", ")}).`);
+    if (data.riskTier && data.riskTier !== "standard") violations.push("a high-risk item cannot be automated.");
+    if (ctx.siteSupportsAutomatedNews !== true) violations.push("the site on the base branch does not yet support automatically source-checked news, so this page would not build or would be misattributed.");
+  } else if (data.status && !policy.allowedStatusWithoutAutomatedMode.includes(data.status)) {
+    violations.push(`status "${data.status}": without the automated mode a page cannot be published by automation, because publishing needs the director's named review. Use draft or in-review.`);
+  } else if (!data.status) {
+    violations.push("status is missing.");
+  }
 
   // Duplicates
   if (ctx.existing.slugs.has(data.slug)) violations.push(`slug "${data.slug}" already exists.`);
@@ -224,20 +272,31 @@ export function policyCheck(ctx) {
     }
   }
 
-  // Tier 2 only ever applies to the nominated category.
+  // Body checks: the page may not claim a human stood behind it, and wording that
+  // reads like advice or interpretation is pushed to the director rather than published.
+  const lowerBody = String(body).toLowerCase();
+  let escalate = false;
+  if (isAutomated) {
+    for (const phrase of auto.forbiddenBodyPhrases) {
+      if (lowerBody.includes(phrase.toLowerCase())) violations.push(`the page text contains "${phrase}", which implies a named person or review stood behind an automated brief.`);
+    }
+    for (const phrase of auto.escalateBodyPhrases) {
+      if (lowerBody.includes(phrase.toLowerCase())) { escalate = true; notes.push(`The page text contains "${phrase}", which reads like advice or interpretation, so the director must approve it.`); }
+    }
+  }
+
+  // Tier 2 only ever applies to the nominated category, in the automated mode.
   let tier = 1;
   let needsApproval = true;
   if (kind === policy.tier2.category) {
-    const status = authorisationStatus(auth, policy, kind, today);
-    if (status.ok) {
-      if (!body.includes(policy.tier2.disclosureText)) {
-        violations.push("the required disclosure line is missing from the page body.");
-      } else {
-        tier = 2;
-        needsApproval = false;
-      }
-    } else {
+    const status = authorisationStatus(auth, { ...policy, siteSupportsAutomatedNews: ctx.siteSupportsAutomatedNews === true }, kind, today);
+    if (status.ok && isAutomated && !escalate) {
+      tier = 2;
+      needsApproval = false;
+    } else if (!status.ok) {
       notes.push(`Standing authorisation not usable: ${status.reason}. This item needs the director's approval.`);
+    } else if (!isAutomated) {
+      notes.push("Not in the automated mode, so this item needs the director's approval.");
     }
   } else {
     notes.push("Routine technical articles need the director's approval.");
@@ -361,4 +420,42 @@ export function finalDecision({ policy, sources, build, approval, needsApproval 
     reasons.push(`director's approval: ${approval}`);
   }
   return { pass: reasons.length === 0, reasons };
+}
+
+// ---------------------------------------------------------------------------
+// Built-output check. Reads what the site build actually parsed (Velite output) for
+// the one added page, so a front matter trick that fools the gate's simple reader
+// cannot fool this. Fails closed: if the page cannot be found, that is a violation.
+// ---------------------------------------------------------------------------
+export function verifyBuilt({ headDir, kind, file, policy, readJsonFile }) {
+  const problems = [];
+  if (!kind || kind === "other" || !file) return problems;
+  const collection = kind === "news-brief" ? "news" : "guides";
+  const slug = file.split("/").pop().replace(/\.mdx$/, "");
+  let items;
+  try {
+    items = readJsonFile(`${headDir}/.velite/${collection}.json`);
+  } catch (e) {
+    return [`The built ${collection} data could not be read (${e.message}).`];
+  }
+  const matches = items.filter((i) => i.slug === slug);
+  if (matches.length !== 1) return [`Expected exactly one built ${collection} item with slug "${slug}", found ${matches.length}.`];
+  const item = matches[0];
+  const auto = policy.automatedNews;
+
+  for (const key of policy.forbiddenFrontmatterForAutomation) {
+    if (item[key] !== undefined && item[key] !== null && item[key] !== "") problems.push(`The built page has "${key}" set. Automation may not record a human sign-off.`);
+  }
+  const automated = collection === "news" && item.reviewMode === auto.reviewMode;
+  if (automated) {
+    if (item.authorId !== auto.authorId) problems.push(`The built page is automated but its author is "${item.authorId}".`);
+    if (item.newsFormat !== "single-item") problems.push("The built page is automated but is not a single-item brief.");
+    if (!auto.allowedCategories.includes(item.newsCategory)) problems.push(`The built page is automated but its category "${item.newsCategory}" is not allowed.`);
+    if (item.riskTier && item.riskTier !== "standard") problems.push("The built page is automated but is not standard risk.");
+  } else {
+    if (item.authorId === auto.authorId) problems.push("The built page names the automated news desk without the automated mode.");
+    if (item.status === "published") problems.push("The built page is published without the automated mode, which would need a named reviewer.");
+  }
+  if (collection === "guides" && item.status === "published") problems.push("The built article is published. Automation may only prepare drafts for review.");
+  return problems;
 }

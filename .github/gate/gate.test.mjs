@@ -16,7 +16,7 @@ const TODAY = "2026-12-10";
 const news = (over = {}) => {
   const d = {
     id: "news-test-item", slug: "test-item", contentType: "news", title: "Government publishes revised guidance on widget safety",
-    status: "published", authorId: "batir-turakulov", publishedDate: "2026-12-09", sourceUrl: "https://www.gov.uk/guidance/widget-safety",
+    status: "in-review", authorId: "batir-turakulov", publishedDate: "2026-12-09", sourceUrl: "https://www.gov.uk/guidance/widget-safety",
     sourceOrganisation: "GOV.UK", sourceCheckedDate: "2026-12-09", ...over,
   };
   const fm = Object.entries(d).filter(([, v]) => v !== undefined).map(([k, v]) => `${k}: "${v}"`).join("\n");
@@ -30,7 +30,8 @@ const run = (over = {}) => {
   return L.policyCheck({
     changes: over.changes ?? [{ status: "A", path }], policy, auth: over.auth ?? authFile, today: TODAY,
     paused: over.paused, fromFork: over.fromFork, prBody: over.prBody ?? table(),
-    addedFile: over.file === null ? null : { path, text: over.file ?? news() }, existing: over.existing ?? existing(),
+    addedFile: over.file === null ? null : { path, mode: over.mode ?? "100644", text: over.file ?? news() }, existing: over.existing ?? existing(),
+    siteSupportsAutomatedNews: over.site ?? true,
   });
 };
 
@@ -97,7 +98,7 @@ test("routine articles always need approval", () => {
 });
 
 const activeAuth = (over = {}) => ({ categories: { "news-brief": { active: true, activatedOn: "2026-12-01", expiresOn: "2027-02-20", requiredSupervisedItems: 4, supervisedItems: ["a", "b", "c", "d"], maxDays: 90, ...over } } });
-const readyPolicy = { ...policy, tier2: { ...policy.tier2, prerequisites: { nonHumanReviewerModeImplemented: true } } };
+const readyPolicy = { ...policy, siteSupportsAutomatedNews: true };
 
 test("standing authorisation: every condition must hold", () => {
   const ok = (a, p = readyPolicy, d = TODAY) => L.authorisationStatus(a, p, "news-brief", d);
@@ -114,18 +115,100 @@ test("standing authorisation: every condition must hold", () => {
   assert.equal(L.authorisationStatus(activeAuth(), readyPolicy, "article", TODAY).ok, false);
 });
 
-test("tier 2 applies only with an active authorisation and the disclosure line", () => {
-  const withDisclosure = news() + `\n${policy.tier2.disclosureText}\n`;
-  const args = { auth: activeAuth() };
-  const ctx = (file) => L.policyCheck({ changes: [{ status: "A", path: "content/news/test-item.mdx" }], policy: readyPolicy, auth: args.auth, today: TODAY, prBody: table(), addedFile: { path: "content/news/test-item.mdx", text: file }, existing: existing() });
-  const good = ctx(withDisclosure);
+const auto = (over = {}) => news({ status: "published", authorId: "lion-rms-news-desk", reviewMode: "automated-source-verification", newsFormat: "single-item", newsCategory: "government-guidance", ...over });
+const runAuto = (file, o = {}) => L.policyCheck({
+  changes: o.changes ?? [{ status: "A", path: "content/news/test-item.mdx" }], policy, auth: o.auth ?? activeAuth(), today: TODAY, prBody: table(),
+  addedFile: { path: "content/news/test-item.mdx", mode: o.mode ?? "100644", text: file }, existing: existing(), siteSupportsAutomatedNews: o.site ?? true,
+  paused: o.paused,
+});
+
+test("tier 2 applies only to an automated brief with an active authorisation and site support", () => {
+  const good = runAuto(auto());
+  assert.deepEqual(good.violations, []);
   assert.equal(good.tier, 2);
   assert.equal(good.needsApproval, false);
-  const noLine = ctx(news());
-  assert.ok(noLine.violations.some((v) => /disclosure/.test(v)));
-  assert.equal(noLine.needsApproval, true);
-  args.auth = authFile;
-  assert.equal(ctx(withDisclosure).needsApproval, true);
+  assert.equal(runAuto(auto(), { auth: authFile }).needsApproval, true, "inactive authorisation");
+  assert.equal(runAuto(auto(), { site: false }).needsApproval, true, "site does not support the mode");
+  assert.ok(runAuto(auto(), { site: false }).violations.length > 0);
+});
+
+test("adversarial: the automated mode cannot be borrowed, widened or dressed up", () => {
+  const bad = (file, o) => runAuto(file, o).violations.join(" | ");
+  assert.match(bad(auto({ reviewerId: "batir-turakulov" })), /reviewerId/);
+  assert.match(bad(auto({ complianceReviewerId: "batir-turakulov" })), /complianceReviewerId/);
+  assert.match(bad(auto({ reviewedDate: "2026-12-09" })), /reviewedDate/);
+  assert.match(bad(auto({ verifiedBy: "batir-turakulov" })), /verifiedBy/);
+  assert.match(bad(auto({ newsCategory: "regulatory-change" })), /not allowed for automated/);
+  assert.match(bad(auto({ newsFormat: "monthly-roundup" })), /single-item/);
+  assert.match(bad(auto({ riskTier: "high-risk" })), /high-risk/);
+  assert.match(bad(auto({ authorId: "batir-turakulov" })), /authorId/);
+  assert.match(bad(news({ status: "published" })), /cannot be published by automation/);
+  assert.match(bad(news({ status: "published", reviewMode: "named-professional" })), /not allowed here/);
+  assert.match(bad(news({ authorId: "lion-rms-news-desk" })), /may only be used/);
+  assert.match(bad(auto({ status: undefined })), /^$|status/);
+  // a guide cannot use the mode or the organisation author
+  const guide = (o) => L.policyCheck({ changes: [{ status: "A", path: "content/guides/test-item.mdx" }], policy, auth: activeAuth(), today: TODAY, prBody: table(), addedFile: { path: "content/guides/test-item.mdx", mode: "100644", text: news({ contentType: "guide", ...o }) }, existing: existing(), siteSupportsAutomatedNews: true });
+  assert.match(guide({ reviewMode: "automated-source-verification" }).violations.join("|"), /news briefs only/);
+  assert.match(guide({ authorId: "lion-rms-news-desk" }).violations.join("|"), /may only be used/);
+  assert.match(guide({ status: "published" }).violations.join("|"), /cannot be published/);
+  assert.equal(guide({}).needsApproval, true);
+});
+
+test("adversarial: wording that implies a named reviewer is refused; advice-like wording goes to the director", () => {
+  for (const phrase of ["Reviewed by a chartered fire engineer.", "Approved by Batir.", "Written by a CMIOSH member.", "This has been professionally reviewed."]) {
+    assert.ok(runAuto(auto() + `\n${phrase}\n`).violations.length > 0, phrase);
+  }
+  const advice = runAuto(auto() + "\nYou must now update your fire risk assessment.\n");
+  assert.deepEqual(advice.violations, []);
+  assert.equal(advice.needsApproval, true, "advice-like wording is escalated, not published");
+  assert.equal(advice.tier, 1);
+});
+
+test("adversarial: front matter tricks that could hide a field are refused", () => {
+  const withLine = (line) => auto().replace("\n---\n\nBody", `\n${line}\n---\n\nBody`);
+  for (const line of ['"reviewerId": "batir-turakulov"', "'reviewerId': 'batir-turakulov'", "reviewerId : batir-turakulov", "? reviewerId", "{reviewerId: batir-turakulov}", "x: &a 1", "y: *a", "z: !!str 1"]) {
+    assert.ok(runAuto(withLine(line)).violations.some((v) => /Front matter/.test(v)), line);
+  }
+  const dup = auto().replace("\n---\n\nBody", '\nreviewerId: ""\nreviewerId: "batir-turakulov"\n---\n\nBody');
+  assert.ok(runAuto(dup).violations.some((v) => /repeats the key/.test(v)));
+  assert.ok(runAuto("\ufeff" + auto()).violations.length > 0, "byte order mark");
+});
+
+test("adversarial: symbolic links and executables are refused", () => {
+  for (const mode of ["120000", "100755", "160000"]) assert.ok(runAuto(auto(), { mode }).violations.some((v) => /mode/.test(v)), mode);
+});
+
+test("adversarial: any change touching workflows or gate files is a human change, even alongside a page", () => {
+  for (const extra of [".github/workflows/editorial-gate.yml", ".github/gate/lib.mjs", ".github/editorial-policy.json", ".github/standing-authorisation.json", ".github/CODEOWNERS", "package.json"]) {
+    const r = runAuto(auto(), { changes: [{ status: "A", path: "content/news/test-item.mdx" }, { status: "M", path: extra }] });
+    assert.equal(r.kind, "other", extra);
+    assert.equal(r.needsApproval, true, extra);
+    assert.equal(r.tier, 1, extra);
+  }
+  const wf = L.policyCheck({ changes: [{ status: "A", path: ".github/workflows/new.yml" }], policy, auth: activeAuth(), today: TODAY, prBody: "", addedFile: null, existing: existing(), siteSupportsAutomatedNews: true });
+  assert.equal(wf.kind, "other");
+  assert.equal(wf.needsApproval, true);
+  assert.ok(wf.notes.some((n) => /touches \.github/.test(n)));
+});
+
+test("adversarial: the emergency stop blocks even a perfect automated brief", () => {
+  assert.ok(runAuto(auto(), { paused: true }).violations.some((v) => /PUBLISHING_PAUSED/.test(v)));
+});
+
+test("built output check catches what the front matter reader missed", () => {
+  const item = (o) => ({ slug: "test-item", status: "published", reviewMode: "automated-source-verification", authorId: "lion-rms-news-desk", newsFormat: "single-item", newsCategory: "government-guidance", riskTier: "standard", ...o });
+  const check = (items, kind = "news-brief") => L.verifyBuilt({ headDir: "x", kind, file: "content/news/test-item.mdx", policy, readJsonFile: () => items });
+  assert.deepEqual(check([item()]), []);
+  assert.ok(check([item({ reviewerId: "batir-turakulov" })]).some((p) => /reviewerId/.test(p)));
+  assert.ok(check([item({ complianceReviewerId: "batir-turakulov" })]).length);
+  assert.ok(check([item({ reviewMode: "named-professional" })]).some((p) => /published without/.test(p)));
+  assert.ok(check([item({ authorId: "batir-turakulov" })]).length);
+  assert.ok(check([item({ newsCategory: "regulatory-change" })]).length);
+  assert.ok(check([]).some((p) => /exactly one/.test(p)), "page missing from the build output fails closed");
+  assert.ok(check([item(), item()]).some((p) => /exactly one/.test(p)));
+  assert.ok(L.verifyBuilt({ headDir: "x", kind: "news-brief", file: "content/news/test-item.mdx", policy, readJsonFile: () => { throw new Error("nope"); } }).length);
+  assert.ok(check([item({ status: "published", reviewMode: undefined })], "article").length);
+  assert.deepEqual(L.verifyBuilt({ headDir: "x", kind: "other", file: null, policy, readJsonFile: () => [] }), []);
 });
 
 test("expiry reminders", () => {

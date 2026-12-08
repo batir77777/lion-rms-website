@@ -14,7 +14,7 @@ Every pull request needs the director's approval in the `publish-approval` envir
 
 ### Checks on an editorial pull request
 1. **Restricted paths.** One new file only, with a safe file name. No workflow, test, script or config file.
-2. **No reviewer attribution.** Automation may not set `reviewerId`, `complianceReviewerId`, `verifiedBy`, `reviewedDate` or `nextReviewDue`. Those record the director's own sign-off.
+2. **No reviewer attribution.** Automation may not set `reviewerId`, `complianceReviewerId`, `verifiedBy`, `reviewedDate` or `nextReviewDue`. Those record the director's own sign-off. The check is made on the file and again on the built site output.
 3. **Source verification.** The page's `sourceUrl` and every URL in the pull request's "Source verification" table must be on the approved list in `editorial-policy.json`, must resolve over HTTPS, and must not redirect to another host. `sourceCheckedDate` must be recent.
 4. **Duplicate prevention.** Slug, id, near-identical titles and reused source URLs are rejected.
 5. **Build and regression.** Full build, content validation, content audit and the full test suite, compared with the base branch built the same way. A **new** test failure, a **new** audit issue, a **removed sitemap page** or a **fall in the number of tests** stops the change. Failures that already exist on `main` are reported, not hidden.
@@ -26,10 +26,16 @@ Every pull request needs the director's approval in the `publish-approval` envir
 * **Tier 1:** weekly article and monthly download. Prepared and checked automatically; the director approves in one tap.
 * **Tier 2:** news briefs only, and only while `standing-authorisation.json` is active.
 
-## Standing authorisation for news briefs (Tier 2)
-Switched **off**. For it to work, all of the following must be true: the director has recorded the decision in `.github/standing-authorisation.json`; at least four supervised items are listed; the end date is no more than 90 days after the start date; the page carries the disclosure line in `editorial-policy.json`; and the policy prerequisite `nonHumanReviewerModeImplemented` is `true`.
+## Automatically source-checked news briefs (Tier 2)
+The director chose "Option A" on 8 December 2026: routine factual news briefs may be published without a named human reviewer, with this disclosure shown on the page: "This article has undergone automated source verification and has not been individually reviewed by a named professional."
 
-**Open decision.** The site's content schema requires a named human reviewer on every published news item, and only the director exists in the reviewer registry. Unattended publication would therefore attribute a professional review to the director that he has not performed. It stays disabled until a clearly labelled "automatically verified, not professionally reviewed" mode exists and he has approved it. A weekly job opens an issue 14 days before expiry. After expiry the gate refuses Tier 2 by itself.
+How it is kept narrow:
+* **Site side** (separate pull request, `feature/automated-news-mode-2026-12`): news only, single items only, six allowed categories (not `regulatory-change`), never high-risk, organisation author `lion-rms-news-desk`, no reviewer or sign-off field, the disclosure rendered by the template and not by the author, and the structured data names the organisation, never a person. Guides, legislation, standards, glossary and downloads cannot use it.
+* **Gate side:** an automated brief must declare the mode and meet every condition above; the gate then checks what the **site build actually parsed** (not just the file text) so front matter tricks cannot hide a field. Wording that implies a named person or review ("reviewed by", credentials, a name) is refused. Wording that reads like advice or interpretation ("you must", "we recommend", calculations) is sent to the director instead of being published.
+* **Without the mode**, automation can only prepare `draft` or `in-review` pages. Publishing a guide or any human-reviewed page needs the director's own named sign-off, which automation can never write.
+* **Site support is read from the base branch**, not from a switch in a settings file. Until the site pull request is merged the gate refuses automated briefs.
+
+Unattended publication stays **off**. It needs all of: the director's decision recorded in `.github/standing-authorisation.json`; four supervised items listed; an end date no more than 90 days after the start; the site support above on `main`. A weekly job opens an issue 14 days before expiry, and after expiry the gate refuses Tier 2 by itself.
 
 ## Emergency stop (any one of these)
 1. **Stop new drafts:** pause the "Lion RMS weekly editorial" task in ChatGPT.

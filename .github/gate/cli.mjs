@@ -6,6 +6,7 @@ import { readFileSync, writeFileSync, appendFileSync, existsSync } from "node:fs
 import {
   parseFrontmatter, normaliseUrl, hostAllowed, hostOf, policyCheck, parseSitemap, parseTap,
   jsonLdProblems, parseAudit, compareBuilds, finalDecision, expiryState, parseSourceTable,
+  verifyBuilt,
 } from "./lib.mjs";
 
 const [, , cmd, ...args] = process.argv;
@@ -52,12 +53,20 @@ async function main() {
     if (changes.length === 1 && changes[0].status === "A") {
       const rule = Object.values(policy.automationPaths).find((r) => new RegExp(r.newFilePattern).test(changes[0].path));
       if (rule) {
-        addedFile = { path: changes[0].path, text: git("show", `${head}:${changes[0].path}`) };
+        const entry = git("ls-tree", head, "--", changes[0].path).trim();
+        addedFile = { path: changes[0].path, mode: entry.split(/\s+/)[0] || null, text: git("show", `${head}:${changes[0].path}`) };
         existing = existingCollection(base, rule.collection);
       }
     }
+    // Does the BASE branch's site understand the automated mode? Read from git, never from a flag.
+    let siteSupportsAutomatedNews = false;
+    try {
+      const support = policy.automatedNews.siteSupport;
+      const src = git("show", `${base}:${support.file}`);
+      siteSupportsAutomatedNews = support.markers.every((m) => src.includes(m));
+    } catch { siteSupportsAutomatedNews = false; }
     const res = policyCheck({
-      changes, policy, auth, today, prBody, addedFile, existing,
+      changes, policy, auth, today, prBody, addedFile, existing, siteSupportsAutomatedNews,
       paused: String(env.PUBLISHING_PAUSED || "").toLowerCase() === "true",
       fromFork: String(env.FROM_FORK || "").toLowerCase() === "true",
     });
@@ -80,6 +89,16 @@ async function main() {
     }
     const text = problems.length ? ["### Source verification", "", "**Stops publication:**", ...problems.map((p) => `- ${p}`)].join("\n") : "### Source verification\n\nAll cited sources resolve.";
     outMulti("sources_report", text); summary(text);
+    console.log(text);
+    process.exit(problems.length ? 1 : 0);
+  }
+
+  if (cmd === "verify-built") {
+    // Authoritative check on what the site build actually parsed, independent of the gate's
+    // own simple front matter reader. args: <head dir> ; env KIND, FILE.
+    const problems = verifyBuilt({ headDir: args[0], kind: env.KIND, file: env.FILE, policy, readJsonFile: (f) => JSON.parse(readFileSync(f, "utf8")) });
+    const text = problems.length ? ["### Built output check", "", "**Stops publication:**", ...problems.map((p) => `- ${p}`)].join("\n") : "### Built output check\n\nThe built page matches the policy.";
+    summary(text);
     console.log(text);
     process.exit(problems.length ? 1 : 0);
   }
