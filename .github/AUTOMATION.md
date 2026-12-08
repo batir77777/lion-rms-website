@@ -60,3 +60,5 @@ Unattended publication stays **off**. It needs all of: the director's decision r
 * Whether the connector can itself approve a deployment is **not yet verified**. Test this before relying on it.
 * Public repositories cannot use GitHub push rules, so file-path restriction lives in the gate, not in the ruleset.
 * Actions are referenced by major version tag (`@v4`), not commit hash.
+
+<!-- approval-gate test line, throwaway -->
