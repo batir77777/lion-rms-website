@@ -17,6 +17,8 @@ name: Editorial gate
 # Emergency stop: set the repository variable PUBLISHING_PAUSED to true.
 
 on:
+  pull_request:
+    branches: [test/gate-base-2026-12]
   pull_request_target:
     branches: [main, test/gate-base-2026-12]
     types: [opened, synchronize, reopened, ready_for_review, edited]
