@@ -71,6 +71,13 @@ const RETAGGED = {
       "means-of-escape",
       "fire-doors",
     ],
+    // Knowledge Centre checklists, December 2026 (approved in the checklist
+    // programme; each carries tags that describe its own subject).
+    "health-and-safety-audit-checklist": ["safety-management-systems", "workplace-inspections"],
+    "construction-site-safety-inspection-checklist": ["cdm", "workplace-inspections", "construction-fire-safety"],
+    "statutory-compliance-inspection-register": ["safety-management-systems", "fire-alarm-systems", "emergency-lighting", "asbestos", "coshh-hazardous-substances"],
+    "coshh-assessment-checklist-substance-register": ["coshh-hazardous-substances", "safety-management-systems"],
+    "contractor-rams-review-checklist": ["safety-management-systems", "cdm"],
   },
   standards: {
     "hsg65-managing-for-health-and-safety": ["safety-management-systems"],
