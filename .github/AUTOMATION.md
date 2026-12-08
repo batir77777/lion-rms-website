@@ -62,3 +62,4 @@ Unattended publication stays **off**. It needs all of: the director's decision r
 * Actions are referenced by major version tag (`@v4`), not commit hash.
 
 <!-- approval-gate test line, throwaway -->
+<!-- pause test -->
