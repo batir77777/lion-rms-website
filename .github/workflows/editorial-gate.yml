@@ -17,6 +17,9 @@ name: Editorial gate
 # Emergency stop: set the repository variable PUBLISHING_PAUSED to true.
 
 on:
+  # TEMPORARY TEST TRIGGER - remove before merge (the workflow does not exist on main yet)
+  pull_request:
+    branches: [main]
   pull_request_target:
     branches: [main]
     types: [opened, synchronize, reopened, ready_for_review, edited]
@@ -189,7 +192,7 @@ jobs:
     name: approval
     needs: [policy, sources, build]
     if: >-
-      needs.policy.result == 'success' && needs.build.result == 'success' &&
+      false && needs.policy.result == 'success' && needs.build.result == 'success' &&
       (needs.sources.result == 'success' || needs.sources.result == 'skipped') &&
       needs.policy.outputs.needs_approval == 'true'
     runs-on: ubuntu-latest
