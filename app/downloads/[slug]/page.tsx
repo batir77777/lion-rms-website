@@ -575,8 +575,14 @@ export default async function DownloadRoute({
               need someone competent to assess what it means for your premises.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
+              {/*
+                The query string tells the enquiry email which free resource
+                the visitor came from (the contact form carries utm_* fields
+                through to Formspree), so a genuine enquiry can be traced back
+                to the download that prompted it. It carries no personal data.
+              */}
               <Link
-                href="/contact"
+                href={`/contact?utm_source=download&utm_medium=resource&utm_campaign=${item.slug}`}
                 className="inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-base font-semibold text-white shadow-lg transition hover:opacity-90"
                 style={{ background: "linear-gradient(135deg,#0f766e,#0e7490)" }}
               >

@@ -222,10 +222,10 @@ describe("The 404 stays out of the sitemap and out of search", () => {
       "/": ["2026-11-01", "34b6fb5bd87b2ae7"],
       "/about": ["2026-11-01", "360adaa0d7676b3a"],
       "/services": ["2026-11-01", "cac22b6b70caad34"],
-      "/services/fire-safety": ["2026-11-01", "3e2f042c58817cfa"],
+      "/services/fire-safety": ["2026-12-09", "3e2f042c58817cfa"],
       "/services/fire-safety-consultancy": ["2026-11-01", "e97fd6d9dc25f773"],
-      "/services/fire-engineering": ["2026-08-09", "afd00ac050e2c300"],
-      "/services/health-safety": ["2026-10-31", "0e6ab5464cca7dd9"],
+      "/services/fire-engineering": ["2026-12-09", "afd00ac050e2c300"],
+      "/services/health-safety": ["2026-12-09", "0e6ab5464cca7dd9"],
       "/services/construction-health-safety": ["2026-11-01", "a843634294ed14ab"],
       "/services/independent-health-safety-audits": ["2026-10-31", "457d30b7c419558e"],
       // Date moved 2026-11-01: the warehousing and construction cards gained

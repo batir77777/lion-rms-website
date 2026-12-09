@@ -8,6 +8,7 @@ import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import ServiceCheckCTA from "@/components/ServiceCheckCTA";
 import RelatedContent from "@/components/RelatedContent";
 import RiskCards from "@/components/RiskCards";
+import CredentialsStrip from "@/components/CredentialsStrip";
 import { SERVICE_CATEGORIES, SERVICES_IN_DISPLAY_ORDER, SITE, SITE_URL, getCategory, COVERAGE_COUNTIES, CTA_PRIMARY_LABEL, CTA_SECONDARY_LABEL, CTA_SECONDARY_HREF } from "@/lib/site";
 import { getCaseStudiesForService } from "@/lib/case-studies";
 import { getGuidesForService } from "@/lib/guides";
@@ -26,20 +27,20 @@ export async function generateMetadata({
   const cat = getCategory(slug);
   if (!cat) return { title: "Service" };
   return {
-    title: cat.title,
-    description: cat.intro,
+    title: cat.metaTitle ?? cat.title,
+    description: cat.metaDescription ?? cat.intro,
     alternates: { canonical: `/services/${slug}` },
     openGraph: {
       type: "website",
-      title: cat.title,
-      description: cat.intro,
+      title: cat.metaTitle ?? cat.title,
+      description: cat.metaDescription ?? cat.intro,
       url: `/services/${slug}`,
       images: [DEFAULT_OG_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
-      title: cat.title,
-      description: cat.intro,
+      title: cat.metaTitle ?? cat.title,
+      description: cat.metaDescription ?? cat.intro,
       images: [DEFAULT_OG_IMAGE],
     },
   };
@@ -95,6 +96,8 @@ export default async function ServiceDetailPage({
         image={cat.heroImage}
         imageAlt={cat.heroImageAlt}
       />
+
+      {cat.showCredentials && <CredentialsStrip />}
 
       {/*
        * Opt-in card band. Only categories that declare `riskCards` render it,
