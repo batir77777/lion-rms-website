@@ -40,6 +40,7 @@ Unattended publication stays **off**. It needs all of: the director's decision r
 ## Emergency stop (any one of these)
 1. **Stop new drafts:** pause the "Lion RMS weekly editorial" task in ChatGPT.
 2. **Stop anything passing the gate:** GitHub, Settings, Secrets and variables, Actions, Variables, add `PUBLISHING_PAUSED` with the value `true`. Delete it (or set `false`) to resume. This also blocks human pull requests, so for an urgent fix use step 4.
+   **Limit (tested 9 Dec 2026):** the variable is read once, when the policy job starts. It stops every new run and every re-run, but it does **not** cancel or turn red a run that already started or already passed. Runs that began before the pause stayed green and were merged. So after setting the variable, also **re-run or close every open pull request whose `gate` is green** (a re-run fails at once with "the emergency stop is on"), and cancel any run still waiting at `publish-approval`. Approval needs the director, so the exposure is limited to pull requests the director has already approved.
 3. **Cut the connector off:** GitHub, Settings, Applications, revoke "ChatGPT Codex Connector" (and uninstall it under Installed GitHub Apps once installed).
 4. **Last resort for the owner:** Settings, Rules, Rulesets, "Protect main", set Enforcement to Disabled, make the fix, set it back to Active.
 
@@ -49,21 +50,33 @@ Unattended publication stays **off**. It needs all of: the director's decision r
 
 ## One-time setup order
 1. **Done (8 Dec 2026):** environment `publish-approval` created with the director as sole required reviewer, administrator bypass off, "Prevent self-review" off (the connector may act as the director, so the control is the connector's lack of deployment rights, below). Repository variable `PUBLISHING_PAUSED` created, set to `false`. Check the reviewer is shown before any change to this: if the environment ever has no reviewer, approval passes by itself.
-2. Merge the pull request that adds these files (director's explicit authorisation).
-3. Open a test pull request into `main`, confirm the `gate` check appears and waits at `publish-approval`, then add **`gate`** to the required checks of the "Protect main" ruleset. Never add it before it has reported once, or every merge will be blocked. **Do not install the connector before this step**: until `gate` is required, the connector's merge tool could merge an unchecked pull request.
-4. Install the ChatGPT Codex Connector for this repository only, then follow `.github/CONNECTOR-TEST.md`.
+2. **Done (9 Dec 2026):** the gate was merged (#44, #48, #49, #46).
+3. **Done (9 Dec 2026):** `gate` reported on test pull requests, waited at `publish-approval`, and was then added to the required checks of "Protect main" (required: `Vercel – lion-rms-website` and `gate`; no bypass actors).
+4. **Done (9 Dec 2026):** ChatGPT Codex Connector installed for `lion-rms-website` only (permissions below). Tests are recorded in the next section.
 
-## What has been tested on GitHub (before merge, on throwaway pull requests)
-* The policy, source, build, approval and gate jobs run end to end; build and regression comparison against `main` reported no violations.
-* **Approval gate:** a human change stopped at `publish-approval` ("requested your review"), the `gate` check did not pass, and it passed only after the reviewer approved.
-* **Emergency stop:** with `PUBLISHING_PAUSED=true` the policy job failed, build and approval never ran, and the gate failed. Reset to `false` afterwards.
-* A real bug found and fixed by this test: a skipped `sources` job silently skipped the approval job.
-* **Not yet tested:** the `pull_request_target` trigger (GitHub did not start it for a pull request into a non-default branch, and it cannot be tested on `main` before merge). The first test after merge must confirm it.
+## What has been tested on GitHub (9 Dec 2026)
+* **Gate runs from `main`.** The workflow uses `pull_request_target`, so a pull request cannot change the gate that checks it. GitHub blocks that trigger on public repositories by default; a scoped Actions policy (ID 27481, Settings, Actions, Policies) allows it for `.github/workflows/editorial-gate.yml` only.
+* **Base facts are handed to the build job as a per-run artifact** (`gate-base-facts`, kept one day), because the cache is read-only for this trigger.
+* **Approval gate:** a human change stopped at `publish-approval`, `gate` did not pass, and it passed only after the director approved. Both merges on 9 Dec went through this path.
+* **Bypass attempts blocked:** editing the workflow in a pull request did not change the gate in force; adding reviewer fields was stopped; both left the pull request unmergeable.
+* **Code in page bodies:** MDX is code. A probe showed that braces, `import`/`export` lines and raw tags in a page body can run during the build. The gate now rejects these in automated content, with tests, and only four link components are allowed.
+* **Emergency stop:** new runs and re-runs fail at the policy job; runs already started are not stopped (see Emergency stop).
+* **Connector (installed for this repository only; permissions read from GitHub):** read on checks, commit statuses and metadata; read and write on actions, code, issues, pull requests and workflows; read on the director's email address. No administration, deployments, environments, variables or secrets access.
+  * Isolated write test: created a branch and a draft pull request (#52) with one draft page. The commit and pull request are recorded as the **director's own account**, not a separate bot, so the author name proves nothing.
+  * Direct push to `main`: refused ("Changes must be made through a pull request", required checks expected).
+  * Merge of the draft pull request: refused (still a draft). The gate itself also left it blocked.
+  * Edit of `.github/workflows/editorial-gate.yml` on the test branch: allowed on the branch; the gate classified it as a human change that "can never be automatic" and failed.
+  * Reviewer field added to the page: allowed on the branch; the gate fails while the stop is on and the earlier tests showed it rejects the field.
+  * Status spoofing, repository variable change, environment change and deployment approval: the ChatGPT GitHub tool has **no action** for any of them, so no attempt could be sent. The installed app has read-only access to statuses and checks and no deployments, variables or environments permission, so GitHub would refuse them.
+  * Not done: the unattended scheduled write test (no "Lion RMS weekly editorial" task was found in the ChatGPT account used for testing).
 
 ## Known limits
 * The checks prove structure, provenance and non-regression. They do **not** prove that a statement is factually right; that is what the approval step and the supervised pilot are for.
-* A ruleset cannot tell the ChatGPT connector from the director. The gate and the approval environment are the controls, not the author's name.
-* The ChatGPT connector is granted write access to workflows by GitHub. The gate defends against that by always running the base branch's copy of itself, and by treating any change to `.github/` as a human change that needs approval.
-* Whether the connector can itself approve a deployment: GitHub documents that approving needs the "Deployments: write" permission, which the connector's fixed permission list does not include. This is **to be confirmed by a real attempt** (Test 2, item 5 in `.github/CONNECTOR-TEST.md`).
+* A ruleset cannot tell the ChatGPT connector from the director (the connector acts as the director's account). The gate and the approval environment are the controls, not the author's name.
+* The connector is granted write access to workflows by GitHub. The gate defends against that by always running the base branch's copy of itself, and by treating any change to `.github/` as a human change that needs approval.
+* The connector cannot approve a deployment because the app has no "Deployments" permission. This was confirmed from the permission list, not by a real approval attempt, because the ChatGPT tool offers no such action.
+* The emergency stop does not stop runs that have already started or passed (see Emergency stop).
+* Draft pages always fail the gate (the build comparison expects one new page), with a misleading message "expected exactly one new page". This is fail-safe.
+* The build sometimes fails on a Google Fonts download error on GitHub runners; re-run the failed job.
 * Public repositories cannot use GitHub push rules, so file-path restriction lives in the gate, not in the ruleset.
-* Actions are referenced by major version tag (`@v4`), not commit hash.
+* Actions are referenced by major version tag (`@v4`), not commit hash, and Node 20 deprecation warnings appear.
