@@ -77,7 +77,9 @@ describe("Shared news template", () => {
 
   test("the image only renders with alt text, and fatalities-type reports get the quiet services block", () => {
     const s = page();
-    assert.match(s, /featured && item\.featuredImageAlt/);
+    assert.match(s, /const featured = resolveImage\(item\)/);
+    assert.match(s, /featured && \(/);
+    assert.match(s, /AUTOMATED_REVIEW_MODE\) return selectNewsImage/);
     assert.match(s, /\["prosecution", "enforcement", "product-recall"\]/);
   });
 
@@ -99,5 +101,53 @@ describe("Shared news template", () => {
     for (const banned of [/act now/i, /don't delay/i, /limited time/i, /free quote/i, /call now/i]) {
       assert.doesNotMatch(s, banned);
     }
+  });
+});
+
+describe("Automatic illustration selection for automated articles", () => {
+  const base = { newsCategory: "government-guidance", category: "health-safety", tags: [], relatedSectors: [] };
+
+  test("always returns an image from the library, with alt text, for every category", async () => {
+    const { selectNewsImage, getNewsImage } = await import("../lib/news-images");
+    for (const newsCategory of ["enforcement", "prosecution", "consultation", "standards-update", "product-recall", "government-guidance", "regulatory-change", "unknown-future-category"]) {
+      for (const category of ["fire-safety", "health-safety", "something-else", undefined]) {
+        const { image, alt } = selectNewsImage({ ...base, newsCategory, category });
+        assert.ok(getNewsImage(image.src), `${newsCategory}/${category}: not in library`);
+        assert.ok(alt.trim().length >= 20, "alt text too short");
+        assert.equal(image.kind, "illustration");
+      }
+    }
+  });
+
+  test("chooses by subject, most specific signal first", async () => {
+    const { selectNewsImage } = await import("../lib/news-images");
+    const key = (o) => selectNewsImage({ ...base, ...o }).image.src.split("/").pop().replace("-og.jpg", "");
+    assert.equal(key({ newsCategory: "prosecution", relatedSectors: ["industrial-warehousing"] }), "industrial-premises");
+    assert.equal(key({ newsCategory: "enforcement", tags: ["coshh-hazardous-substances"] }), "industrial-premises");
+    assert.equal(key({ newsCategory: "prosecution" }), "enforcement-and-courts");
+    assert.equal(key({ newsCategory: "consultation" }), "regulation-and-guidance");
+    assert.equal(key({ newsCategory: "regulatory-change", category: "fire-safety" }), "regulation-and-guidance");
+    assert.equal(key({ newsCategory: "product-recall", category: "fire-safety" }), "buildings-and-fire-safety");
+    assert.equal(key({ newsCategory: "product-recall", relatedSectors: ["residential-blocks-hmos"] }), "buildings-and-fire-safety");
+    assert.equal(key({ newsCategory: "product-recall" }), "workplace-inspection");
+  });
+
+  test("is deterministic, and an explicit image with alt text always wins", async () => {
+    const { selectNewsImage } = await import("../lib/news-images");
+    const item = { ...base, newsCategory: "prosecution" };
+    assert.deepEqual(selectNewsImage(item), selectNewsImage(item));
+    const chosen = selectNewsImage({ ...item, featuredImageSrc: "/images/news/regulation-and-guidance-og.jpg", featuredImageAlt: "Chosen by the author, long enough" });
+    assert.equal(chosen.image.src, "/images/news/regulation-and-guidance-og.jpg");
+    assert.equal(chosen.alt, "Chosen by the author, long enough");
+    // An unregistered path never leaks through: selection falls back to the library.
+    const bad = selectNewsImage({ ...item, featuredImageSrc: "https://example.com/x.jpg", featuredImageAlt: "Hotlinked image should be ignored" });
+    assert.match(bad.image.src, /^\/images\/news\//);
+  });
+
+  test("the page applies selection only to automated articles", () => {
+    const s = read("app/news/[slug]/page.tsx");
+    assert.match(s, /function resolveImage/);
+    assert.match(s, /item\.reviewMode === AUTOMATED_REVIEW_MODE\) return selectNewsImage/);
+    assert.match(s, /return undefined;/);
   });
 });

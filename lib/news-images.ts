@@ -32,6 +32,8 @@ export interface NewsImage {
   credit?: string;
   /** What the picture shows, for authors choosing one. Not used as alt text. */
   describes: string;
+  /** Descriptive alt text used when an image is chosen automatically. */
+  alt: string;
 }
 
 const set = (key: string) => [640, 1024, 1600].map((width) => ({
@@ -46,6 +48,7 @@ export const NEWS_IMAGES: NewsImage[] = [
     variants: set("industrial-premises"),
     width: 1600,
     height: 900,
+    alt: "Stylised illustration of a chemical works with storage tanks and chimneys at dusk",
     describes: "Stylised factory with storage tanks and chimneys at dusk. Chemical, manufacturing and industrial-premises stories.",
   },
   {
@@ -54,6 +57,7 @@ export const NEWS_IMAGES: NewsImage[] = [
     variants: set("enforcement-and-courts"),
     width: 1600,
     height: 900,
+    alt: "Stylised illustration of a columned court building with scales of justice",
     describes: "Stylised columned court building with scales. Prosecutions, sentencing and enforcement notices.",
   },
   {
@@ -62,6 +66,7 @@ export const NEWS_IMAGES: NewsImage[] = [
     variants: set("regulation-and-guidance"),
     width: 1600,
     height: 900,
+    alt: "Stylised illustration of checklist documents with an approval mark",
     describes: "Stylised checklist documents with an approval mark. Consultations, new regulations, standards and government guidance.",
   },
   {
@@ -70,6 +75,7 @@ export const NEWS_IMAGES: NewsImage[] = [
     variants: set("buildings-and-fire-safety"),
     width: 1600,
     height: 900,
+    alt: "Stylised illustration of residential and commercial blocks at night",
     describes: "Stylised residential and commercial blocks at night. Building fire safety, residential and mixed-use stories.",
   },
   {
@@ -78,6 +84,7 @@ export const NEWS_IMAGES: NewsImage[] = [
     variants: set("workplace-inspection"),
     width: 1600,
     height: 900,
+    alt: "Stylised illustration of an inspection checklist and a hard hat",
     describes: "Stylised inspection checklist and hard hat. Workplace inspections, campaigns, construction and general health and safety.",
   },
 ];
@@ -89,3 +96,50 @@ export function getNewsImage(src: string | undefined): NewsImage | undefined {
 /** The wording shown beneath every illustration. */
 export const ILLUSTRATION_CAPTION =
   "Illustrative image only. It is not a photograph and does not show the incident, product or premises reported here.";
+
+/** The fields of a news item that decide which illustration suits it. */
+export interface NewsImageSubject {
+  newsCategory: string;
+  category?: string;
+  tags?: readonly string[];
+  relatedSectors?: readonly string[];
+  featuredImageSrc?: string;
+  featuredImageAlt?: string;
+}
+
+const INDUSTRIAL_SECTORS = ["manufacturing-industrial-safety", "industrial-warehousing", "construction-health-safety", "construction-developers"];
+const INDUSTRIAL_TAGS = ["coshh-hazardous-substances", "asbestos", "dsear"];
+const BUILDING_SECTORS = ["residential-blocks-hmos", "mixed-use-developments", "offices-commercial-workplaces"];
+
+/**
+ * Chooses the illustration for a news item. Pure and deterministic: the same
+ * item always gets the same picture, and the result is always in the library.
+ *
+ * An image the author named explicitly (with its alt text) always wins. Otherwise
+ * the subject decides, most specific signal first:
+ * hazardous-industrial subject, then prosecution/enforcement, then regulatory
+ * change, then buildings and fire safety, then a general inspection image.
+ */
+export function selectNewsImage(item: NewsImageSubject): { image: NewsImage; alt: string } {
+  const explicit = getNewsImage(item.featuredImageSrc);
+  if (explicit && item.featuredImageAlt) return { image: explicit, alt: item.featuredImageAlt };
+
+  const pick = (key: string) => {
+    const image = getNewsImage(`/images/news/${key}-og.jpg`) ?? NEWS_IMAGES[NEWS_IMAGES.length - 1];
+    return { image, alt: image.alt };
+  };
+  const sectors = item.relatedSectors ?? [];
+  const tags = item.tags ?? [];
+
+  if (sectors.some((s) => INDUSTRIAL_SECTORS.includes(s)) || tags.some((t) => INDUSTRIAL_TAGS.includes(t))) {
+    return pick("industrial-premises");
+  }
+  if (["prosecution", "enforcement"].includes(item.newsCategory)) return pick("enforcement-and-courts");
+  if (["consultation", "standards-update", "government-guidance", "regulatory-change"].includes(item.newsCategory)) {
+    return pick("regulation-and-guidance");
+  }
+  if (item.category === "fire-safety" || sectors.some((s) => BUILDING_SECTORS.includes(s))) {
+    return pick("buildings-and-fire-safety");
+  }
+  return pick("workplace-inspection");
+}

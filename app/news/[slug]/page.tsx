@@ -10,10 +10,11 @@ import NewsCard from "@/components/NewsCard";
 import CorrectionHistory from "@/components/CorrectionHistory";
 import NewsFeaturedImage from "@/components/NewsFeaturedImage";
 import NewsServices from "@/components/NewsServices";
-import { getNewsImage } from "@/lib/news-images";
+import { getNewsImage, selectNewsImage } from "@/lib/news-images";
 import {
   publishedNews,
   getNewsItem,
+  type NewsItem,
   archiveYears,
   newsInYear,
   isYearParam,
@@ -121,13 +122,13 @@ export async function generateMetadata({
       url: path,
       publishedTime: item.publishedDate,
       modifiedTime: lastModified(item),
-      images: [item.featuredImageSrc ?? DEFAULT_OG_IMAGE],
+      images: [item.featuredImageSrc ?? resolveImage(item)?.image.src ?? DEFAULT_OG_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
       title: item.seoTitle ?? item.title,
       description: item.seoDescription ?? item.summary,
-      images: [item.featuredImageSrc ?? DEFAULT_OG_IMAGE],
+      images: [item.featuredImageSrc ?? resolveImage(item)?.image.src ?? DEFAULT_OG_IMAGE],
     },
   };
 }
@@ -237,6 +238,19 @@ function YearArchive({ year }: { year: string }) {
 // News item
 // ---------------------------------------------------------------------------
 
+/**
+ * The illustration for a news item. An image the author named wins. Where an
+ * automated brief names none, the template chooses one from the library by
+ * subject, so every automated article is illustrated without a person acting.
+ * Items reviewed by a person keep exactly what their front matter says.
+ */
+function resolveImage(item: NewsItem) {
+  const explicit = getNewsImage(item.featuredImageSrc);
+  if (explicit && item.featuredImageAlt) return { image: explicit, alt: item.featuredImageAlt };
+  if (item.reviewMode === AUTOMATED_REVIEW_MODE) return selectNewsImage(item);
+  return undefined;
+}
+
 function NewsDetail({ slug }: { slug: string }) {
   const item = getNewsItem(slug);
   if (!item) notFound();
@@ -258,7 +272,7 @@ function NewsDetail({ slug }: { slug: string }) {
     datePublished: item.publishedDate,
     dateModified: lastModified(item),
     articleSection: sectionLabel(item),
-    image: item.featuredImageSrc,
+    image: item.featuredImageSrc ?? resolveImage(item)?.image.src,
   });
 
   const guideItems = guidesReferencedBy(item).map((g) => ({
@@ -310,7 +324,7 @@ function NewsDetail({ slug }: { slug: string }) {
   // Reports of prosecutions, enforcement and recalls often concern someone who
   // was hurt or killed. They get the quietest version of the services block.
   const reservedTone = ["prosecution", "enforcement", "product-recall"].includes(item.newsCategory);
-  const featured = getNewsImage(item.featuredImageSrc);
+  const featured = resolveImage(item);
 
   const sectorItems = (item.relatedSectors ?? [])
     .map((s) => getSector(s))
@@ -359,8 +373,8 @@ function NewsDetail({ slug }: { slug: string }) {
         </div>
       </div>
 
-      {featured && item.featuredImageAlt && (
-        <NewsFeaturedImage image={featured} alt={item.featuredImageAlt} />
+      {featured && (
+        <NewsFeaturedImage image={featured.image} alt={featured.alt} />
       )}
 
       <div className="mx-auto max-w-3xl px-4 pb-14 pt-5 sm:px-6 sm:pt-6">
