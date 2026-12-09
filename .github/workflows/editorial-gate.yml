@@ -1,3 +1,4 @@
+# Connector security test
 name: Editorial gate
 
 # The single required check for pull requests into main is the job named "gate".
