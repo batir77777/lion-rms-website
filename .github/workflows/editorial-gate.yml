@@ -82,33 +82,24 @@ jobs:
           FILE: ${{ needs.policy.outputs.file }}
         run: node .github/gate/cli.mjs sources
 
-  # Builds the BASE branch once per base commit and caches two small facts about
-  # it: its sitemap URLs and which tests already fail. Only trusted code runs here.
+  # Builds the BASE branch and records two small facts about it: its sitemap URLs
+  # and which tests already fail. Only trusted code runs here. The facts reach the
+  # build job as a per-run artifact: GitHub makes caches read-only for
+  # pull_request_target runs, and an artifact cannot poison any later run.
   base-facts:
     name: base-facts
     runs-on: ubuntu-latest
     permissions:
       contents: read
-    outputs:
-      day: ${{ steps.day.outputs.day }}
     steps:
-      - id: day
-        run: echo "day=$(date -u +%F)" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.pull_request.base.sha }}
           persist-credentials: false
-      - id: cache
-        uses: actions/cache@v4
-        with:
-          path: base-facts
-          key: gate-base-facts-v3-${{ github.event.pull_request.base.sha }}-${{ steps.day.outputs.day }}
       - uses: actions/setup-node@v4
-        if: steps.cache.outputs.cache-hit != 'true'
         with:
           node-version: 22
       - name: Build the base branch and record its sitemap and failing tests
-        if: steps.cache.outputs.cache-hit != 'true'
         shell: bash
         run: |
           npm ci
@@ -119,6 +110,13 @@ jobs:
           node .github/gate/cli.mjs tap base-facts/tap.txt > base-facts/tests.json
           rm base-facts/tap.txt
           npm run content:audit > base-facts/audit.txt 2>&1 || true
+      - name: Hand the base facts to the build job
+        uses: actions/upload-artifact@v4
+        with:
+          name: gate-base-facts
+          path: base-facts
+          if-no-files-found: error
+          retention-days: 1
 
   build:
     name: build
@@ -135,12 +133,11 @@ jobs:
         with:
           path: base
           persist-credentials: false
-      - name: Restore the base facts (read only)
-        uses: actions/cache/restore@v4
+      - name: Fetch the base facts built by the trusted job
+        uses: actions/download-artifact@v4
         with:
+          name: gate-base-facts
           path: base-facts
-          key: gate-base-facts-v3-${{ github.event.pull_request.base.sha }}-${{ needs.base-facts.outputs.day }}
-          fail-on-cache-miss: true
       - name: Pull request checkout (untrusted)
         uses: actions/checkout@v4
         with:
