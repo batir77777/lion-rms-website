@@ -419,7 +419,7 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   "/contact": {
     lastModified: "2026-12-09",
     contentHash: "5a0ec6503e8ba626",
-    source: "contact introduction rewritten, same-day and broad fire-engineering claims removed, Request a Quote added, Legionella enquiry option added",
+    source: "change-record: 2026-12-09 \u2014 contact introduction rewritten, same-day and broad fire-engineering claims removed, Request a Quote added, Legionella enquiry option added",
   },
 };
 
