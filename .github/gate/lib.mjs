@@ -272,6 +272,22 @@ export function policyCheck(ctx) {
     }
   }
 
+  // Executable content. An MDX file is code: braces run JavaScript and import/export
+  // lines load modules while the site builds, and raw tags can ship script into the
+  // published page. A page added by automation may contain none of these, so the
+  // build only ever runs the site's own code over plain text. The test is applied to
+  // the whole body without trying to skip code blocks, because a skipping rule that
+  // disagrees with the real MDX parser would be the hole.
+  {
+    const allowed = new Set(policy.allowedMdxComponents ?? []);
+    const text = String(body);
+    if (/[{}]/.test(text)) violations.push("the page body contains a curly brace. In MDX that can run code while the site builds, so automation may not add it.");
+    if (/^\s*(import|export)\b/m.test(text)) violations.push("the page body contains an import or export line, which MDX would run while the site builds.");
+    for (const tag of text.matchAll(/<\s*\/?\s*([^\s>\/]*)/g)) {
+      if (!allowed.has(tag[1])) { violations.push(`the page body contains the tag "<${tag[1]}", which is not an approved link component (${[...allowed].join(", ")}).`); break; }
+    }
+  }
+
   // Body checks: the page may not claim a human stood behind it, and wording that
   // reads like advice or interpretation is pushed to the director rather than published.
   const lowerBody = String(body).toLowerCase();

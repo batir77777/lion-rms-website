@@ -164,6 +164,33 @@ test("adversarial: wording that implies a named reviewer is refused; advice-like
   assert.equal(advice.tier, 1);
 });
 
+test("adversarial: a content file may not carry code that would run while the site builds", () => {
+  const withBody = (b, over = {}) => run({ file: news(over).replace("Body text.", b) });
+  const bad = [
+    "{process.getBuiltinModule('node:fs').writeFileSync('/tmp/x','y')}",
+    "import fs from 'node:fs'\n\nText",
+    "export const a = 1\n\nText",
+    "<script>alert(1)</script>",
+    "<img src=x onerror=alert(1)>",
+    "<iframe src=\"https://example.com\"></iframe>",
+    "<Unapproved />",
+    "```js\n{ code in a fence is still refused }\n```",
+    "`{inline}`",
+    "text \\{escaped\\} brace",
+    "<https://example.com>",
+  ];
+  for (const b of bad) {
+    const r = withBody(b);
+    assert.ok(r.violations.length > 0, `should refuse: ${b}`);
+  }
+  // Approved link components and plain text are fine.
+  const ok = withBody('See <StandardLink slug="approved-document-b-fire-safety">Approved Document B</StandardLink> and <GlossaryLink slug="means-of-escape">means of escape</GlossaryLink>.');
+  assert.deepEqual(ok.violations, []);
+  // The same rule applies to articles.
+  const art = run({ path: "content/guides/test-guide.mdx", file: news({ contentType: "guide", slug: "test-guide" }).replace("Body text.", "{1+1}") });
+  assert.ok(art.violations.some((v) => /curly brace/.test(v)));
+});
+
 test("adversarial: front matter tricks that could hide a field are refused", () => {
   const withLine = (line) => auto().replace("\n---\n\nBody", `\n${line}\n---\n\nBody`);
   for (const line of ['"reviewerId": "batir-turakulov"', "'reviewerId': 'batir-turakulov'", "reviewerId : batir-turakulov", "? reviewerId", "{reviewerId: batir-turakulov}", "x: &a 1", "y: *a", "z: !!str 1"]) {
