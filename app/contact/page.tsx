@@ -4,25 +4,27 @@ import PhotoHero from "@/components/PhotoHero";
 import ContactForm from "@/components/ContactForm";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import WebsiteQRCode from "@/components/WebsiteQRCode";
-import { SITE, CREDENTIALS, COVERAGE_FULL } from "@/lib/site";
+import { SITE, CREDENTIALS, COVERAGE_FULL, CTA_PRIMARY_LABEL } from "@/lib/site";
 import { DEFAULT_OG_IMAGE } from "@/lib/content-jsonld";
+
+const DESCRIPTION =
+  "Contact Lion Risk Management Solutions for fire risk assessments, fire strategies, health and safety audits and Legionella risk assessments. Request a quote.";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description:
-    "Get in touch about fire engineering, a fire strategy, a fire risk assessment, a health & safety audit, or compliance support. We respond the same day.",
+  description: DESCRIPTION,
   alternates: { canonical: "/contact" },
   openGraph: {
     type: "website",
     title: "Contact",
-    description: "Get in touch about fire engineering, a fire strategy, a fire risk assessment, a health & safety audit, or compliance support. We respond the same day.",
+    description: DESCRIPTION,
     url: "/contact",
     images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: "Contact",
-    description: "Get in touch about fire engineering, a fire strategy, a fire risk assessment, a health & safety audit, or compliance support. We respond the same day.",
+    description: DESCRIPTION,
     images: [DEFAULT_OG_IMAGE],
   },
 };
@@ -34,16 +36,43 @@ export default function ContactPage() {
       <PhotoHero
         eyebrow="Contact"
         title="Get in Touch"
-        body="Get in touch about fire engineering, a fire strategy, a fire risk assessment, a health & safety audit, or compliance support. We respond the same day and can usually book within the week."
-      />
+        compact
+        body={[
+          "Contact Lion Risk Management Solutions for professional fire risk assessments, fire strategies, health and safety audits, Legionella risk assessments and compliance consultancy.",
+          "We provide practical, proportionate solutions tailored to your premises and business requirements.",
+          "Contact us to discuss your requirements, obtain a quotation and arrange an appointment.",
+        ]}
+      >
+        {/*
+         * Request a Quote scrolls to the enquiry form below. The Call and
+         * WhatsApp buttons stay where they are, in the sticky bar
+         * (FloatingContact) on phones, and a phone link is repeated here for
+         * larger screens, where that bar is not shown.
+         */}
+        <div className="flex flex-wrap items-center gap-3">
+          <a
+            href="#enquiry-form"
+            className="inline-flex items-center justify-center rounded-full px-7 py-3 text-base font-semibold text-white shadow-sm transition hover:opacity-90"
+            style={{ background: "linear-gradient(135deg, #0ea5a0, #10b981)" }}
+          >
+            {CTA_PRIMARY_LABEL}
+          </a>
+          <a
+            href={SITE.phoneHref}
+            className="hidden items-center justify-center rounded-full border border-slate-200 bg-white px-7 py-3 text-base font-semibold text-navy-900 shadow-sm transition hover:border-teal-500 sm:inline-flex"
+          >
+            Call {SITE.phone}
+          </a>
+        </div>
+      </PhotoHero>
 
       <section className="bg-white">
-        <div className="mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_1.4fr]">
+        <div className="mx-auto grid max-w-6xl gap-12 px-4 py-10 sm:px-6 sm:py-16 lg:grid-cols-[1fr_1.4fr]">
           {/* Left column: contact info + trust */}
           <div>
             <h2 className="text-xl font-bold text-navy-900">Speak to us directly</h2>
             <p className="mt-2 text-base leading-relaxed text-slate-500">
-              Call or email and we&apos;ll respond promptly — usually the same day.
+              Call, WhatsApp or email to discuss your requirements.
             </p>
             <dl className="mt-6 space-y-5 text-base">
               <div>
@@ -103,9 +132,9 @@ export default function ContactPage() {
           </div>
 
           {/* Right column: form */}
-          <div className="rounded-2xl border border-slate-100 bg-white p-8 shadow-sm">
+          <div id="enquiry-form" className="scroll-mt-28 rounded-2xl border border-slate-100 bg-white p-6 shadow-sm sm:p-8">
             <h2 className="mb-1 text-xl font-bold text-navy-900">Send us a message</h2>
-            <p className="mb-6 text-sm text-slate-500">Fill in your details and we&apos;ll be in touch shortly.</p>
+            <p className="mb-6 text-sm text-slate-500">Tell us about your premises or project and we will be in touch to discuss your requirements.</p>
             <Suspense fallback={<p className="text-sm text-slate-500">Loading form…</p>}>
               <ContactForm />
             </Suspense>
@@ -115,8 +144,6 @@ export default function ContactPage() {
               <span>CMIOSH Chartered</span>
               <span aria-hidden>&middot;</span>
               <span>PI Insured</span>
-              <span aria-hidden>&middot;</span>
-              <span>Usually respond the same day</span>
             </div>
           </div>
         </div>

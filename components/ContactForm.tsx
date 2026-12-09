@@ -15,6 +15,9 @@ const SERVICE_LABELS: Record<string, string> = {
   training: "Enquire about training",
 };
 
+/* Campaign parameters carried through with an enquiry when present. */
+const SOURCE_PARAMS = ["utm_source", "utm_medium", "utm_campaign"] as const;
+
 type SubmitState = "idle" | "submitting" | "success" | "error";
 type FieldName = "name" | "email" | "message";
 
@@ -151,6 +154,21 @@ export default function ContactForm() {
         </div>
       )}
 
+      {/*
+        Spam protection and enquiry attribution. `_gotcha` is Formspree's
+        honeypot: people never see or fill it, so a submission that has it
+        filled in is discarded by Formspree. The other hidden fields travel
+        with the enquiry email so that each genuine enquiry shows which page
+        and campaign it came from; they hold no personal data and no secrets.
+      */}
+      <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ display: "none" }} />
+      <input type="hidden" name="_subject" value="Website enquiry — Lion Risk Management Solutions" />
+      <input type="hidden" name="source_page" value="/contact" />
+      {SOURCE_PARAMS.map((key) => {
+        const value = params.get(key);
+        return value ? <input key={key} type="hidden" name={key} value={value.slice(0, 120)} /> : null;
+      })}
+
       <div className="grid gap-4 sm:grid-cols-2">
         <Field
           label="Name"
@@ -186,6 +204,7 @@ export default function ContactForm() {
             <option value="">Select…</option>
             <option value="fire-risk-assessment">Fire Risk Assessment</option>
             <option value="fire-strategy">Fire Strategy</option>
+            <option value="legionella-risk-assessment">Legionella Risk Assessment</option>
             {/*
               The "Fire Door Inspection" option was removed on 1 November
               2026: offering it in the enquiry form is advertising a service
