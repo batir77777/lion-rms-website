@@ -1,5 +1,6 @@
 import { SITE, SITE_URL } from "@/lib/site";
 import { getAuthor } from "@/lib/people";
+import { NEWS_DESK_AUTHOR_ID } from "@/lib/editorial-rules";
 
 // ---------------------------------------------------------------------------
 // Structured-data builders for Knowledge Centre content pages
@@ -369,7 +370,8 @@ export function buildNewsArticleSchema(input: NewsArticleSchemaInput) {
     ...(input.dateModified ? { dateModified: input.dateModified } : {}),
     ...(input.articleSection ? { articleSection: input.articleSection } : {}),
     ...(input.image ? { image: `${SITE_URL}${input.image}` } : {}),
-    author: buildPersonRef(input.authorId),
+    // Automatically source-checked briefs are by the organisation, never a person.
+    author: input.authorId === NEWS_DESK_AUTHOR_ID ? publisher : buildPersonRef(input.authorId),
     publisher,
   };
 }

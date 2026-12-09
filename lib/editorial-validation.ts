@@ -20,6 +20,10 @@ import { AUTHOR_IDS, REVIEWER_IDS } from "./people";
 import { SITE_URL } from "./site";
 import type { ValidationIssue, ContentItemLike } from "./content-validation";
 import {
+  AUTOMATED_REVIEW_MODE,
+  AUTOMATED_NEWS_CATEGORIES,
+  AUTOMATED_NEWS_FORBIDDEN_FIELDS,
+  NEWS_DESK_AUTHOR_ID,
   reviewCycleMonths,
   tagsExpected,
   toDateOnly,
@@ -108,7 +112,7 @@ export function checkStatusCoherence(
           `"${item.slug}" is published but has no publishedDate.`));
       }
       // A2
-      if (!str(item.reviewerId)) {
+      if (!str(item.reviewerId) && !isAutomatedNews(collection, item)) {
         issues.push(issue(collection, item, "A2", "error",
           `"${item.slug}" is published but has no reviewerId.`));
       }
@@ -375,6 +379,53 @@ export function checkCategoryApplicability(collections: Collections): Validation
   return issues;
 }
 
+/** True only for a news item that has opted into the automated source-verification mode. */
+function isAutomatedNews(collection: string, item: ContentItemLike): boolean {
+  return collection === "news" && str(item.reviewMode) === AUTOMATED_REVIEW_MODE;
+}
+
+/**
+ * A9 - the automated source-verification mode is narrow and cannot be borrowed.
+ *
+ * It may be used only by a published-or-draft single news item in an allowed
+ * category, authored by the organisation entry, with no human sign-off field
+ * present. The organisation author may not be used any other way, so the mode
+ * cannot be reached by naming the news desk on a guide or by leaving a
+ * reviewer off a human-reviewed page.
+ */
+export function checkAutomatedReviewMode(collections: Collections): ValidationIssue[] {
+  const issues: ValidationIssue[] = [];
+  for (const { collection, item } of eachItem(collections)) {
+    const automated = isAutomatedNews(collection, item);
+    const deskAuthor = str(item.authorId) === NEWS_DESK_AUTHOR_ID;
+
+    if (!automated) {
+      if (deskAuthor) {
+        issues.push(issue(collection, item, "A9", "error",
+          `"${item.slug}" names the automated news desk as author but is not an automatically source-checked news brief.`));
+      }
+      continue;
+    }
+
+    const problems: string[] = [];
+    if (!deskAuthor) problems.push(`authorId must be "${NEWS_DESK_AUTHOR_ID}"`);
+    if (str(item.newsFormat) !== "single-item") problems.push("only single-item briefs may use it, not round-ups");
+    if (!AUTOMATED_NEWS_CATEGORIES.includes(str(item.newsCategory) ?? "")) {
+      problems.push(`newsCategory "${str(item.newsCategory)}" needs a named professional (allowed: ${AUTOMATED_NEWS_CATEGORIES.join(", ")})`);
+    }
+    if (str(item.riskTier) === "high-risk") problems.push("a high-risk item needs a named professional");
+    for (const field of AUTOMATED_NEWS_FORBIDDEN_FIELDS) {
+      if (str(item[field])) problems.push(`${field} must be absent: it records a human sign-off that has not happened`);
+    }
+    if (!str(item.sourceCheckedDate)) problems.push("sourceCheckedDate is required");
+    for (const problem of problems) {
+      issues.push(issue(collection, item, "A9", "error",
+        `"${item.slug}" uses automated source verification but ${problem}.`));
+    }
+  }
+  return issues;
+}
+
 // Named author/reviewer must exist in the registry. Deliberately NOT paired
 // with any rule requiring them to be different people: while there is a single
 // approved reviewer, Batir is validly both author and reviewer.
@@ -385,7 +436,7 @@ export function checkPeopleReferences(collections: Collections): ValidationIssue
 
   for (const { collection, item } of eachItem(collections)) {
     const authorId = str(item.authorId);
-    if (authorId && !authors.has(authorId)) {
+    if (authorId && !authors.has(authorId) && !isAutomatedNews(collection, item)) {
       issues.push(issue(collection, item, "C4", "error",
         `"${item.slug}" names authorId "${authorId}", which is not in the author registry.`));
     }
@@ -1450,6 +1501,7 @@ export function validateEditorialRules(
     ...checkTags(collections),
     ...checkCategoryApplicability(collections),
     ...checkPeopleReferences(collections),
+    ...checkAutomatedReviewMode(collections),
     ...checkEditorialHeuristics(collections),
     ...checkAccessibility(collections),
     ...checkGovernance(collections, options),
