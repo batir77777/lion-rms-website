@@ -588,6 +588,14 @@ export default async function DownloadRoute({
               >
                 Request a Quote
               </Link>
+              {serviceItems[0] && (
+                <Link
+                  href={serviceItems[0].href}
+                  className="inline-flex items-center gap-2 rounded-full border border-white/25 px-7 py-3.5 text-base font-semibold text-white transition hover:bg-white/10"
+                >
+                  {serviceItems[0].label} &rarr;
+                </Link>
+              )}
               <Link
                 href={DOWNLOADS_PATH}
                 className="inline-flex items-center gap-2 rounded-full border border-white/25 px-7 py-3.5 text-base font-semibold text-white transition hover:bg-white/10"
