@@ -540,6 +540,29 @@ describe("E. accessibility", () => {
     assert.equal(issues.filter((i) => i.rule === "E2").length, 1);
   });
 
+  test("E3 a news image outside the curated library is an error", () => {
+    const issues = checkAccessibility({
+      news: [validItem({ featuredImageSrc: "https://example.com/x.jpg", featuredImageAlt: "A stylised factory at dusk" })],
+    });
+    const e3 = issues.filter((i) => i.rule === "E3");
+    assert.equal(e3.length, 1);
+    assert.equal(e3[0].severity, "error");
+  });
+
+  test("E3 passes for a registered library image and does not apply to guides", () => {
+    const ok = checkAccessibility({
+      news: [validItem({
+        featuredImageSrc: "/images/news/industrial-premises-og.jpg",
+        featuredImageAlt: "Stylised factory with storage tanks and chimneys at dusk",
+      })],
+    });
+    assert.equal(ok.length, 0);
+    const guide = checkAccessibility({
+      guides: [validItem({ featuredImageSrc: "/img/x.jpg", featuredImageAlt: "Protected escape corridor" })],
+    });
+    assert.equal(guide.filter((i) => i.rule === "E3").length, 0);
+  });
+
   test("no image means no alt-text rules apply", () => {
     const issues = checkAccessibility({ guides: [validItem()] });
     assert.equal(issues.length, 0);
