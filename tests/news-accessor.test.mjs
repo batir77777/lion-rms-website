@@ -34,7 +34,10 @@ before(() => {
 const source = (p) => fs.readFileSync(path.join(appDir, p), "utf8");
 const exists = (p) => fs.existsSync(path.join(appDir, p));
 
-const EXPECTED_SLUGS = [
+// The ten items the news section launched with. This is a floor, not a ceiling:
+// every one must remain published and routable, while further published items
+// are valid additions and are validated by the structural tests below.
+const LAUNCH_SLUGS = [
   "approved-document-b-review-consultation-2026",
   "approved-document-b-second-staircase-september-2026",
   "asbestos-demolition-prosecution-march-2026",
@@ -48,11 +51,21 @@ const EXPECTED_SLUGS = [
 ];
 
 describe("News accessor", () => {
-  test("exposes exactly the ten launch items, all published", async () => {
+  test("exposes every launch item and every published item, all published", async () => {
+    const { news: raw } = await import("../.velite");
     const { publishedNews } = await import("../lib/news");
     const items = publishedNews();
-    assert.equal(items.length, 10);
-    assert.deepEqual(items.map((i) => i.slug).sort(), [...EXPECTED_SLUGS].sort());
+    const slugs = items.map((i) => i.slug);
+    assert.equal(new Set(slugs).size, slugs.length, "duplicate slugs in the accessor");
+    // Data-driven count: the accessor must expose exactly the published items
+    // in the built data - no more, no fewer.
+    const expected = raw.filter((i) => i.status === "published").map((i) => i.slug).sort();
+    assert.deepEqual([...slugs].sort(), expected);
+    // The launch items are a floor: none may be dropped, unpublished or renamed.
+    for (const slug of LAUNCH_SLUGS) {
+      assert.ok(slugs.includes(slug), `launch item missing from the published set: ${slug}`);
+    }
+    assert.ok(items.length >= LAUNCH_SLUGS.length);
     for (const i of items) assert.equal(i.status, "published");
   });
 
@@ -77,8 +90,11 @@ describe("News accessor", () => {
     // The distinction is real in this data: the second-staircase item reports a
     // 2024 circular and is the most recently published of the ten. Ordering by
     // eventDate would bury it.
-    assert.equal(items[0].slug, "approved-document-b-second-staircase-september-2026");
-    assert.equal(items[0].eventDate.slice(0, 4), "2024");
+    // Asserted over the launch items, so later additions cannot displace it:
+    // among the launch set it must still lead.
+    const launch = items.filter((i) => LAUNCH_SLUGS.includes(i.slug));
+    assert.equal(launch[0].slug, "approved-document-b-second-staircase-september-2026");
+    assert.equal(launch[0].eventDate.slice(0, 4), "2024");
   });
 
   test("getNewsItem resolves a published slug and refuses an unknown one", async () => {
@@ -459,7 +475,8 @@ describe("News structured data", () => {
       path: "/news",
       items: items.map((i) => ({ name: i.title, path: `/news/${i.slug}` })),
     });
-    assert.equal(json.mainEntity.itemListElement.length, 10);
+    assert.equal(json.mainEntity.itemListElement.length, items.length);
+    assert.ok(items.length >= LAUNCH_SLUGS.length);
     for (const el of json.mainEntity.itemListElement) {
       assert.match(el.url, /^https:\/\/www\.lionrms\.uk\/news\//);
     }

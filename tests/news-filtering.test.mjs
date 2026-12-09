@@ -134,8 +134,11 @@ describe("Against the real launch data", () => {
     }));
   };
 
-  test("no filters shows all ten", async () => {
-    assert.equal(applyNewsFilters(await cards(), NO_FILTERS).length, 10);
+  test("no filters shows every published item", async () => {
+    const all = await cards();
+    // At least the ten launch items; later published items are additions.
+    assert.ok(all.length >= 10, "fewer published items than the launch set");
+    assert.equal(applyNewsFilters(all, NO_FILTERS).length, all.length);
   });
 
   test("the empty state is reachable by a real combination", async () => {

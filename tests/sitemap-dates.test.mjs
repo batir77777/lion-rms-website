@@ -203,7 +203,7 @@ describe("Aggregation pages derive from the newest item they list", () => {
   });
 });
 
-describe("The 54 Knowledge Centre item dates are unchanged by PR 10", () => {
+describe("The Knowledge Centre item dates are unchanged by PR 10", () => {
   // Pinned from the pre-PR-10 sitemap. These come from content front matter and
   // must not have been touched; if one moves, the derivation was rewritten when
   // it should only have been read.
@@ -214,14 +214,26 @@ describe("The 54 Knowledge Centre item dates are unchanged by PR 10", () => {
   // count itself is expected to grow with genuine content — what this suite
   // still guards is that PR 10's date-sourcing behaviour (front matter only,
   // never a build timestamp) is unchanged.
-  const EXPECTED_ITEM_COUNT = 54;
+  //
+  // The count is derived from the published data rather than pinned: it is the
+  // number of published items across the six collections, and it can never fall
+  // below the 54 that existed when this suite was written.
+  const LAUNCH_ITEM_COUNT = 54;
+  const EXPECTED_ITEM_COUNT =
+    publishedGuides().length +
+    publishedTerms().length +
+    publishedStandards().length +
+    publishedLegislation().length +
+    publishedNews().length +
+    publishedDownloads().length;
 
-  test("exactly 54 content-item URLs are listed", () => {
+  test("every published content item, and only those, has a sitemap URL", () => {
     const items = entries.filter((e) =>
       /\/(guides|glossary|standards|legislation|news|downloads)\/[a-z0-9-]+$/.test(e.url) &&
       !/\/news\/\d{4}$/.test(e.url)
     );
     assert.equal(items.length, EXPECTED_ITEM_COUNT);
+    assert.ok(EXPECTED_ITEM_COUNT >= LAUNCH_ITEM_COUNT, "fewer items than the launch set");
   });
 
   test("each item's date equals its own front-matter date", () => {
