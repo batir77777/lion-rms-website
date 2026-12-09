@@ -285,9 +285,9 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
     source: "67d1ec6 \u2014 the services grid now leads with health & safety, construction, audits and manufacturing, followed by the fire safety services",
   },
   "/services/fire-safety": {
-    lastModified: "2026-11-01",
+    lastModified: "2026-12-09",
     contentHash: "3e2f042c58817cfa",
-    source: "601ba29 \u2014 the Fire Safety Consultancy pointer no longer advertises door inspections or compartmentation",
+    source: "change-record: 2026-12-09 \u2014 search title and description for fire risk assessments, credentials strip added beneath the hero",
   },
   "/services/fire-safety-consultancy": {
     lastModified: "2026-11-01",
@@ -295,14 +295,14 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
     source: "601ba29 \u2014 the Fire Door Inspections and Compartmentation items replaced by one describing visual observation within a fire risk assessment; both standalone surveys are paused",
   },
   "/services/fire-engineering": {
-    lastModified: "2026-08-09",
+    lastModified: "2026-12-09",
     contentHash: "afd00ac050e2c300",
-    source: "c9c3ae9 — new page, carved out of fire-safety's former Fire Engineering and Fire Strategies items (repositioning PR1)",
+    source: "change-record: 2026-12-09 \u2014 search title and description for fire engineering and fire strategies, credentials strip added beneath the hero",
   },
   "/services/health-safety": {
-    lastModified: "2026-10-31",
+    lastModified: "2026-12-09",
     contentHash: "0e6ab5464cca7dd9",
-    source: "08a563d — Workplace Inspections and Audits moved to /services/independent-health-safety-audits, replaced by a pointer at #workplace-audits",
+    source: "change-record: 2026-12-09 \u2014 Legionella Risk Assessments item added, search title and description, credentials strip added beneath the hero",
   },
   "/services/construction-health-safety": {
     lastModified: "2026-11-01",

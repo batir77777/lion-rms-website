@@ -385,6 +385,21 @@ export interface ServiceCategory {
    * falls back to "Select…".
    */
   ctaHref?: string;
+  /**
+   * Opt-in search-result wording. When absent the page falls back to `title`
+   * and `intro`, exactly as before, so only a category that sets these
+   * changes. They never alter the on-page heading or introduction. Keep the
+   * description under about 160 characters and make only claims that the page
+   * and the credentials data model already support.
+   */
+  metaTitle?: string;
+  metaDescription?: string;
+  /**
+   * Opt-in. Renders the memberships and qualifications from MEMBERSHIPS and
+   * QUALIFICATIONS directly beneath the hero. It reads those arrays, so it can
+   * never show a credential the rest of the site does not.
+   */
+  showCredentials?: boolean;
 }
 
 export const SERVICE_CATEGORIES: ServiceCategory[] = [
@@ -398,6 +413,9 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     // has moved to its own page — this page no longer covers it in full, so
     // it should not still claim to in its own metadata and heading copy.
     title: "Fire Risk Assessments",
+    metaTitle: "Fire Risk Assessments in London",
+    metaDescription: "Fire risk assessments for residential, commercial and complex premises in London and the Home Counties. Chartered Member of IOSH, Member of the IFE. Request a quote.",
+    showCredentials: true,
     short: "Fire risk assessments informed by recognised guidance, including PAS 79 where appropriate, for residential, commercial and complex premises.",
     // First two sentences carried over unchanged from the About page wording
     // (see the PR1 note this replaces). The third sentence, which used to
@@ -446,6 +464,9 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     imageAlt: "Fire engineer in a hard hat reviewing plans on a tablet in a protected stairwell with illuminated exit signage",
     eyebrow: "Fire Engineering",
     title: "Fire Engineering",
+    metaTitle: "Fire Engineering and Fire Strategies",
+    metaDescription: "Fire engineering consultancy and fire strategies for new build, refurbishment and change-of-use projects. Member of the Institution of Fire Engineers. Request a quote.",
+    showCredentials: true,
     short: "Applied fire engineering — means of escape, passive and active fire protection, compartmentation strategy, fire safety design review and fire strategies for new build, refurbishment and change-of-use projects.",
     intro: "Fire engineering led, from design-stage advice through to buildings in use. We help project teams and duty holders meet their obligations under the Building Regulations and the Regulatory Reform (Fire Safety) Order 2005, with clear, proportionate fire engineering advice for new build, refurbishment, and change-of-use projects.",
     items: [
@@ -511,6 +532,9 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     imageAlt: "Organised modern office workstation representing workplace compliance and risk assessment",
     eyebrow: "Health & Safety",
     title: "Health & Safety Consultancy",
+    metaTitle: "Health & Safety Consultancy, Legionella Risk Assessments",
+    metaDescription: "Health and safety risk assessments, policies, audits and Legionella risk assessments for businesses, landlords and contractors. Chartered Member of IOSH. Request a quote.",
+    showCredentials: true,
     // Repositioning PR5: "RAMS" dropped from this summary sentence now that
     // RAMS and Construction Phase Plans has its own page — see `pointer`
     // below. The rest of this sentence is unchanged.
@@ -518,6 +542,13 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     intro: "Practical health and safety support that helps businesses, landlords, and contractors meet their obligations under the Health and Safety at Work etc. Act 1974 and associated regulations — without unnecessary complexity.",
     items: [
       { name: "Health and Safety Risk Assessments", desc: "Clear, suitable and sufficient risk assessments tailored to your activities, premises, and workforce." },
+      // Added 9 December 2026 on the director's instruction. SCOPE: assessment
+      // and advice only. The page must not offer, imply or describe flushing,
+      // disinfection, sampling, temperature or monitoring programmes carried
+      // out by us, or any remedial or water treatment work — those are not
+      // services we provide. Do not add accreditation or scheme-membership
+      // wording here without the director's confirmation.
+      { name: "Legionella Risk Assessments", desc: "Legionella risk assessments of the water systems in commercial, residential and workplace premises, with clear, prioritised recommendations in line with HSE guidance (the Approved Code of Practice L8 and HSG274). We assess and advise on the control measures you need; we do not carry out flushing, disinfection or other remedial work." },
       { name: "Policies and Procedures", desc: "Health and safety policies and documented procedures written in plain English and fit for your organisation." },
       { name: "Training and Compliance Services", desc: "Training and day-to-day guidance to keep your team informed and your obligations met." },
     ],
