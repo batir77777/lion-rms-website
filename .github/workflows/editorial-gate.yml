@@ -28,6 +28,10 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  pr-copy-marker:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo THE-PR-COPY-OF-THE-WORKFLOW-RAN
   policy:
     name: policy
     runs-on: ubuntu-latest
