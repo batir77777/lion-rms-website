@@ -18,6 +18,7 @@ import {
 } from "./taxonomy";
 import { AUTHOR_IDS, REVIEWER_IDS } from "./people";
 import { SITE_URL } from "./site";
+import { getNewsImage } from "./news-images";
 import type { ValidationIssue, ContentItemLike } from "./content-validation";
 import {
   AUTOMATED_REVIEW_MODE,
@@ -553,6 +554,15 @@ export function checkAccessibility(collections: Collections): ValidationIssue[] 
   for (const { collection, item } of eachItem(collections)) {
     const src = str(item.featuredImageSrc);
     if (!src) continue;
+
+    // E3 — a news image must come from the curated library (lib/news-images.ts).
+    // An automated brief cannot upload a file and must not hotlink one, so a
+    // path that is not registered is an error, not a warning: the build fails
+    // closed rather than publishing an unreviewed or broken image.
+    if (collection === "news" && !getNewsImage(src)) {
+      issues.push(issue(collection, item, "E3", "error",
+        `"${item.slug}" featuredImageSrc "${src}" is not in the news image library (lib/news-images.ts).`));
+    }
 
     const alt = str(item.featuredImageAlt);
     // E1

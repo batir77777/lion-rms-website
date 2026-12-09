@@ -8,6 +8,9 @@ import MDXContent from "@/components/MDXContent";
 import RelatedContent from "@/components/RelatedContent";
 import NewsCard from "@/components/NewsCard";
 import CorrectionHistory from "@/components/CorrectionHistory";
+import NewsFeaturedImage from "@/components/NewsFeaturedImage";
+import NewsServices from "@/components/NewsServices";
+import { getNewsImage } from "@/lib/news-images";
 import {
   publishedNews,
   getNewsItem,
@@ -288,10 +291,26 @@ function NewsDetail({ slug }: { slug: string }) {
     href: `${DOWNLOADS_PATH}/${d.slug}`,
   }));
 
-  const serviceItems = (item.relatedServices ?? [])
+  // Related services come from the article's own subject: the services it names,
+  // else the service that matches its section, else the two core services. Never
+  // more than three, so the block stays a pointer and not a catalogue.
+  const SERVICE_FALLBACK: Record<string, string[]> = {
+    "fire-safety": ["fire-safety"],
+    "fire-risk-assessments": ["fire-safety"],
+    "health-safety": ["health-safety"],
+  };
+  const serviceSlugs = (item.relatedServices ?? []).length > 0
+    ? (item.relatedServices ?? [])
+    : SERVICE_FALLBACK[item.category] ?? ["fire-safety", "health-safety"];
+  const serviceCards = [...new Set(serviceSlugs)]
     .map((s) => getCategory(s))
     .filter((s): s is NonNullable<typeof s> => Boolean(s))
-    .map((s) => ({ label: s.title, href: `/services/${s.slug}` }));
+    .slice(0, 3)
+    .map((s) => ({ slug: s.slug, title: s.title, short: s.short }));
+  // Reports of prosecutions, enforcement and recalls often concern someone who
+  // was hurt or killed. They get the quietest version of the services block.
+  const reservedTone = ["prosecution", "enforcement", "product-recall"].includes(item.newsCategory);
+  const featured = getNewsImage(item.featuredImageSrc);
 
   const sectorItems = (item.relatedSectors ?? [])
     .map((s) => getSector(s))
@@ -313,7 +332,7 @@ function NewsDetail({ slug }: { slug: string }) {
             style={{ background: "radial-gradient(ellipse, rgba(14,165,160,0.09) 0%, transparent 65%)" }}
           />
         </div>
-        <div className="relative mx-auto max-w-3xl px-4 pb-14 pt-40 sm:px-6">
+        <div className="relative mx-auto max-w-3xl px-4 pb-5 pt-40 sm:px-6 sm:pb-6">
           <div className="mb-6">
             <Breadcrumbs items={crumbs} />
           </div>
@@ -335,12 +354,16 @@ function NewsDetail({ slug }: { slug: string }) {
             <h1 className="text-[clamp(1.8rem,4vw,2.7rem)] font-extrabold leading-[1.12] text-navy-900">
               {item.title}
             </h1>
-            <p className="mt-5 text-lg leading-relaxed text-slate-600">{item.summary}</p>
+            <p className="mt-4 text-lg leading-relaxed text-slate-600 sm:mt-5">{item.summary}</p>
           </Reveal>
         </div>
       </div>
 
-      <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+      {featured && item.featuredImageAlt && (
+        <NewsFeaturedImage image={featured} alt={item.featuredImageAlt} />
+      )}
+
+      <div className="mx-auto max-w-3xl px-4 pb-14 pt-5 sm:px-6 sm:pt-6">
         {/*
           FIXED ORDER, set by the template rather than left to the author:
           1. the general-information notice
@@ -351,18 +374,19 @@ function NewsDetail({ slug }: { slug: string }) {
         <aside
           role="note"
           aria-label="General information notice"
-          className="mb-6 rounded-2xl border border-slate-200 bg-slate-50 p-5"
+          className="mb-4 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 sm:px-5"
         >
           <p className="text-sm leading-relaxed text-slate-700">
-            This is a report of a development in fire or health &amp; safety regulation,
-            written for general information. It is not legal advice, and it does not
-            replace the primary source it cites.
+            This article is for general information about industry news, regulatory
+            developments and enforcement cases. It is not legal or professional advice, and
+            it does not replace the primary source it cites. Take advice on your own
+            circumstances before acting on it.
           </p>
         </aside>
 
         <section
           aria-labelledby="news-record-heading"
-          className="rounded-2xl border border-slate-100 bg-slate-50/60 p-6"
+          className="rounded-2xl border border-slate-100 bg-slate-50/60 p-5 sm:p-6"
         >
           <h2
             id="news-record-heading"
@@ -370,7 +394,7 @@ function NewsDetail({ slug }: { slug: string }) {
           >
             The record
           </h2>
-          <dl className="grid gap-x-8 gap-y-3 text-sm sm:grid-cols-2">
+          <dl className="grid grid-cols-2 gap-x-5 gap-y-3 text-sm sm:gap-x-8">
             {facts.map((f) => (
               <div key={f.label}>
                 <dt className="font-semibold text-navy-900">{f.label}</dt>
@@ -487,43 +511,20 @@ function NewsDetail({ slug }: { slug: string }) {
             { heading: "Later items referring to this", items: followUpItems },
             { heading: "Checklists and templates", items: downloadItems },
             { heading: "Terms used on this page", items: termItems },
-            { heading: "Related service", items: serviceItems },
             { heading: "Related sector", items: sectorItems },
           ]}
         />
 
-        <Reveal>
-          <div
-            className="mt-14 rounded-2xl border p-10 text-center"
-            style={{
-              background: "linear-gradient(135deg,#060e1f 0%,#0c1f3f 50%,#082218 100%)",
-              borderColor: "rgba(14,165,160,0.2)",
-            }}
+        <NewsServices services={serviceCards} reserved={reservedTone} phone={SITE.phone} />
+
+        <p className="mt-8 text-sm">
+          <Link
+            href={NEWS_PATH}
+            className="font-semibold text-teal-700 underline underline-offset-4 hover:text-teal-800"
           >
-            <h2 className="mb-4 text-2xl font-extrabold text-white">
-              Need help acting on this?
-            </h2>
-            <p className="mx-auto mb-7 max-w-lg text-base leading-relaxed text-slate-400">
-              Call {SITE.phone} or get in touch to discuss what this means for your
-              premises and your duties.
-            </p>
-            <div className="flex flex-wrap justify-center gap-4">
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-base font-semibold text-white shadow-lg transition hover:opacity-90"
-                style={{ background: "linear-gradient(135deg,#0f766e,#0e7490)" }}
-              >
-                Request a Quote
-              </Link>
-              <Link
-                href={NEWS_PATH}
-                className="inline-flex items-center gap-2 rounded-full border border-white/25 px-7 py-3.5 text-base font-semibold text-white transition hover:bg-white/10"
-              >
-                All news
-              </Link>
-            </div>
-          </div>
-        </Reveal>
+            ← All news
+          </Link>
+        </p>
       </div>
     </article>
   );
