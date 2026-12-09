@@ -91,5 +91,11 @@
   "allowedStatusWithoutAutomatedMode": [
     "draft",
     "in-review"
+  ],
+  "allowedMdxComponents": [
+    "GlossaryLink",
+    "LegislationLink",
+    "NewsLink",
+    "StandardLink"
   ]
 }
