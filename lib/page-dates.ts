@@ -417,9 +417,9 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
     source: "8822620 — 'What this result is, and is not' disclaimer added",
   },
   "/contact": {
-    lastModified: "2026-11-01",
+    lastModified: "2026-12-09",
     contentHash: "5a0ec6503e8ba626",
-    source: "601ba29 \u2014 the Fire Door Inspection enquiry option removed while that service is paused",
+    source: "contact introduction rewritten, same-day and broad fire-engineering claims removed, Request a Quote added, Legionella enquiry option added",
   },
 };
 

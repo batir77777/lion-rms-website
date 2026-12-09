@@ -245,7 +245,7 @@ describe("The 404 stays out of the sitemap and out of search", () => {
       "/case-studies/multi-site-commercial-compliance-management": ["2026-11-01", "0c47416d786ef83d"],
       "/faq": ["2026-08-01", "5e9fc65d11e998a4"],
       "/check": ["2026-08-01", "5d7da2337a029f59"],
-      "/contact": ["2026-11-01", "5a0ec6503e8ba626"],
+      "/contact": ["2026-12-09", "5a0ec6503e8ba626"],
     };
     assert.equal(Object.keys(EXPECTED).length, 24);
     assert.equal(AUTHORED_ROUTES.length, 24);
