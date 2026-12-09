@@ -10,10 +10,11 @@ name: Editorial gate
 # * The build job does execute the pull request's own build, but with a read-only
 #   token, no secrets, no cache write and no credentials left in the checkout.
 # * Forks are never eligible.
-# * Whatever the outcome, nothing here merges or deploys. Publication is a separate,
-#   deliberate act: the director's approval in the "publish-approval" environment,
-#   or (only once activated) a standing authorisation recorded in
-#   .github/standing-authorisation.json.
+# * The only thing here that touches a merge is the "automerge" job, which arms GitHub's
+#   native auto-merge for editorial pull requests. The merge itself still waits for every
+#   required check, including the director's approval in the "publish-approval" environment
+#   (or, only once activated, a standing authorisation recorded in
+#   .github/standing-authorisation.json). Nothing here deploys.
 # Emergency stop: set the repository variable PUBLISHING_PAUSED to true.
 
 on:
@@ -201,6 +202,39 @@ jobs:
     permissions: {}
     steps:
       - run: echo "Approved by the director in the publish-approval environment."
+
+  # Native GitHub auto-merge. It only ever ARMS the merge: GitHub then merges once every
+  # required check has passed (the "gate", which includes the director's approval where the
+  # policy needs it, and the Vercel check). It never approves anything and never bypasses a
+  # rule. Only editorial pull requests are armed; code, tests, workflows and configuration
+  # are never armed and are merged by hand. While PUBLISHING_PAUSED is true the merge is
+  # disarmed instead, so a re-run after setting the stop also clears any armed merge.
+  automerge:
+    name: automerge
+    needs: policy
+    if: >-
+      needs.policy.outputs.editorial == 'true' &&
+      github.event.pull_request.draft == false &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Arm or disarm auto-merge
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR: ${{ github.event.pull_request.number }}
+          PAUSED: ${{ vars.PUBLISHING_PAUSED }}
+        run: |
+          if [ "$PAUSED" = "true" ]; then
+            gh pr merge "$PR" --disable-auto --repo "$GITHUB_REPOSITORY" || true
+            echo "Emergency stop is on: auto-merge disarmed."
+          else
+            gh pr merge "$PR" --auto --squash --repo "$GITHUB_REPOSITORY"
+            echo "Auto-merge armed: GitHub merges when every required check passes."
+          fi
 
   # THE REQUIRED CHECK.
   gate:

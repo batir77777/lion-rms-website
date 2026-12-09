@@ -1,0 +1,47 @@
+name: Deployment verification
+
+# After every production deployment, and every 20 minutes as a backstop, confirm that
+# the commit on main is live on www.lionrms.uk and that any article it added is publicly
+# reachable with its canonical link, title, structured data and sitemap entry.
+# A problem opens one GitHub issue labelled "deployment-alert", which notifies the owner.
+# It only reads; it never deploys, merges or changes the site.
+#
+# The backstop matters: on 9 December 2026 Vercel began building a merged commit about
+# 36 minutes late, with no error anywhere. A check that waits for an event would never
+# have noticed.
+
+on:
+  deployment_status:
+  schedule:
+    - cron: "*/20 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: deployment-verification
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: verify
+    if: github.event_name != 'deployment_status' || github.event.deployment_status.state == 'success' || github.event.deployment_status.state == 'failure' || github.event.deployment_status.state == 'error'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      deployments: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify the production deployment
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: node .github/gate/verify-deploy.mjs
