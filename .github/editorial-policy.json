@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "description": "Rules applied by the editorial gate to pull requests. Changing this file is a sensitive change and needs the human approval step.",
+  "automationPaths": {
+    "news-brief": {
+      "collection": "news",
+      "newFilePattern": "^content/news/[a-z0-9]+(-[a-z0-9]+)*\\.mdx$"
+    },
+    "article": {
+      "collection": "guides",
+      "newFilePattern": "^content/guides/[a-z0-9]+(-[a-z0-9]+)*\\.mdx$"
+    }
+  },
+  "forbiddenFrontmatterForAutomation": [
+    "reviewerId",
+    "complianceReviewerId",
+    "verifiedBy",
+    "reviewedDate",
+    "nextReviewDue"
+  ],
+  "sourceDomains": [
+    "gov.uk",
+    "gov.wales",
+    "gov.scot",
+    "legislation.gov.uk",
+    "hse.gov.uk",
+    "nationalarchives.gov.uk",
+    "london-fire.gov.uk",
+    "nfcc.org.uk",
+    "bsigroup.com",
+    "iosh.com",
+    "ife.org.uk",
+    "nebosh.org.uk",
+    "bafe.org.uk"
+  ],
+  "maxSourceCheckAgeDays": 7,
+  "duplicateTitleSimilarity": 0.75,
+  "tier2": {
+    "category": "news-brief",
+    "disclosureText": "This article has undergone automated source verification and has not been individually reviewed by a named professional.",
+    "note": "Tier 2 also needs an active, unexpired standing authorisation. Site support is checked from the base branch, not from a flag in this file."
+  },
+  "approvalEnvironment": "publish-approval",
+  "automatedNews": {
+    "reviewMode": "automated-source-verification",
+    "authorId": "lion-rms-news-desk",
+    "allowedCategories": [
+      "enforcement",
+      "prosecution",
+      "consultation",
+      "standards-update",
+      "product-recall",
+      "government-guidance"
+    ],
+    "siteSupport": {
+      "file": "lib/editorial-rules.ts",
+      "markers": [
+        "AUTOMATED_REVIEW_MODE",
+        "NEWS_DESK_AUTHOR_ID",
+        "This article has undergone automated source verification and has not been individually reviewed by a named professional."
+      ]
+    },
+    "forbiddenBodyPhrases": [
+      "reviewed by",
+      "approved by",
+      "verified by",
+      "checked by",
+      "signed off",
+      "professionally reviewed",
+      "peer reviewed",
+      "CMIOSH",
+      "MIFireE",
+      "MIIRSM",
+      "DipFD",
+      "Batir"
+    ],
+    "escalateBodyPhrases": [
+      "you must",
+      "you are required",
+      "you will need to",
+      "this means that you",
+      "we recommend",
+      "we advise",
+      "should comply",
+      "compliant with",
+      "calculation",
+      "calculated",
+      "guarantee"
+    ]
+  },
+  "allowedStatusWithoutAutomatedMode": [
+    "draft",
+    "in-review"
+  ]
+}

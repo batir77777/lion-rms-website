@@ -1,0 +1,44 @@
+name: Standing authorisation expiry reminder
+
+# Weekly. Opens a single issue when the standing authorisation is within 14 days of
+# expiry or has expired. It changes nothing else. The gate itself refuses to use an
+# expired authorisation regardless of this reminder.
+
+on:
+  schedule:
+    - cron: "23 7 * * 1"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: expiry
+        run: node .github/gate/cli.mjs expiry
+      - name: Open a reminder if needed
+        if: steps.expiry.outputs.state == 'expiring' || steps.expiry.outputs.state == 'expired'
+        uses: actions/github-script@v7
+        env:
+          STATE: ${{ steps.expiry.outputs.state }}
+          DAYS: ${{ steps.expiry.outputs.days_left }}
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const title = "Standing authorisation for unattended publication needs a decision";
+            const open = await github.paginate(github.rest.issues.listForRepo, { owner, repo, state: "open", per_page: 100 });
+            if (open.some((i) => i.title === title)) return;
+            const expired = process.env.STATE === "expired";
+            await github.rest.issues.create({
+              owner, repo, title,
+              body: expired
+                ? "The standing authorisation has expired. Unattended publication has stopped and every item now needs the director's approval. To resume, record a new decision in `.github/standing-authorisation.json`."
+                : `The standing authorisation expires in ${process.env.DAYS} days. Renew it in \`.github/standing-authorisation.json\` or let it lapse; after expiry every item needs the director's approval.`,
+            });
