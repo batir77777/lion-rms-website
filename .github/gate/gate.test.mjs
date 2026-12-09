@@ -10,7 +10,9 @@ import { checkUrl } from "./cli.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const policy = JSON.parse(readFileSync(join(here, "..", "editorial-policy.json"), "utf8"));
-const authFile = JSON.parse(readFileSync(join(here, "..", "standing-authorisation.json"), "utf8"));
+// Fixed inactive fixture: the shipped file may be active, and these tests need the inactive case.
+const authFile = { categories: { "news-brief": { active: false, activatedOn: null, expiresOn: null, requiredSupervisedItems: 4, supervisedItems: [], maxDays: 90 } } };
+const shippedAuth = JSON.parse(readFileSync(join(here, "..", "standing-authorisation.json"), "utf8"));
 const TODAY = "2026-12-10";
 
 const news = (over = {}) => {
@@ -236,6 +238,17 @@ test("built output check catches what the front matter reader missed", () => {
   assert.ok(L.verifyBuilt({ headDir: "x", kind: "news-brief", file: "content/news/test-item.mdx", policy, readJsonFile: () => { throw new Error("nope"); } }).length);
   assert.ok(check([item({ status: "published", reviewMode: undefined })], "article").length);
   assert.deepEqual(L.verifyBuilt({ headDir: "x", kind: "other", file: null, policy, readJsonFile: () => [] }), []);
+});
+
+test("the shipped standing authorisation is internally consistent", () => {
+  const c = shippedAuth.categories["news-brief"];
+  if (c.active === true) {
+    assert.ok(c.supervisedItems.length >= c.requiredSupervisedItems, "enough supervised items");
+    assert.ok(c.activatedOn && c.expiresOn, "dates present");
+    assert.ok((Date.parse(c.expiresOn) - Date.parse(c.activatedOn)) / 864e5 <= c.maxDays, "within the maximum period");
+  } else {
+    assert.equal(c.active, false);
+  }
 });
 
 test("expiry reminders", () => {

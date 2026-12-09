@@ -1,13 +1,18 @@
 {
   "version": 1,
-  "description": "Standing authorisation for unattended publication. Inactive. Activation needs the director's written decision, four supervised items and a date no more than 90 days ahead. Changing this file needs the human approval step.",
+  "description": "Standing authorisation for unattended publication of routine factual news briefs, recorded on the director's written decision of 9 December 2026 (14:22 London): automatic publication with retrospective review. Four supervised items are listed. Expires no more than 90 days after activation; renewal needs a new decision. Changing this file needs the human approval step.",
   "categories": {
     "news-brief": {
-      "active": false,
-      "activatedOn": null,
-      "expiresOn": null,
+      "active": true,
+      "activatedOn": "2026-12-09",
+      "expiresOn": "2027-03-08",
       "requiredSupervisedItems": 4,
-      "supervisedItems": [],
+      "supervisedItems": [
+        "PR #55 Leeson Polyurethanes xylene fire prosecution, merged 2026-12-09 (615e1a1)",
+        "PR #58 Tata Steel UK blast furnace gas prosecution, merged 2026-12-09 (2ea90f8)",
+        "PR #59 Building safety regime independent review call for evidence, merged 2026-12-09 (a195c90)",
+        "PR #61 Morgan Motor Company wood dust prosecution, merged 2026-12-09 (a62aede)"
+      ],
       "maxDays": 90
     }
   }
