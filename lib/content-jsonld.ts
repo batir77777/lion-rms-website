@@ -1,6 +1,6 @@
 import { SITE, SITE_URL } from "@/lib/site";
 import { getAuthor } from "@/lib/people";
-import { NEWS_DESK_AUTHOR_ID } from "@/lib/editorial-rules";
+import { NEWS_DESK_AUTHOR_ID, EDITORIAL_AUTHOR_ID, EDITORIAL_AUTHOR_NAME } from "@/lib/editorial-rules";
 
 // ---------------------------------------------------------------------------
 // Structured-data builders for Knowledge Centre content pages
@@ -37,6 +37,16 @@ const publisher = {
 };
 
 export function buildPersonRef(authorId: string) {
+  // The neutral editorial author is an organisation byline, never a Person, so
+  // no job title or personal profile URL is emitted for it.
+  if (authorId === EDITORIAL_AUTHOR_ID) {
+    return {
+      "@type": "Organization",
+      name: EDITORIAL_AUTHOR_NAME,
+      url: SITE_URL,
+      parentOrganization: { "@type": "Organization", name: SITE.name, url: SITE_URL },
+    };
+  }
   const person = getAuthor(authorId);
   if (!person) {
     // Unreachable in practice — authorId is enum-validated against the
