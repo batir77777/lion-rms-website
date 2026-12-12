@@ -416,6 +416,16 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
     contentHash: "5d7da2337a029f59",
     source: "8822620 — 'What this result is, and is not' disclaimer added",
   },
+  "/training": {
+    lastModified: "2026-12-12",
+    contentHash: "0000000000000000",
+    source: "change-record: 2026-12-12 \u2014 new Training index page added with the IOSH Managing Safely\u00ae training section",
+  },
+  "/training/iosh-managing-safely": {
+    lastModified: "2026-12-12",
+    contentHash: "0000000000000000",
+    source: "change-record: 2026-12-12 \u2014 new IOSH Managing Safely\u00ae course page added",
+  },
   "/contact": {
     lastModified: "2026-12-09",
     contentHash: "5a0ec6503e8ba626",

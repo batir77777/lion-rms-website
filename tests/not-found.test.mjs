@@ -142,7 +142,7 @@ describe("The 404 stays out of the sitemap and out of search", () => {
 
   test("_not-found is not registered as an authored route", async () => {
     const { AUTHORED_ROUTES } = await import("../lib/page-dates");
-    assert.equal(AUTHORED_ROUTES.length, 24);
+    assert.equal(AUTHORED_ROUTES.length, 26);
     assert.equal(
       AUTHORED_ROUTES.some((r) => /not-found|404/.test(r)),
       false
@@ -247,8 +247,8 @@ describe("The 404 stays out of the sitemap and out of search", () => {
       "/check": ["2026-08-01", "5d7da2337a029f59"],
       "/contact": ["2026-12-09", "5a0ec6503e8ba626"],
     };
-    assert.equal(Object.keys(EXPECTED).length, 24);
-    assert.equal(AUTHORED_ROUTES.length, 24);
+    assert.equal(Object.keys(EXPECTED).length, 26);
+    assert.equal(AUTHORED_ROUTES.length, 26);
 
     const wrong = [];
     for (const [route, [date, hash]] of Object.entries(EXPECTED)) {
