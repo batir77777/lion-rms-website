@@ -567,6 +567,27 @@ export const AUTOMATED_REVIEW_MODE = "automated-source-verification";
 export const NEWS_DESK_AUTHOR_ID = "lion-rms-news-desk";
 export const NEWS_DESK_NAME = "Lion RMS automated news desk";
 
+// ---------------------------------------------------------------------------
+// Neutral editorial author (director's instruction, 11 December 2026).
+//
+// AI-generated editorial drafts must not carry the director's name before he
+// has reviewed them. This is an organisation byline, like the news desk, and
+// not a person: it is not in the author registry (lib/people.ts), has no
+// profile or credentials, and never links to the About page, which is the
+// director's own profile. The director's own author entry is untouched.
+//
+// It is policed by rule A10 in lib/editorial-validation.ts: guides, news and
+// downloads only, and no item may be published under it unless a named
+// reviewer and a review date are recorded. Moving a draft to the director's
+// name is a deliberate edit of authorId by him; nothing automated does it.
+// ---------------------------------------------------------------------------
+
+export const EDITORIAL_AUTHOR_ID = "lion-rms-editorial";
+export const EDITORIAL_AUTHOR_NAME = "Lion RMS Editorial";
+
+/** The only collections in which the editorial author may appear. */
+export const EDITORIAL_AUTHOR_COLLECTIONS: readonly string[] = ["guides", "news", "downloads"];
+
 export const AUTOMATED_NEWS_DISCLOSURE =
   "This article has undergone automated source verification and has not been individually reviewed by a named professional.";
 

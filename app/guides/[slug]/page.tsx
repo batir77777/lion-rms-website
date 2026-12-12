@@ -16,7 +16,7 @@ import {
   lastModified,
 } from "@/lib/guides";
 import { buildArticleSchema, DEFAULT_OG_IMAGE } from "@/lib/content-jsonld";
-import { getAuthor, getReviewer } from "@/lib/people";
+import { getAuthor, getEditorialByline, getReviewer } from "@/lib/people";
 import {
   SITE,
   getCategory,
@@ -67,7 +67,11 @@ export async function generateMetadata({
       url: path,
       publishedTime: guide.publishedDate,
       modifiedTime: lastModified(guide),
-      authors: author ? [author.name] : undefined,
+      authors: author
+        ? [author.name]
+        : getEditorialByline(guide.authorId)
+          ? [getEditorialByline(guide.authorId)!.name]
+          : undefined,
       images: [guide.featuredImageSrc ?? DEFAULT_OG_IMAGE],
     },
     twitter: {
@@ -91,6 +95,7 @@ export default async function GuidePage({
   const crumbs = buildGuideBreadcrumbs(guide);
   const author = getAuthor(guide.authorId);
   const reviewer = guide.reviewerId ? getReviewer(guide.reviewerId) : undefined;
+  const editorialByline = getEditorialByline(guide.authorId);
 
   const publishedLabel = formatDate(guide.publishedDate);
   const reviewedLabel = formatDate(guide.reviewedDate);
@@ -223,6 +228,12 @@ export default async function GuidePage({
                   </Link>
                   {author.jobTitle ? `, ${author.jobTitle}` : ""}
                 </dd>
+              </div>
+            )}
+            {!author && editorialByline && (
+              <div>
+                <dt className="font-semibold text-navy-900">Prepared by</dt>
+                <dd className="text-slate-600">{editorialByline.name}</dd>
               </div>
             )}
             {reviewer && reviewedLabel && (

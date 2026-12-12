@@ -35,7 +35,7 @@ import { designation, STANDARDS_PATH } from "@/lib/standards";
 import { LEGISLATION_PATH } from "@/lib/legislation";
 import { NEWS_PATH } from "@/lib/news";
 import { buildDigitalDocumentSchema, DEFAULT_OG_IMAGE } from "@/lib/content-jsonld";
-import { getAuthor, getReviewer } from "@/lib/people";
+import { getAuthor, getEditorialByline, getReviewer } from "@/lib/people";
 import { SITE, getCategory, getSector } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -132,6 +132,7 @@ export default async function DownloadRoute({
   const crumbs = buildDownloadBreadcrumbs(item);
   const author = getAuthor(item.authorId);
   const reviewer = item.reviewerId ? getReviewer(item.reviewerId) : undefined;
+  const editorialByline = getEditorialByline(item.authorId);
   const path = `${DOWNLOADS_PATH}/${item.slug}`;
 
   const withdrawn = isWithdrawn(item);
@@ -365,6 +366,12 @@ export default async function DownloadRoute({
                     {author.name}
                   </Link>
                 </dd>
+              </div>
+            )}
+            {!author && editorialByline && (
+              <div>
+                <dt className="font-semibold text-navy-900">Prepared by</dt>
+                <dd className="text-slate-600">{editorialByline.name}</dd>
               </div>
             )}
             {reviewer && formatDate(item.reviewedDate) && (

@@ -15,6 +15,7 @@
 
 import { z } from "zod";
 import { ASSESSOR, CREDENTIALS } from "./site";
+import { EDITORIAL_AUTHOR_ID, EDITORIAL_AUTHOR_NAME } from "./editorial-rules";
 
 export interface Person {
   id: string;
@@ -64,6 +65,16 @@ export function getAuthor(id: string): Person | undefined {
 
 export function getReviewer(id: string): Reviewer | undefined {
   return REVIEWERS.find((r) => r.id === id);
+}
+
+/**
+ * The neutral editorial byline (an organisation, not a person). Returns
+ * undefined for every other id, so a named author never gets one. It carries no
+ * profile, photo or credentials, and callers must not link it to /about, which
+ * is the director's own page.
+ */
+export function getEditorialByline(id: string): { name: string } | undefined {
+  return id === EDITORIAL_AUTHOR_ID ? { name: EDITORIAL_AUTHOR_NAME } : undefined;
 }
 
 export const AUTHOR_IDS = AUTHORS.map((a) => a.id) as [string, ...string[]];

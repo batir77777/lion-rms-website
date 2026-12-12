@@ -25,6 +25,9 @@ import {
   AUTOMATED_NEWS_CATEGORIES,
   AUTOMATED_NEWS_FORBIDDEN_FIELDS,
   NEWS_DESK_AUTHOR_ID,
+  EDITORIAL_AUTHOR_ID,
+  EDITORIAL_AUTHOR_NAME,
+  EDITORIAL_AUTHOR_COLLECTIONS,
   reviewCycleMonths,
   tagsExpected,
   toDateOnly,
@@ -427,6 +430,33 @@ export function checkAutomatedReviewMode(collections: Collections): ValidationIs
   return issues;
 }
 
+/**
+ * A10 - the neutral editorial author cannot be used to publish unreviewed work.
+ *
+ * "Lion RMS Editorial" is the byline for AI-generated editorial drafts, so that
+ * no draft carries the director's name before he has reviewed it. It is allowed
+ * only on guides, news and downloads, and an item that uses it may not be
+ * published unless a named reviewer and a review date are recorded, which only
+ * the director can add. A draft is never held up by this rule.
+ */
+export function checkEditorialAuthor(collections: Collections): ValidationIssue[] {
+  const issues: ValidationIssue[] = [];
+  for (const { collection, item } of eachItem(collections)) {
+    if (str(item.authorId) !== EDITORIAL_AUTHOR_ID) continue;
+
+    if (!EDITORIAL_AUTHOR_COLLECTIONS.includes(collection)) {
+      issues.push(issue(collection, item, "A10", "error",
+        `"${item.slug}" names ${EDITORIAL_AUTHOR_NAME} as author, which is only for ${EDITORIAL_AUTHOR_COLLECTIONS.join(", ")}.`));
+      continue;
+    }
+    if (str(item.status) === "published" && (!str(item.reviewerId) || !str(item.reviewedDate))) {
+      issues.push(issue(collection, item, "A10", "error",
+        `"${item.slug}" is published under ${EDITORIAL_AUTHOR_NAME} without a recorded professional review: reviewerId and reviewedDate are both required.`));
+    }
+  }
+  return issues;
+}
+
 // Named author/reviewer must exist in the registry. Deliberately NOT paired
 // with any rule requiring them to be different people: while there is a single
 // approved reviewer, Batir is validly both author and reviewer.
@@ -437,7 +467,12 @@ export function checkPeopleReferences(collections: Collections): ValidationIssue
 
   for (const { collection, item } of eachItem(collections)) {
     const authorId = str(item.authorId);
-    if (authorId && !authors.has(authorId) && !isAutomatedNews(collection, item)) {
+    if (
+      authorId &&
+      !authors.has(authorId) &&
+      authorId !== EDITORIAL_AUTHOR_ID &&
+      !isAutomatedNews(collection, item)
+    ) {
       issues.push(issue(collection, item, "C4", "error",
         `"${item.slug}" names authorId "${authorId}", which is not in the author registry.`));
     }
@@ -1512,6 +1547,7 @@ export function validateEditorialRules(
     ...checkCategoryApplicability(collections),
     ...checkPeopleReferences(collections),
     ...checkAutomatedReviewMode(collections),
+    ...checkEditorialAuthor(collections),
     ...checkEditorialHeuristics(collections),
     ...checkAccessibility(collections),
     ...checkGovernance(collections, options),

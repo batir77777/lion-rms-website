@@ -40,7 +40,7 @@ import { designation, STANDARDS_PATH } from "@/lib/standards";
 import { LEGISLATION_PATH } from "@/lib/legislation";
 import { downloadsForNews, DOWNLOADS_PATH } from "@/lib/downloads";
 import { buildNewsArticleSchema, buildCollectionPageSchema, DEFAULT_OG_IMAGE } from "@/lib/content-jsonld";
-import { getAuthor, getReviewer } from "@/lib/people";
+import { getAuthor, getEditorialByline, getReviewer } from "@/lib/people";
 import {
   AUTOMATED_NEWS_DISCLOSURE,
   AUTOMATED_REVIEW_MODE,
@@ -260,6 +260,7 @@ function NewsDetail({ slug }: { slug: string }) {
   const automated = item.reviewMode === AUTOMATED_REVIEW_MODE;
   // An automatically source-checked brief never shows a named reviewer.
   const reviewer = !automated && item.reviewerId ? getReviewer(item.reviewerId) : undefined;
+  const editorialByline = getEditorialByline(item.authorId);
   const path = `${NEWS_PATH}/${item.slug}`;
   const facts = datedFacts(item);
   const corrected = wasCorrected(item);
@@ -456,6 +457,12 @@ function NewsDetail({ slug }: { slug: string }) {
                     {author.name}
                   </Link>
                 </dd>
+              </div>
+            )}
+            {!author && editorialByline && (
+              <div>
+                <dt className="font-semibold text-navy-900">Prepared by</dt>
+                <dd className="text-slate-600">{editorialByline.name}</dd>
               </div>
             )}
             {reviewer && formatDate(item.reviewedDate) && (
