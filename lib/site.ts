@@ -68,6 +68,10 @@ export const IMAGES = {
 export const NAV = [
   { label: "Home", href: "/" },
   { label: "Services", href: "/services" },
+  // Added December 2026 with the IOSH Managing Safely® training section. The
+  // header's width budget at 1280px was re-measured when this went in; see
+  // the note in components/Header.tsx.
+  { label: "Training", href: "/training" },
   { label: "Sectors", href: "/sectors" },
   { label: "Free Check", href: "/check" },
   { label: "About", href: "/about" },
@@ -588,6 +592,14 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
         href: "/services/construction-health-safety",
         linkLabel: "View Construction Health & Safety",
       },
+      {
+        id: "iosh-managing-safely",
+        eyebrow: "Training",
+        title: "IOSH Managing Safely® Training",
+        body: "IOSH Managing Safely® for managers, supervisors and team leaders, with in-house and group courses available on enquiry.",
+        href: "/training/iosh-managing-safely",
+        linkLabel: "View IOSH Managing Safely® training",
+      },
     ],
   },
   {
@@ -837,6 +849,14 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
         body: "Independent audits, contractor and subcontractor compliance monitoring and client-side assurance reporting are covered in full on our dedicated page, for construction sites and workplaces alike.",
         href: "/services/independent-health-safety-audits",
         linkLabel: "View Independent Inspections & Audits",
+      },
+      {
+        id: "iosh-managing-safely",
+        eyebrow: "Training",
+        title: "IOSH Managing Safely® Training",
+        body: "IOSH Managing Safely® for site managers, supervisors and team leaders, with in-house and group courses available on enquiry.",
+        href: "/training/iosh-managing-safely",
+        linkLabel: "View IOSH Managing Safely® training",
       },
       // The "Workforce Safety Training and Site Inductions" section moved to
       // /services/health-safety-training, where the fire, workplace and site
@@ -1254,12 +1274,16 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
   {
     // SCOPE BOUNDARY — read before editing any copy on this category.
     //
-    // Lion RMS is NOT an approved or accredited training provider. It holds no
-    // IOSH, NEBOSH, CITB or other awarding-body approval. Nothing here may
-    // claim, imply or hint at one, and no course may be named after an
-    // awarding body's product. The IOSH Training Provider and NEBOSH Learning
-    // Partner applications are unresolved; until one is granted in writing,
-    // neither exists as far as this website is concerned.
+    // The sessions on THIS page are Lion RMS's own practical, non-accredited
+    // workplace sessions. Nothing here may describe them as IOSH, NEBOSH, CITB
+    // or other awarding-body courses, and no session may be named after an
+    // awarding body's product. IOSH Managing Safely® is a different thing: an
+    // IOSH course delivered under an IOSH training licence, with its own page
+    // at /training/iosh-managing-safely and its own copy rules in
+    // lib/training.ts. The two are cross-linked but must never be blended; do
+    // not move IOSH wording onto these cards. The NEBOSH Learning Partner
+    // application remains unresolved: until one is granted in writing,
+    // NEBOSH does not exist as far as this website is concerned.
     //
     // Equally out of bounds, because none of it is settled: session durations,
     // prices, certificate or attendance-certificate arrangements, course
@@ -1414,12 +1438,20 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
           },
           {
             name: "Where a formal qualification is needed",
-            desc: "Some roles call for a regulated qualification or an accredited certificate — operator tickets for plant and access equipment, for instance, or management-level safety qualifications. Where that applies to your people, we will tell you plainly and point you to a provider holding the relevant approval.",
+            desc: "Some roles call for a regulated qualification or an accredited certificate — operator tickets for plant and access equipment, for instance. Where that applies to your people, we will tell you plainly and point you to a provider holding the relevant approval. For managers and supervisors, IOSH Managing Safely® is offered separately as an IOSH course.",
           },
         ],
       },
     ],
     pointers: [
+      {
+        id: "iosh-managing-safely",
+        eyebrow: "Training",
+        title: "IOSH Managing Safely® Training",
+        body: "IOSH Managing Safely® is an IOSH course for managers, supervisors and team leaders. It is separate from the practical sessions on this page; in-house and group courses are available on enquiry.",
+        href: "/training/iosh-managing-safely",
+        linkLabel: "View IOSH Managing Safely® training",
+      },
       {
         id: "training-records",
         eyebrow: "Digital and AI",
@@ -1541,6 +1573,7 @@ export const SERVICE_MENU: ServiceMenuGroup[] = (() => {
         entry("independent-health-safety-audits"),
         entry("manufacturing-industrial-safety"),
         entry("health-safety-training"),
+        { label: "IOSH Managing Safely® training", href: "/training/iosh-managing-safely" },
         entry("compliance-support"),
       ].filter(keep),
     },
@@ -1605,6 +1638,7 @@ export const FOOTER_SERVICE_LINKS: { label: string; href: string }[] = (() => {
     audits && { label: audits.title, href: `/services/${audits.slug}` },
     manufacturing && { label: manufacturing.title, href: `/services/${manufacturing.slug}` },
     training && { label: training.title, href: `/services/${training.slug}` },
+    { label: "IOSH Managing Safely® training", href: "/training/iosh-managing-safely" },
     fra && { label: fra.title, href: `/services/fire-safety#${fra.id}` },
     fsc && { label: fsc.title, href: `/services/${fsc.slug}` },
     fireEngineering && { label: fireEngineering.title, href: `/services/${fireEngineering.slug}` },
@@ -1724,6 +1758,10 @@ export const HOMEPAGE_SERVICE_CLUSTERS: HomepageServiceCluster[] = (() => {
 
   const supportingCards: (HomepageServiceCard | false | undefined)[] = [
     training && { icon: "🎓", title: training.title, desc: training.short, href: `/services/${training.slug}` },
+    // Text only. The IOSH logo and Approved Centre Number are shown on the
+    // course page alone, never on a card: IOSH's Training Provider Handbook
+    // allows them alongside the relevant course, not as a general endorsement.
+    { icon: "📘", title: "IOSH Managing Safely® Training", desc: "IOSH Managing Safely® for managers, supervisors and team leaders. Enquire about in-house and group training for your organisation.", href: "/training/iosh-managing-safely" },
     complianceSupport && { icon: "📋", title: complianceSupport.title, desc: complianceSupport.short, href: `/services/${complianceSupport.slug}` },
   ];
 

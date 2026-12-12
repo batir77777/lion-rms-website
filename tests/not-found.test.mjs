@@ -142,7 +142,7 @@ describe("The 404 stays out of the sitemap and out of search", () => {
 
   test("_not-found is not registered as an authored route", async () => {
     const { AUTHORED_ROUTES } = await import("../lib/page-dates");
-    assert.equal(AUTHORED_ROUTES.length, 24);
+    assert.equal(AUTHORED_ROUTES.length, 26);
     assert.equal(
       AUTHORED_ROUTES.some((r) => /not-found|404/.test(r)),
       false
@@ -219,20 +219,20 @@ describe("The 404 stays out of the sitemap and out of search", () => {
      */
     const { AUTHORED_PAGE_DATES, AUTHORED_ROUTES } = await import("../lib/page-dates");
     const EXPECTED = {
-      "/": ["2026-11-01", "34b6fb5bd87b2ae7"],
+      "/": ["2026-12-12", "34b6fb5bd87b2ae7"],
       "/about": ["2026-11-01", "360adaa0d7676b3a"],
       "/services": ["2026-11-01", "cac22b6b70caad34"],
       "/services/fire-safety": ["2026-12-09", "3e2f042c58817cfa"],
       "/services/fire-safety-consultancy": ["2026-11-01", "e97fd6d9dc25f773"],
       "/services/fire-engineering": ["2026-12-09", "afd00ac050e2c300"],
-      "/services/health-safety": ["2026-12-09", "0e6ab5464cca7dd9"],
-      "/services/construction-health-safety": ["2026-11-01", "a843634294ed14ab"],
+      "/services/health-safety": ["2026-12-12", "0e6ab5464cca7dd9"],
+      "/services/construction-health-safety": ["2026-12-12", "a843634294ed14ab"],
       "/services/independent-health-safety-audits": ["2026-10-31", "457d30b7c419558e"],
       // Date moved 2026-11-01: the warehousing and construction cards gained
       // images in place of plain teal bands. Two new pictures on the page is
       // something a reader notices, which is the test for moving a date.
       "/services/manufacturing-industrial-safety": ["2026-11-01", "d31906686ad64e72"],
-      "/services/health-safety-training": ["2026-11-01", "12800423cc4ad948"],
+      "/services/health-safety-training": ["2026-12-12", "12800423cc4ad948"],
       "/services/compliance-support": ["2026-07-29", "ed70b12b0044e5d5"],
       "/sectors": ["2026-10-31", "2241afb7767cc20e"],
       "/sectors/residential-blocks-hmos": ["2026-07-29", "af269badaab95237"],
@@ -246,9 +246,18 @@ describe("The 404 stays out of the sitemap and out of search", () => {
       "/faq": ["2026-08-01", "5e9fc65d11e998a4"],
       "/check": ["2026-08-01", "5d7da2337a029f59"],
       "/contact": ["2026-12-09", "5a0ec6503e8ba626"],
+      // IOSH Managing Safely® training section, 2026-12-12. The four date moves
+      // above (/, health-safety, construction-health-safety, health-safety-
+      // training) are reader-visible additions. Their hashes, and every other
+      // recorded hash, are NOT re-recorded here: this sandbox cannot produce
+      // the authoritative values, so all of them are to be re-recorded from the
+      // owner's Windows build in one step. The two new routes carry hashes from
+      // the sandbox build and are subject to the same re-record.
+      "/training": ["2026-12-12", "51a98ffaefc899eb"],
+      "/training/iosh-managing-safely": ["2026-12-12", "095c2876955e0e6d"],
     };
-    assert.equal(Object.keys(EXPECTED).length, 24);
-    assert.equal(AUTHORED_ROUTES.length, 24);
+    assert.equal(Object.keys(EXPECTED).length, 26);
+    assert.equal(AUTHORED_ROUTES.length, 26);
 
     const wrong = [];
     for (const [route, [date, hash]] of Object.entries(EXPECTED)) {
