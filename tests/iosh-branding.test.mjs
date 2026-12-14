@@ -29,7 +29,7 @@ const builtPages = (dir = outDir, out = []) => {
 };
 const html = (route) => fs.readFileSync(path.join(outDir, `${route}.html`), "utf8");
 const visibleText = (h) =>
-  h.replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<style[\s\S]*?<\/style>/g, " ").replace(/<[^>]+>/g, " ");
+  h.replace(/<!--[\s\S]*?-->/g, "").replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<style[\s\S]*?<\/style>/g, " ").replace(/<[^>]+>/g, " ");
 
 const COURSE = "training/iosh-managing-safely";
 const TRAINING_ROUTES = ["training", COURSE];
@@ -98,7 +98,7 @@ describe("Terminology and claims", () => {
   });
 
   test("no unsupported accreditation wording on the training pages", () => {
-    const banned = [/accredit/i, /\bIOSH[- ]approved\b/i, /\bapproved (training )?provider\b/i, /licen[cs]ed/i, /\bcertified\b/i, /\bIOSH[- ]certified\b/i];
+    const banned = [/accredit/i, /\bIOSH[- ]approved\b(?! Centre)/i, /\bapproved (training )?provider\b/i, /licen[cs]ed/i, /\bcertified\b/i, /\bIOSH[- ]certified\b/i];
     for (const route of TRAINING_ROUTES) {
       const text = visibleText(html(route));
       for (const re of banned) assert.ok(!re.test(text), `${route} matches ${re}`);
@@ -122,7 +122,7 @@ describe("Metadata, structured data and the enquiry route", () => {
   test("canonical URLs, titles and the Course, FAQPage and BreadcrumbList schemas are present", () => {
     const h = html(COURSE);
     assert.match(h, /<link rel="canonical" href="https:\/\/www\.lionrms\.uk\/training\/iosh-managing-safely"/);
-    assert.match(h, /<title>IOSH Managing Safely® Training in London \| Lion Risk Management Solutions<\/title>/);
+    assert.match(h, /<title>IOSH Managing Safely® Training: UK Live Online and London \| Lion Risk Management Solutions<\/title>/);
     for (const type of ["Course", "FAQPage", "BreadcrumbList"]) assert.ok(h.includes(`"@type":"${type}"`), `missing ${type}`);
     const idx = html("training");
     assert.match(idx, /<link rel="canonical" href="https:\/\/www\.lionrms\.uk\/training"/);
@@ -153,5 +153,57 @@ describe("Metadata, structured data and the enquiry route", () => {
       assert.ok(html(route).includes(link), `${route} does not link to the IOSH course page`);
     }
     assert.ok(html("index").includes('href="/training"'), "the header does not link to /training");
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Added with the 14 December 2026 review: branding is now ACTIVE (provider 4891),
+// delivery formats are stated, and the section stays UK-only.
+// ---------------------------------------------------------------------------
+import crypto from "node:crypto";
+
+describe("Approved Centre 4891 branding is active and correct", () => {
+  test("the logo on disk is byte-identical to the PNG IOSH supplied (SHA-256)", async () => {
+    const { IOSH_BRANDING } = await import("../lib/training.ts");
+    assert.equal(IOSH_BRANDING.approvedCentreNumber, "4891");
+    const file = path.join(repoRoot, "public", IOSH_BRANDING.logo.src);
+    const sha = crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex");
+    assert.equal(sha, "beb2fead671cd3019eff187fb0fe46cdece8a989ae293d73e8e27c36edc34308");
+    assert.deepEqual([IOSH_BRANDING.logo.width, IOSH_BRANDING.logo.height], [416, 574]);
+  });
+
+  test("the course page shows the 4891 logo and number; no other built page does", () => {
+    const course = html(COURSE);
+    assert.ok(course.includes("4891-approved-training-provider"), "logo missing on the course page");
+    assert.match(visibleText(course), /Approved Centre Number: 4891/);
+    for (const file of builtPages()) {
+      const rel = path.relative(outDir, file).split(path.sep).join("/");
+      if (rel === `${COURSE}.html`) continue;
+      assert.ok(!fs.readFileSync(file, "utf8").includes("4891-approved-training-provider"), `${rel} shows the logo`);
+    }
+  });
+});
+
+describe("UK scope and verified delivery facts", () => {
+  test("the course page states classroom and live tutor-led online delivery", () => {
+    const text = visibleText(html(COURSE));
+    assert.match(text, /[Cc]lassroom/);
+    assert.match(text, /live tutor-led online/);
+    assert.match(text, /equivalent of three days/);
+  });
+
+  test("no international, overseas, translated or Uzbekistan wording on the training pages", () => {
+    for (const route of TRAINING_ROUTES) {
+      const text = visibleText(html(route));
+      for (const re of [/uzbek/i, /tashkent/i, /international/i, /overseas/i, /worldwide/i, /translat/i, /russian/i, /\bEBRD\b/]) {
+        assert.ok(!re.test(text), `${route} matches ${re}`);
+      }
+    }
+  });
+
+  test("no certificate-expiry claim until the IOSH brochure and website wording are reconciled", () => {
+    for (const route of TRAINING_ROUTES) {
+      assert.ok(!/does not expire|never expires|valid for life/i.test(visibleText(html(route))), `${route} makes an expiry claim`);
+    }
   });
 });

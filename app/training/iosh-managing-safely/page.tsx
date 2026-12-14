@@ -14,11 +14,12 @@ import { getTrainingCourse, trainingCoursePath, trainingCourseUrl, TRAINING_PATH
  *
  * Copy discipline (the full rules are in lib/training.ts):
  *   - Only what IOSH itself publishes about the course is stated as fact.
- *   - Nothing about Lion RMS's own delivery format, duration, dates, prices,
- *     venue or trainer is stated; each is "agreed at enquiry".
+ *   - Delivery is stated only as the two formats IOSH confirmed on
+ *     14 December 2026 (classroom and live tutor-led online) and the full
+ *     course length IOSH publishes (equivalent to three days). Dates, prices,
+ *     venue and trainer are not stated; each is "agreed at enquiry".
  *   - "IOSH Approved Centre" and the provider logo appear only through
- *     <IoshApprovedCentre />, which renders nothing until IOSH has issued the
- *     Approved Centre Number and logo.
+ *     <IoshApprovedCentre />, using the logo and number IOSH issued (4891).
  *   - Never "accredited", "IOSH-approved" or "licensed".
  */
 
@@ -86,8 +87,12 @@ const FAQS = [
     a: "IOSH requires delegates to attend all sessions and to pass the end-of-course assessment. We confirm the assessment arrangements for your group when you enquire.",
   },
   {
-    q: "Does the certificate expire?",
-    a: "IOSH states that the Managing Safely® certificate does not expire and can be verified online.",
+    q: "How is the course delivered?",
+    a: "We offer IOSH Managing Safely® as live, tutor-led online training across the UK. Classroom and in-house training is focused on London and the Home Counties, with other UK locations by individual arrangement. Dates, venue or platform and joining arrangements are agreed when you enquire.",
+  },
+  {
+    q: "Is there a refresher course?",
+    a: "IOSH offers a one-day Managing Safely® refresher for delegates who have completed the full course. We can explain IOSH's current guidance on refreshers when you enquire.",
   },
   {
     q: "Can you run the course for our organisation?",
@@ -142,7 +147,7 @@ export default function IoshManagingSafelyPage() {
         title="IOSH Managing Safely® Training"
         body={[
           "IOSH Managing Safely® is an IOSH course for managers, supervisors and team leaders who need to understand their health and safety responsibilities, in any sector and any size of organisation.",
-          "Lion Risk Management Solutions Ltd offers the course to organisations in London and the Home Counties. Enquire about in-house, corporate and group training.",
+          "Lion Risk Management Solutions Ltd delivers the course as live tutor-led online training for organisations across the UK. Classroom and in-house corporate training is focused on London and the Home Counties, with other UK locations by individual arrangement.",
         ]}
       >
         <div className="flex flex-wrap gap-4">
@@ -262,11 +267,11 @@ export default function IoshManagingSafelyPage() {
                 },
                 {
                   name: "Certificate",
-                  desc: "IOSH states that the Managing Safely® certificate does not expire and can be verified online.",
+                  desc: "Successful delegates receive an IOSH Managing Safely® certificate, which IOSH states can be verified online.",
                 },
                 {
-                  name: "Format, duration and dates",
-                  desc: "Delivery format, duration, session pattern and dates are agreed with you when you enquire.",
+                  name: "Delivery, duration and dates",
+                  desc: "Live tutor-led online delivery across the UK, or classroom and in-house delivery focused on London and the Home Counties (other UK locations by individual arrangement). IOSH sets the full course at the equivalent of three days. Dates, venue or platform and the session pattern are agreed with you when you enquire.",
                 },
               ].map((item, i) => (
                 <Reveal key={item.name} delay={i * 50}>
@@ -361,7 +366,7 @@ export default function IoshManagingSafelyPage() {
             >
               <p className="mb-3 text-xs font-bold uppercase tracking-[0.16em] text-teal-400">Enquiries</p>
               <h2 className="mb-4 text-2xl font-extrabold text-white">Enquire about IOSH Managing Safely®</h2>
-              <p className="mx-auto mb-7 max-w-xl text-base leading-relaxed text-slate-400">
+              <p className="mx-auto mb-7 max-w-xl text-base leading-relaxed text-slate-300">
                 Tell us who needs the course and where they work, and we will come back to you with
                 the options, availability and pricing for your group.
               </p>

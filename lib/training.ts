@@ -73,9 +73,9 @@ export const TRAINING_COURSES: readonly TrainingCourse[] = [
     summary:
       "IOSH Managing Safely® for managers, supervisors and team leaders in any sector. Enquire about in-house and group training for your organisation.",
     // The root layout appends " | Lion Risk Management Solutions".
-    metaTitle: "IOSH Managing Safely® Training in London",
+    metaTitle: "IOSH Managing Safely® Training: UK Live Online and London",
     metaDescription:
-      "IOSH Managing Safely® training for managers, supervisors and team leaders in London and the Home Counties. Enquire about in-house, corporate and group courses.",
+      "IOSH Managing Safely® for managers: live tutor-led online across the UK, classroom and in-house in London and the Home Counties. Enquire about group courses.",
   },
 ];
 
@@ -96,8 +96,10 @@ export const trainingCourseUrl = (slug: string) => `${SITE_URL}${trainingCourseP
 // that it may appear only alongside the relevant IOSH course, never as a
 // general endorsement of the company or its other services.
 //
-// Neither the number nor the logo file has been supplied yet, so BOTH are
-// null and the page renders NEITHER. Nothing here is a placeholder that could
+// IOSH supplied the logo and number on 14 December 2026 (training provider
+// 4891). The file in public/img/iosh/ is a byte-identical copy of the PNG IOSH
+// sent (tests/iosh-branding.test.mjs checks its SHA-256). If either value is
+// ever removed the page renders NEITHER. Nothing here is a placeholder that could
 // ship by accident: the component that displays them (IoshApprovedCentre)
 // returns null unless both are present, and tests/iosh-branding.test.mjs fails
 // the build if only one is set, if the logo is not under /img/iosh/, or if an
@@ -120,8 +122,13 @@ export interface IoshBranding {
 }
 
 export const IOSH_BRANDING: IoshBranding = {
-  approvedCentreNumber: null,
-  logo: null,
+  approvedCentreNumber: "4891",
+  logo: {
+    src: "/img/iosh/4891-approved-training-provider.png",
+    width: 416,
+    height: 574,
+    alt: "IOSH approved training provider 4891",
+  },
 };
 
 /** True only when BOTH the number and the logo are present. */
