@@ -16,9 +16,11 @@ import { DEFAULT_OG_IMAGE, buildFaqPageSchema } from "@/lib/content-jsonld";
  * Copy discipline. This page may state ONLY:
  *   - that Lion RMS carries out Legionella risk assessments of domestic hot
  *     and cold water systems, as an assessment and advice service;
- *   - the director's own words about his qualification: he holds a City &
- *     Guilds Legionella qualification. No level, date, centre or certificate
- *     number is given, because none has been supplied;
+ *   - nothing about anyone's qualifications, certificates, refresher
+ *     training or expiry dates. On the director's instruction of 14 December
+ *     2026 the page presents Legionella risk assessment as a professional
+ *     service provided by Lion Risk Management Solutions Ltd, and no personal
+ *     qualification or certificate claim is made;
  *   - what HSE publishes in L8 (the Approved Code of Practice, fourth edition,
  *     2013) and HSG274 Part 2 (second edition, 2024).
  *
@@ -28,8 +30,8 @@ import { DEFAULT_OG_IMAGE, buildFaqPageSchema } from "@/lib/content-jsonld";
  * cleaning or any remedial or water-treatment work, cooling-tower or
  * evaporative-system assessment, or any price or turnaround time.
  *
- * Before publication the director confirms: his qualification evidence, the
- * insurance position, and the service scope in the list above.
+ * Before publication the director confirms: the insurance position and the
+ * service scope in the list above.
  */
 
 const PATH = "/services/legionella-risk-assessment";
@@ -139,7 +141,7 @@ const FAQS = [
   },
   {
     q: "Who carries out the assessment?",
-    a: "Batir Turakulov, the director of Lion Risk Management Solutions Ltd, who holds a City & Guilds Legionella qualification and is a Chartered Member of IOSH.",
+    a: "Lion Risk Management Solutions Ltd provides the service as part of its health and safety consultancy. We assess and advise; we do not carry out sampling or remedial work.",
   },
 ];
 
@@ -185,7 +187,7 @@ export default function LegionellaRiskAssessmentPage() {
         title="Legionella Risk Assessment"
         body={[
           "Legionella risk assessments of domestic hot and cold water systems, for landlords, managing agents and employers in London and the Home Counties.",
-          "Each assessment is carried out by Batir Turakulov, who holds a City & Guilds Legionella qualification. We assess and advise; we do not carry out sampling or remedial work.",
+          "We assess and advise; we do not carry out sampling or remedial work.",
         ]}
       >
         <div className="flex flex-wrap gap-4">

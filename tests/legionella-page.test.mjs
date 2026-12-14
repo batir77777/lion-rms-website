@@ -5,7 +5,8 @@ import path from "node:path";
 
 // Copy rules for /services/legionella-risk-assessment (director's instruction,
 // 14 December 2026). The page is assessment and advice only, states the
-// director's own words about his qualification and nothing beyond them, and
+// makes no claim about anyone's qualifications, certificates, refresher
+// training or expiry dates (director's instruction of 14 December 2026), and
 // makes no insurance, accreditation, sampling or remedial-work claim.
 const root = path.resolve(import.meta.dirname, "..");
 const read = (p) => fs.readFileSync(path.join(root, p), "utf8");
@@ -19,9 +20,10 @@ describe("Legionella risk assessment page copy rules", () => {
     assert.match(COPY, /HSG274 Part 2/);
   });
 
-  test("states the City & Guilds qualification in the director's words, with no level or date", () => {
-    assert.match(COPY, /holds a City &(amp;)? Guilds Legionella qualification/);
-    assert.ok(!/(level|Level)\s*\d|NVQ|certificate number|awarded in|since 20\d\d/.test(COPY));
+  test("makes no qualification, certificate, refresher or expiry claim", () => {
+    for (const re of [/City &(amp;)? Guilds/i, /qualif/i, /certificat/i, /refresher/i, /expir/i, /valid for/i, /holds a\b/i, /\bLC[123]\b/, /\bNVQ\b/, /CMIOSH|Chartered Member/i]) {
+      assert.ok(!re.test(COPY), `forbidden qualification wording ${re}`);
+    }
   });
 
   test("makes no insurance, accreditation or scheme claim", () => {

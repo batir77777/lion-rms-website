@@ -79,6 +79,20 @@ const nextConfig = {
         permanent: true,
       },
 
+      // Legacy service URL from the earlier site structure (Search Console
+      // "Not found (404)" report, 14 Dec 2026). The service it described, our
+      // digital compliance records, is now part of the Compliance Management
+      // service, so this is a like-for-like replacement rather than a catch-all.
+      // Deliberately NOT redirected: the eleven /areas/<place> URLs in the same
+      // report. No page replaces a place-specific page, and a redirect to /sectors
+      // or the homepage would be an irrelevant destination that Google treats as
+      // a soft 404. They stay 404 until a real coverage-area page exists.
+      {
+        source: "/services/digital-compliance",
+        destination: "/services/compliance-support",
+        permanent: true,
+      },
+
       // ---------------------------------------------------------------------
       // /resources/fire-safety-checklist -> /downloads (Phase 5A, PR 8A).
       //

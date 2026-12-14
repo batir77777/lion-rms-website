@@ -211,3 +211,37 @@ describe("/services/fire-safety carries no redirect (SEO migration Option C)", (
     assert.equal(asDestination, undefined, "/services/fire-safety should not be any rule's destination either");
   });
 });
+
+describe("Legacy service URL", () => {
+  test("/services/digital-compliance redirects permanently, in one hop, to a real service", async () => {
+    const rules = await loadRedirects();
+    const rule = rules.find((r) => r.source === "/services/digital-compliance");
+    assert.ok(rule, "the legacy digital-compliance URL needs a rule");
+    assert.equal(rule.destination, "/services/compliance-support");
+    assert.equal(rule.permanent, true);
+    const { SERVICE_CATEGORIES } = await import("../lib/site");
+    assert.ok(
+      SERVICE_CATEGORIES.some((c) => c.slug === "compliance-support"),
+      "the destination must be a published service"
+    );
+    assert.equal(
+      rules.some((r) => r.source === rule.destination),
+      false,
+      "the destination must not itself redirect"
+    );
+  });
+
+  test("no rule sends a place page or anything else to the homepage", async () => {
+    const rules = await loadRedirects();
+    for (const rule of rules) {
+      assert.notEqual(rule.destination, "/", `${rule.source} redirects to the homepage`);
+    }
+  });
+
+  test("the /areas/<place> URLs are not redirected by a pattern", async () => {
+    const rules = await loadRedirects();
+    for (const rule of rules.filter((r) => r.source.startsWith("/areas"))) {
+      assert.equal(/[:*]/.test(rule.source), false, `${rule.source} would redirect place pages to an unrelated page`);
+    }
+  });
+});
