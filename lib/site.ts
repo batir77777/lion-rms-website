@@ -420,6 +420,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     metaTitle: "Fire Risk Assessments in London",
     metaDescription: "Fire risk assessments for residential, commercial and complex premises in London and the Home Counties. Chartered Member of IOSH, Member of the IFE. Request a quote.",
     showCredentials: true,
+    ctaHref: "/contact?service=fire-risk-assessment",
     short: "Fire risk assessments informed by recognised guidance, including PAS 79 where appropriate, for residential, commercial and complex premises.",
     // First two sentences carried over unchanged from the About page wording
     // (see the PR1 note this replaces). The third sentence, which used to
@@ -471,6 +472,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     metaTitle: "Fire Engineering and Fire Strategies",
     metaDescription: "Fire engineering consultancy and fire strategies for new build, refurbishment and change-of-use projects. Member of the IFE. Request a quote.",
     showCredentials: true,
+    ctaHref: "/contact?service=fire-strategy",
     short: "Applied fire engineering — means of escape, passive and active fire protection, compartmentation strategy, fire safety design review and fire strategies for new build, refurbishment and change-of-use projects.",
     intro: "Fire engineering led, from design-stage advice through to buildings in use. We help project teams and duty holders meet their obligations under the Building Regulations and the Regulatory Reform (Fire Safety) Order 2005, with clear, proportionate fire engineering advice for new build, refurbishment, and change-of-use projects.",
     items: [
@@ -543,6 +545,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     // Repositioning PR5: "RAMS" dropped from this summary sentence now that
     // RAMS and Construction Phase Plans has its own page — see `pointer`
     // below. The rest of this sentence is unchanged.
+    ctaHref: "/contact?service=health-safety",
     short: "Risk assessments, audits, inspections, policies, competent person support, and compliance advice.",
     intro: "Practical health and safety support that helps businesses, landlords, and contractors meet their obligations under the Health and Safety at Work etc. Act 1974 and associated regulations — without unnecessary complexity.",
     items: [
