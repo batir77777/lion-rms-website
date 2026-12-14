@@ -270,9 +270,9 @@ export interface PageDate {
 
 export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   "/": {
-    lastModified: "2026-11-01",
+    lastModified: "2026-12-12",
     contentHash: "34b6fb5bd87b2ae7",
-    source: "7eca1f4 \u2014 the assessor role and biography on the homepage now lead with chartered health & safety competence",
+    source: "490712a \u2014 Training card added to the homepage service cards",
   },
   "/about": {
     lastModified: "2026-11-01",
@@ -305,9 +305,9 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
     source: "856d29a \u2014 \"Also available\" card linking to the new Legionella Risk Assessment page",
   },
   "/services/construction-health-safety": {
-    lastModified: "2026-11-01",
+    lastModified: "2026-12-12",
     contentHash: "a843634294ed14ab",
-    source: "20e1e44 — retitled \"…and Project Assurance\" and rebuilt around nine service cards, with CDM 2015 advisory raised to the second section and the international wording cut back to capability",
+    source: "490712a \u2014 pointer to the IOSH Managing Safely\u00ae course added",
   },
   "/services/independent-health-safety-audits": {
     lastModified: "2026-10-31",
@@ -352,9 +352,9 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   // the page changed; backdating the sitemap to say otherwise is the exact
   // dishonesty this registry exists to prevent.
   "/services/health-safety-training": {
-    lastModified: "2026-11-01",
+    lastModified: "2026-12-12",
     contentHash: "12800423cc4ad948",
-    source: "d79a9d7 — new page; health & safety and fire safety training, carved out of construction-health-safety#training-inductions",
+    source: "490712a \u2014 IOSH Managing Safely\u00ae pointer added and the scope note now separates it from these sessions",
   },
   "/services/legionella-risk-assessment": {
     lastModified: "2026-12-14",
@@ -420,6 +420,16 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
     lastModified: "2026-08-01",
     contentHash: "5d7da2337a029f59",
     source: "8822620 — 'What this result is, and is not' disclaimer added",
+  },
+  "/training": {
+    lastModified: "2026-12-12",
+    contentHash: "51a98ffaefc899eb",
+    source: "490712a \u2014 new Training index page added with the IOSH Managing Safely\u00ae training section",
+  },
+  "/training/iosh-managing-safely": {
+    lastModified: "2026-12-12",
+    contentHash: "095c2876955e0e6d",
+    source: "490712a \u2014 new IOSH Managing Safely\u00ae course page added",
   },
   "/contact": {
     lastModified: "2026-12-09",

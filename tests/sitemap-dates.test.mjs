@@ -264,8 +264,10 @@ describe("Authored-page content hashes", () => {
       .slice(0, 16);
   };
 
-  test("all 25 authored routes are registered", () => {
-    assert.equal(AUTHORED_ROUTES.length, 25);
+  // 27 since the IOSH Managing Safely® training section added /training and
+  // /training/iosh-managing-safely (2027-12-12).
+  test("all 27 authored routes are registered", () => {
+    assert.equal(AUTHORED_ROUTES.length, 27);
   });
 
   test("every recorded hash matches the page as built", () => {

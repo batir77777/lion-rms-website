@@ -28,6 +28,7 @@ import {
 } from "@/lib/news";
 import { KNOWLEDGE_PATH } from "@/lib/knowledge";
 import { authoredPageDate } from "@/lib/page-dates";
+import { TRAINING_PATH, TRAINING_COURSES, trainingCoursePath } from "@/lib/training";
 
 // ---------------------------------------------------------------------------
 // The sitemap (Phase 5A, PR 10 — sitemap truthfulness).
@@ -97,6 +98,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/sectors",
     "/check",
     "/contact",
+    TRAINING_PATH,
+    ...TRAINING_COURSES.map((c) => trainingCoursePath(c.slug)),
     ...SERVICE_CATEGORIES.map((c) => `/services/${c.slug}`),
     // Standalone service page (app/services/legionella-risk-assessment), not a
     // SERVICE_CATEGORIES entry, so it is listed here by hand.

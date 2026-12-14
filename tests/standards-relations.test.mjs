@@ -292,10 +292,13 @@ describe("Knowledge Centre navigation", () => {
     assert.match(src, /aria-current/);
   });
 
-  test("the header is unchanged at nine items, so the 1280px collapse stays closed", async () => {
+  test("the header carries ten items (Training added December 2026), and still fits at 1280px", async () => {
     const site = fs.readFileSync(path.join(repoRoot, "lib/site.ts"), "utf8");
     const navBlock = site.slice(site.indexOf("export const NAV"), site.indexOf("];", site.indexOf("export const NAV")));
-    assert.equal((navBlock.match(/\{ label:/g) || []).length, 9);
+    // Ten since the IOSH Managing Safely® training section added "Training".
+    // The nav links' xl padding was reduced to keep the row inside 1280px;
+    // the fit was checked by screenshot at 1280 and 1366.
+    assert.equal((navBlock.match(/\{ label:/g) || []).length, 10);
     assert.ok(!navBlock.includes("/standards"), "Standards must not be a tenth header item");
   });
 

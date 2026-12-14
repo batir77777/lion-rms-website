@@ -126,6 +126,13 @@ export default function Header() {
       }`}
     >
       {/*
+        December 2026: a tenth item, "Training", was added for the IOSH
+        Managing Safely® section. It took the nav links' xl padding from
+        px-2.5 to px-2 (4px per link, 40px across ten) so "Request a Quote"
+        still ends inside the container at 1280px; 2xl:px-3.5 is unchanged,
+        so wider screens look as they did. The Services dropdown trigger in
+        components/ServicesMenu.tsx carries the same padding.
+
         The row's intrinsic width, measured at 1280px: logo 49 + nav 824 +
         right group 503 = 1376px, inside a container whose usable width is
         1232px. Nothing shrank, because every item is whitespace-nowrap, so
@@ -175,7 +182,7 @@ export default function Header() {
               <Link
                 key={n.href}
                 href={n.href}
-                className={`relative rounded-lg px-2.5 py-2 text-[15px] font-medium whitespace-nowrap transition-colors 2xl:px-3.5 ${
+                className={`relative rounded-lg px-2 py-2 text-[15px] font-medium whitespace-nowrap transition-colors 2xl:px-3.5 ${
                   active
                     ? "text-teal-700"
                     : "text-slate-600 hover:bg-slate-50 hover:text-navy-900"
