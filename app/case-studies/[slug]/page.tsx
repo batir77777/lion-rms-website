@@ -57,7 +57,7 @@ export default async function CaseStudyPage({
     "@context": "https://schema.org",
     "@type": "Service",
     name: study.title,
-    description: study.metaDescription ?? study.excerpt,
+    description: study.excerpt,
     serviceType: serviceTypes,
     url: `${SITE_URL}/case-studies/${study.slug}`,
     provider: {

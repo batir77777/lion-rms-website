@@ -51,7 +51,7 @@ describe("Guides routing", () => {
     });
     assert.equal(
       withSeoTitle.title,
-      "PAS 79 methodology: how a fire risk assessment is carried out"
+      "PAS 79: how a fire risk assessment is carried out"
     );
     assert.equal(withSeoTitle.alternates.canonical, "/guides/pas-79-methodology-explained");
     assert.ok(withSeoTitle.description.length >= 120 && withSeoTitle.description.length <= 170);
