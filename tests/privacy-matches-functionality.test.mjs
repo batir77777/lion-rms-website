@@ -67,4 +67,15 @@ describe("Privacy policy matches what the site does", () => {
     assert.match(src, /Vercel/);
     assert.match(src, /Self-check data/);
   });
+  test("retention periods are only stated where they are documented by the provider or the law", () => {
+    const src = fs.readFileSync(path.join(root, "app/privacy/page.tsx"), "utf8");
+    // The 12-month enquiry period was never an arrangement anyone had set up
+    // or could verify, so it must not come back without a mechanism behind it.
+    assert.ok(!/"12 months"/.test(src), "an unverified 12-month enquiry retention period is back");
+    // Google documents 16 months of Search Console performance data.
+    assert.match(src, /16 months, as set by Google/);
+    // HMRC: company records are kept for 6 years from the end of the financial year.
+    assert.match(src, /6 years from the end of the financial year/);
+    assert.ok(!/7 years \(HMRC requirement\)/.test(src), "the HMRC period is 6 years, not 7");
+  });
 });

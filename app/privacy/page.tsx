@@ -168,10 +168,12 @@ export default function PrivacyPage() {
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {[
-                  ["Enquiry, contact form and self-check data (no contract)", "12 months"],
+                  ["Enquiries, contact form and self-check submissions that do not lead to a contract", "Only as long as needed to reply and deal with any follow-up (see the note below)"],
                   ["Client records and assessment reports", "7 years from end of contract"],
-                  ["Invoices and financial records", "7 years (HMRC requirement)"],
-                  ["Email correspondence", "7 years"],
+                  ["Invoices and financial records", "6 years from the end of the financial year they relate to (HMRC requirement), longer where the law requires"],
+                  ["Email correspondence with clients", "7 years"],
+                  ["Search Console performance data (aggregate, held by Google)", "16 months, as set by Google"],
+                  ["Website server logs (held by Vercel)", "A short period set by Vercel, typically between one hour and a few days"],
                 ].map(([type, period]) => (
                   <tr key={type}>
                     <td className="py-2 pr-4 text-slate-600">{type}</td>
@@ -181,7 +183,7 @@ export default function PrivacyPage() {
               </tbody>
             </table>
             <p className="mt-3 text-sm text-slate-500">
-              After the retention period, data is securely deleted or anonymised.
+              A copy of each enquiry reaches us by email. Our form provider, Formspree, also keeps its own archive of submissions for as long as its service plan allows. We do not keep enquiry data for longer than is needed for the purpose it was given. After the retention period, data is securely deleted or anonymised.
             </p>
           </Section>
 
