@@ -177,7 +177,7 @@ export default function Header() {
                 href={n.href}
                 className={`relative rounded-lg px-2.5 py-2 text-[15px] font-medium whitespace-nowrap transition-colors 2xl:px-3.5 ${
                   active
-                    ? "text-teal-700"
+                    ? "text-teal-800"
                     : "text-slate-600 hover:bg-slate-50 hover:text-navy-900"
                 }`}
               >
