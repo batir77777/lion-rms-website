@@ -20,20 +20,20 @@ export async function generateMetadata({
   const study = getCaseStudy(slug);
   if (!study) return { title: "Case Study" };
   return {
-    title: study.title,
-    description: study.excerpt,
+    title: study.metaTitle ?? study.title,
+    description: study.metaDescription ?? study.excerpt,
     alternates: { canonical: `/case-studies/${slug}` },
     openGraph: {
       type: "article",
-      title: study.title,
-      description: study.excerpt,
+      title: study.metaTitle ?? study.title,
+      description: study.metaDescription ?? study.excerpt,
       url: `/case-studies/${slug}`,
       images: [DEFAULT_OG_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
-      title: study.title,
-      description: study.excerpt,
+      title: study.metaTitle ?? study.title,
+      description: study.metaDescription ?? study.excerpt,
       images: [DEFAULT_OG_IMAGE],
     },
   };
@@ -57,7 +57,7 @@ export default async function CaseStudyPage({
     "@context": "https://schema.org",
     "@type": "Service",
     name: study.title,
-    description: study.excerpt,
+    description: study.metaDescription ?? study.excerpt,
     serviceType: serviceTypes,
     url: `${SITE_URL}/case-studies/${study.slug}`,
     provider: {

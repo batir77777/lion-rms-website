@@ -40,7 +40,7 @@ const ENQUIRY_HREF = "/contact?service=legionella-risk-assessment";
 const TITLE = "Legionella Risk Assessment";
 const META_TITLE = "Legionella Risk Assessment London & Home Counties";
 const META_DESCRIPTION =
-  "Legionella risk assessments of domestic hot and cold water systems for landlords, managing agents and employers, to HSE L8 and HSG274. London and the Home Counties.";
+  "Legionella risk assessments of domestic hot and cold water systems for landlords, managing agents and employers, to HSE L8 and HSG274. London and Home Counties.";
 
 export const metadata: Metadata = {
   title: META_TITLE,

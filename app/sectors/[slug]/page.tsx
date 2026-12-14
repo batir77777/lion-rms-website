@@ -35,20 +35,20 @@ export async function generateMetadata({
   const sector = getSector(slug);
   if (!sector || !sector.hasPage) return { title: "Sector" };
   return {
-    title: sector.title,
-    description: sector.body ?? sector.summary,
+    title: sector.metaTitle ?? sector.title,
+    description: sector.metaDescription ?? sector.body ?? sector.summary,
     alternates: { canonical: `/sectors/${slug}` },
     openGraph: {
       type: "website",
-      title: sector.title,
-      description: sector.body ?? sector.summary,
+      title: sector.metaTitle ?? sector.title,
+      description: sector.metaDescription ?? sector.body ?? sector.summary,
       url: `/sectors/${slug}`,
       images: [DEFAULT_OG_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
-      title: sector.title,
-      description: sector.body ?? sector.summary,
+      title: sector.metaTitle ?? sector.title,
+      description: sector.metaDescription ?? sector.body ?? sector.summary,
       images: [DEFAULT_OG_IMAGE],
     },
   };
@@ -74,7 +74,7 @@ export default async function SectorDetailPage({
     "@context": "https://schema.org",
     "@type": "Service",
     name: `${sector.title} — Fire & Health & Safety Consultancy`,
-    description: sector.body ?? sector.summary,
+    description: sector.metaDescription ?? sector.body ?? sector.summary,
     serviceType: relatedCategories.map((c) => c.title),
     url: `${SITE_URL}/sectors/${sector.slug}`,
     provider: {

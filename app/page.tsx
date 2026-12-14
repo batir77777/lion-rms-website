@@ -27,9 +27,9 @@ import { DEFAULT_OG_IMAGE } from "@/lib/content-jsonld";
  * tests/site-quality.test.mjs asserts twitter:title === og:title.
  * app/layout.tsx's sitewide defaults are deliberately untouched.
  */
-const HOME_TITLE = "Health & Safety, Construction Safety & Fire Risk Assessments London — Lion RMS";
+const HOME_TITLE = "Health & Safety and Fire Risk Assessments, London | Lion RMS";
 const HOME_DESCRIPTION =
-  "Independent health & safety, construction safety and fire safety consultancy serving London, the Home Counties and the wider UK by arrangement. Site inspections, risk assessments, independent audits, CDM 2015 advisory support, fire risk assessments and fire strategies. Led by Batir Turakulov, Chartered Health & Safety Professional (CMIOSH) and Fire Engineer (MIFireE).";
+  "Health & safety, construction safety and fire risk assessment consultancy across London and the Home Counties. Led by Batir Turakulov CMIOSH MIFireE.";
 
 export const metadata: Metadata = {
   title: HOME_TITLE,

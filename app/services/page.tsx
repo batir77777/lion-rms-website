@@ -11,19 +11,19 @@ import { DEFAULT_OG_IMAGE } from "@/lib/content-jsonld";
 export const metadata: Metadata = {
   title: "Fire Safety and Health & Safety Services in London",
   description:
-    "Health & safety consultancy, construction health & safety and CDM advisory, independent inspections and audits, manufacturing and industrial safety, training, fire risk assessments, fire strategies and fire engineering from Lion RMS.",
+    "Health & safety, construction safety, audits, training, fire risk assessments, fire strategies and fire engineering from Lion RMS in London.",
   alternates: { canonical: "/services" },
   openGraph: {
     type: "website",
     title: "Services",
-    description: "Health & safety consultancy, construction health & safety and CDM advisory, independent inspections and audits, manufacturing and industrial safety, training, fire risk assessments, fire strategies and fire engineering from Lion RMS.",
+    description: "Health & safety, construction safety, audits, training, fire risk assessments, fire strategies and fire engineering from Lion RMS in London.",
     url: "/services",
     images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: "Services",
-    description: "Health & safety consultancy, construction health & safety and CDM advisory, independent inspections and audits, manufacturing and industrial safety, training, fire risk assessments, fire strategies and fire engineering from Lion RMS.",
+    description: "Health & safety, construction safety, audits, training, fire risk assessments, fire strategies and fire engineering from Lion RMS in London.",
     images: [DEFAULT_OG_IMAGE],
   },
 };

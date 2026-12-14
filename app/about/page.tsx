@@ -20,7 +20,7 @@ import { DEFAULT_OG_IMAGE } from "@/lib/content-jsonld";
  * that structurally true rather than a thing to remember.
  */
 const ABOUT_DESCRIPTION =
-  "Lion Risk Management Solutions — a UK health & safety and fire safety consultancy led by Batir Turakulov, Chartered Health & Safety Professional (CMIOSH) and Fire Engineer (MIFireE). Health & safety consultancy, independent inspections and audits, construction health & safety and CDM advisory support, fire risk assessments and fire strategies.";
+  "Lion Risk Management Solutions is a UK health & safety and fire safety consultancy led by Batir Turakulov, Chartered Member of IOSH and Member of the IFE.";
 
 export const metadata: Metadata = {
   title: "About Our Fire and Health & Safety Consultancy",

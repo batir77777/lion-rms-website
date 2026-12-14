@@ -22,7 +22,7 @@ import { buildCollectionPageSchema, DEFAULT_OG_IMAGE } from "@/lib/content-jsonl
 
 const TITLE = "Fire and health & safety news";
 const DESCRIPTION =
-  "Enforcement, prosecutions, consultations, standards updates, recalls and regulatory change in UK fire and health & safety — each reported from its primary source.";
+  "Enforcement, prosecutions, consultations, standards updates and regulatory change in UK fire and health & safety, each reported from its primary source.";
 
 export const metadata: Metadata = {
   title: TITLE,
