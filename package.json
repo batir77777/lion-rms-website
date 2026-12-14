@@ -10,7 +10,7 @@
     "content:build": "velite build --strict --clean",
     "content:validate": "velite build --strict --clean",
     "content:audit": "node scripts/content-audit.mjs",
-    "test": "node --import tsx --test tests/*.test.mjs",
+    "test": "node --import tsx --test --test-concurrency=1 tests/*.test.mjs",
     "search:index": "node scripts/build-search-index.mjs",
     "sitemap:hashes": "node scripts/sitemap-hashes.mjs"
   },
