@@ -73,7 +73,7 @@ export const TRAINING_COURSES: readonly TrainingCourse[] = [
     summary:
       "IOSH Managing Safely® for managers, supervisors and team leaders in any sector. Enquire about in-house and group training for your organisation.",
     // The root layout appends " | Lion Risk Management Solutions".
-    metaTitle: "IOSH Managing Safely® Training: UK Live Online and London",
+    metaTitle: "IOSH Managing Safely® Training, Online & London",
     metaDescription:
       "IOSH Managing Safely® for managers: live tutor-led online across the UK, classroom and in-house in London and the Home Counties. Enquire about group courses.",
   },

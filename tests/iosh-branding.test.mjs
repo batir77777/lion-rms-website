@@ -122,7 +122,7 @@ describe("Metadata, structured data and the enquiry route", () => {
   test("canonical URLs, titles and the Course, FAQPage and BreadcrumbList schemas are present", () => {
     const h = html(COURSE);
     assert.match(h, /<link rel="canonical" href="https:\/\/www\.lionrms\.uk\/training\/iosh-managing-safely"/);
-    assert.match(h, /<title>IOSH Managing Safely® Training: UK Live Online and London \| Lion (?:Risk Management Solutions|RMS)<\/title>/);
+    assert.match(h, /<title>IOSH Managing Safely® Training, Online (?:&amp;|&) London \| Lion (?:Risk Management Solutions|RMS)<\/title>/);
     for (const type of ["Course", "FAQPage", "BreadcrumbList"]) assert.ok(h.includes(`"@type":"${type}"`), `missing ${type}`);
     const idx = html("training");
     assert.match(idx, /<link rel="canonical" href="https:\/\/www\.lionrms\.uk\/training"/);

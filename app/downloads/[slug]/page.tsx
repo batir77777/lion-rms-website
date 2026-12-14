@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import DownloadNextSteps from "@/components/DownloadNextSteps";
+import { DOWNLOAD_NEXT_STEPS } from "@/lib/download-next-steps";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Reveal from "@/components/Reveal";
@@ -420,6 +422,10 @@ export default async function DownloadRoute({
               No sign-up, no email address, and no tracking. Take it and use it.
             </p>
           </section>
+        )}
+
+        {!withdrawn && DOWNLOAD_NEXT_STEPS[item.slug] && (
+          <DownloadNextSteps data={DOWNLOAD_NEXT_STEPS[item.slug]} slug={item.slug} />
         )}
 
         <Reveal>
