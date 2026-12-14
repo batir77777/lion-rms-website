@@ -124,6 +124,7 @@ before(() => {
 // guidesReferencedBy(item) (app/downloads/[slug]/page.tsx), so gaining a
 // referenced guide changes that one route's hash.
 const ROUTES_ADDED_SINCE_PR10 = [
+  "services/legionella-risk-assessment",
   "services/fire-engineering",
   "services/fire-safety-consultancy",
   "services/construction-health-safety",
