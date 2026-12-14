@@ -130,6 +130,8 @@ const ROUTES_ADDED_SINCE_PR10 = [
   "services/independent-health-safety-audits",
   "services/manufacturing-industrial-safety",
   "services/health-safety-training",
+  "training",
+  "training/iosh-managing-safely",
   "sectors/industrial-warehousing",
   "guides/fire-compartmentation-survey-explained",
   "guides/health-and-safety-risk-assessment-explained",
