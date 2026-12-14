@@ -101,6 +101,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     TRAINING_PATH,
     ...TRAINING_COURSES.map((c) => trainingCoursePath(c.slug)),
     ...SERVICE_CATEGORIES.map((c) => `/services/${c.slug}`),
+    // Standalone service page (app/services/legionella-risk-assessment), not a
+    // SERVICE_CATEGORIES entry, so it is listed here by hand.
+    "/services/legionella-risk-assessment",
     ...SECTORS.filter((s) => s.hasPage).map((s) => `/sectors/${s.slug}`),
     ...CASE_STUDIES.map((c) => `/case-studies/${c.slug}`),
   ];

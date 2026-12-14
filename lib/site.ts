@@ -600,6 +600,14 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
         href: "/training/iosh-managing-safely",
         linkLabel: "View IOSH Managing Safely® training",
       },
+      {
+        id: "legionella-risk-assessment",
+        eyebrow: "Also Available",
+        title: "Legionella Risk Assessment",
+        body: "Legionella risk assessments of domestic hot and cold water systems, to HSE L8 and HSG274, for landlords, managing agents and employers. Assessment and advice only.",
+        href: "/services/legionella-risk-assessment",
+        linkLabel: "View Legionella Risk Assessment",
+      },
     ],
   },
   {

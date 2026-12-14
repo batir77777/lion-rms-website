@@ -14,6 +14,7 @@ const SERVICE_LABELS: Record<string, string> = {
   "fire-risk-assessment": "Book a Fire Risk Assessment",
   training: "Enquire about training",
   "iosh-managing-safely": "Enquire about IOSH Managing Safely®",
+  "legionella-risk-assessment": "Request a Legionella Risk Assessment",
 };
 
 /* Campaign parameters carried through with an enquiry when present. */
