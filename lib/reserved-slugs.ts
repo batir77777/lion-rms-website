@@ -27,6 +27,7 @@ export const RESERVED_SLUGS: readonly string[] = [
   "privacy",
   "resources",
   "check",
+  "training",
 
   // Sub-path words used structurally within a vertical (e.g.
   // /guides/category/[slug]) — reserved everywhere, not just where they're

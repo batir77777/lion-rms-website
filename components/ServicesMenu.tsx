@@ -108,7 +108,7 @@ export default function ServicesMenu({ active }: { active: boolean }) {
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((v) => !v)}
-        className={`relative flex items-center gap-1 rounded-lg px-2.5 py-2 text-[15px] font-medium whitespace-nowrap transition-colors 2xl:px-3.5 ${
+        className={`relative flex items-center gap-1 rounded-lg px-2 py-2 text-[15px] font-medium whitespace-nowrap transition-colors 2xl:px-3.5 ${
           active ? "text-teal-700" : "text-slate-600 hover:bg-slate-50 hover:text-navy-900"
         }`}
       >
