@@ -8,7 +8,7 @@ import { FAQS, CTA_PRIMARY_LABEL, CTA_SECONDARY_LABEL, CTA_SECONDARY_HREF } from
 import { DEFAULT_OG_IMAGE } from "@/lib/content-jsonld";
 
 export const metadata: Metadata = {
-  title: "FAQ",
+  title: "Fire and Health & Safety FAQs",
   description:
     "Answers to common questions about fire risk assessments, health & safety compliance, and Lion RMS's compliance management service.",
   alternates: { canonical: "/faq" },

@@ -11,7 +11,7 @@ const DESCRIPTION =
   "Contact Lion Risk Management Solutions for fire risk assessments, fire strategies, health and safety audits and Legionella risk assessments. Request a quote.";
 
 export const metadata: Metadata = {
-  title: "Contact",
+  title: "Contact Fire and Health & Safety Consultants, London",
   description: DESCRIPTION,
   alternates: { canonical: "/contact" },
   openGraph: {

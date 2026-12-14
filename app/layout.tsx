@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: "Fire Engineering & Fire Risk Assessment London — Lion RMS",
-    template: "%s | Lion Risk Management Solutions",
+    template: "%s | Lion RMS",
   },
   description:
     "Health & safety, construction safety and fire safety consultancy across London and the Home Counties. Site inspections, independent audits, CDM 2015 advisory support, fire risk assessments, fire strategies and training. Led by a CMIOSH Chartered health & safety professional and Fire Engineer (MIFireE).",
