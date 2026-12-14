@@ -8,7 +8,7 @@ import { TRAINING_COURSES, trainingCoursePath, TRAINING_PATH } from "@/lib/train
 
 const TITLE = "Health & Safety Training, IOSH Managing Safely®";
 const DESCRIPTION =
-  "Training from Lion RMS: IOSH Managing Safely® for managers, supervisors and team leaders, and practical workplace health and safety and fire safety sessions for your own people.";
+  "IOSH Managing Safely® for managers, supervisors and team leaders, plus practical workplace health and safety and fire safety sessions for your own teams.";
 
 export const metadata: Metadata = {
   title: TITLE,

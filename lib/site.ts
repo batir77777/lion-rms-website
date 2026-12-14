@@ -418,7 +418,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     // it should not still claim to in its own metadata and heading copy.
     title: "Fire Risk Assessments",
     metaTitle: "Fire Risk Assessments in London",
-    metaDescription: "Fire risk assessments for residential, commercial and complex premises in London and the Home Counties. Chartered Member of IOSH, Member of the IFE. Request a quote.",
+    metaDescription: "Fire risk assessments for residential, commercial and complex premises in London and the Home Counties, by a Chartered Member of IOSH. Request a quote.",
     showCredentials: true,
     ctaHref: "/contact?service=fire-risk-assessment",
     short: "Fire risk assessments informed by recognised guidance, including PAS 79 where appropriate, for residential, commercial and complex premises.",
@@ -539,7 +539,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     imageAlt: "Organised modern office workstation representing workplace compliance and risk assessment",
     eyebrow: "Health & Safety",
     title: "Health & Safety Consultancy",
-    metaTitle: "Health & Safety Consultancy, Legionella Risk Assessments",
+    metaTitle: "Health & Safety Consultancy & Legionella Assessments",
     metaDescription: "Health and safety risk assessments, audits, policies and Legionella risk assessments for businesses, landlords and contractors. Chartered Member of IOSH.",
     showCredentials: true,
     // Repositioning PR5: "RAMS" dropped from this summary sentence now that
@@ -1799,8 +1799,12 @@ export const HOMEPAGE_SERVICE_CLUSTERS: HomepageServiceCluster[] = (() => {
 export interface Sector {
   slug: string;
   title: string;
+  /** Search-result title, where the on-page title is too short or too long to serve as one. */
+  metaTitle?: string;
   summary: string;
   body?: string;
+  /** Search-result description (about 150 characters); the on-page `body` is used when this is absent. */
+  metaDescription?: string;
   considerations?: string[];
   relatedServices?: string[]; // slugs into SERVICE_CATEGORIES
   hasPage: boolean;
@@ -1810,6 +1814,7 @@ export const SECTORS: Sector[] = [
   {
     slug: "residential-blocks-hmos",
     title: "Residential Blocks & HMOs",
+    metaDescription: "Fire risk assessments and compliance support for residential blocks, flats and HMOs, with clear, prioritised action plans for landlords and managing agents.",
     summary: "Fire risk assessments and ongoing compliance support for residential blocks, purpose-built flats, and HMOs.",
     body: "Fire risk assessments and ongoing compliance support for residential blocks, purpose-built flats, and HMOs — meeting your duties under the Fire Safety Order for the common parts, with clear, prioritised action plans landlords and managing agents can work through.",
     considerations: [
@@ -1824,6 +1829,7 @@ export const SECTORS: Sector[] = [
   {
     slug: "offices-commercial-workplaces",
     title: "Offices & Commercial Workplaces",
+    metaDescription: "Practical fire safety and health & safety support for offices and commercial workplaces: fire precautions, evacuation planning and risk assessment.",
     summary: "Practical fire safety and health & safety support for offices and commercial workplaces.",
     body: "Practical fire safety and health & safety support for offices and commercial workplaces — general fire precautions, evacuation planning, and day-to-day health & safety risk assessment, delivered with minimal disruption to your business.",
     considerations: [
@@ -1838,6 +1844,8 @@ export const SECTORS: Sector[] = [
   {
     slug: "education",
     title: "Education",
+    metaTitle: "Fire and Health & Safety for Schools and Colleges",
+    metaDescription: "Fire risk assessments and health & safety support for schools and colleges, carried out with site awareness and clear, prioritised recommendations.",
     summary: "Fire risk assessments and health & safety support for schools, colleges, and other education settings.",
     body: "Fire risk assessments and health & safety support for education settings, carried out with the scheduling and site awareness that schools and colleges need — clear, prioritised recommendations that account for higher-occupancy, vulnerable-occupant environments.",
     considerations: [
@@ -1884,6 +1892,7 @@ export const SECTORS: Sector[] = [
     // the service page and the two drift apart.
     slug: "industrial-warehousing",
     title: "Manufacturing, Industrial & Warehousing",
+    metaDescription: "Health and safety and fire risk support for manufacturers, workshops, warehousing and logistics operators, and industrial estate landlords and agents.",
     summary: "Health and safety support for manufacturing plants, production facilities, workshops, warehouses and logistics sites.",
     body: "Manufacturing and industrial premises carry a different risk profile from an office or a retail unit: moving machinery, hot works, hazardous substances, vehicle movements and maintenance activity all running in the same space, often across shifts. We support manufacturers, production facilities, engineering workshops, fabrication shops, warehousing and logistics operators, and the landlords and managing agents responsible for industrial estates.",
     considerations: [

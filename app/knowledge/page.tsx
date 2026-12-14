@@ -16,7 +16,7 @@ import {
 } from "@/lib/knowledge";
 import { buildCollectionPageSchema, DEFAULT_OG_IMAGE } from "@/lib/content-jsonld";
 
-const TITLE = "Knowledge Centre — fire safety and health & safety reference";
+const TITLE = "Knowledge Centre: fire and health & safety reference";
 const DESCRIPTION =
   "Guides, a plain-English glossary, standards, legislation, regulatory news and free downloadable templates for fire safety and health & safety duties in the UK.";
 

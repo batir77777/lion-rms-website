@@ -18,9 +18,9 @@ import {
 } from "@/lib/downloads";
 import { buildCollectionPageSchema, DEFAULT_OG_IMAGE } from "@/lib/content-jsonld";
 
-const TITLE = "Fire and health & safety checklists, records and templates";
+const TITLE = "Free fire and health & safety checklists and templates";
 const DESCRIPTION =
-  "Free checklists, record forms, logbooks and templates for fire and health & safety duties — no sign-up, no email required. General templates to adapt to your premises.";
+  "Free checklists, record forms, logbooks and templates for fire and health & safety duties. No sign-up or email needed. General templates to adapt.";
 
 export const metadata: Metadata = {
   title: TITLE,
