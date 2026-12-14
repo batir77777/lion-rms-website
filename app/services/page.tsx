@@ -9,7 +9,7 @@ import { SERVICES_IN_DISPLAY_ORDER, CTA_PRIMARY_LABEL, CTA_SECONDARY_LABEL, CTA_
 import { DEFAULT_OG_IMAGE } from "@/lib/content-jsonld";
 
 export const metadata: Metadata = {
-  title: "Services",
+  title: "Fire Safety and Health & Safety Services in London",
   description:
     "Health & safety consultancy, construction health & safety and CDM advisory, independent inspections and audits, manufacturing and industrial safety, training, fire risk assessments, fire strategies and fire engineering from Lion RMS.",
   alternates: { canonical: "/services" },

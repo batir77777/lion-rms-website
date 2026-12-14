@@ -11,7 +11,7 @@ import { KNOWLEDGE_PATH, SEARCH_PATH } from "@/lib/knowledge-sections";
  * navigation, footer, skip link and <main> landmark. What it lacked was
  * everything a lost reader actually needs: the heading was the bare numeral
  * "404", the document title was "404: This page could not be found." (which
- * also bypasses the site's "%s | Lion Risk Management Solutions" template),
+ * also bypasses the site's "%s | Lion RMS" template),
  * and there was no explanation and no route onward beyond the standard header.
  *
  * WHY THIS PAGE HAS NO SEARCH FIELD. Rendering SiteSearch here would put the
