@@ -58,11 +58,11 @@ describe("Guides routing", () => {
     assert.equal(withSeoTitle.openGraph.type, "article");
 
     const withoutSeoTitle = await mod.generateMetadata({
-      params: Promise.resolve({ slug: "fire-door-inspections-explained" }),
+      params: Promise.resolve({ slug: "coshh-assessment-explained" }),
     });
     assert.equal(
       withoutSeoTitle.title,
-      "Fire door inspections: what's checked and why it matters"
+      "What Is COSHH and When Is a COSHH Assessment Required?"
     );
   });
 
