@@ -356,15 +356,21 @@ describe("Nothing outside the tags line moved", () => {
       status: "published",
       category: "health-safety",
       publishedDate: "2026-07-29",
-      reviewedDate: "2026-07-29",
-      nextReviewDue: "2026-10-29",
+      // Re-reviewed live on legislation.gov.uk on 14 Dec 2026 (see the legislation
+      // currency commit). The dates below are the review; the category and
+      // publishedDate pins are what this suite actually protects.
+      reviewedDate: "2026-12-14",
+      nextReviewDue: "2027-03-14",
     },
     "content/legislation/management-of-health-and-safety-at-work-regulations-1999.mdx": {
       status: "published",
       category: "health-safety",
       publishedDate: "2026-07-29",
-      reviewedDate: "2026-07-29",
-      nextReviewDue: "2026-10-29",
+      // Re-reviewed live on legislation.gov.uk on 14 Dec 2026 (see the legislation
+      // currency commit). The dates below are the review; the category and
+      // publishedDate pins are what this suite actually protects.
+      reviewedDate: "2026-12-14",
+      nextReviewDue: "2027-03-14",
     },
     "content/news/hse-asbestos-inspection-campaign-2026.mdx": {
       status: "published",
