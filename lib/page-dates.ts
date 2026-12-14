@@ -302,7 +302,7 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   "/services/health-safety": {
     lastModified: "2026-12-14",
     contentHash: "e1b7fa101e1ad0b3",
-    source: "856d29a \u2014 \"Also available\" card linking to the new Legionella Risk Assessment page",
+    source: "856d29a \u2014 \"Also available\" cards linking to the IOSH Managing Safely\u00ae course (490712a) and the new Legionella Risk Assessment page",
   },
   "/services/construction-health-safety": {
     lastModified: "2026-12-12",
