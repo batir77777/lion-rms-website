@@ -13,6 +13,7 @@ import { SITE } from "@/lib/site";
 const SERVICE_LABELS: Record<string, string> = {
   "fire-risk-assessment": "Book a Fire Risk Assessment",
   training: "Enquire about training",
+  "legionella-risk-assessment": "Request a Legionella Risk Assessment",
 };
 
 /* Campaign parameters carried through with an enquiry when present. */
