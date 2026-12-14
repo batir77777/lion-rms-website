@@ -469,7 +469,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     eyebrow: "Fire Engineering",
     title: "Fire Engineering",
     metaTitle: "Fire Engineering and Fire Strategies",
-    metaDescription: "Fire engineering consultancy and fire strategies for new build, refurbishment and change-of-use projects. Member of the Institution of Fire Engineers. Request a quote.",
+    metaDescription: "Fire engineering consultancy and fire strategies for new build, refurbishment and change-of-use projects. Member of the IFE. Request a quote.",
     showCredentials: true,
     short: "Applied fire engineering — means of escape, passive and active fire protection, compartmentation strategy, fire safety design review and fire strategies for new build, refurbishment and change-of-use projects.",
     intro: "Fire engineering led, from design-stage advice through to buildings in use. We help project teams and duty holders meet their obligations under the Building Regulations and the Regulatory Reform (Fire Safety) Order 2005, with clear, proportionate fire engineering advice for new build, refurbishment, and change-of-use projects.",
@@ -504,6 +504,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     // includes visual observation of fire doors and compartmentation, which
     // is how the page now describes it. Do not reinstate either as a
     // standalone offer without Batir saying so.
+    metaDescription: "Fire safety advice for landlords, duty holders and Responsible Persons: fire risk assessments, training and day-to-day guidance. Request a quote.",
     short: "Fire safety advice and support for buildings already in use — fire risk assessments, training, and day-to-day guidance for landlords, duty holders and Responsible Persons.",
     // Reused verbatim from the sentence that used to introduce this content on
     // /services/fire-safety (repositioning PR1), minus its leading "Alongside
@@ -537,7 +538,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     eyebrow: "Health & Safety",
     title: "Health & Safety Consultancy",
     metaTitle: "Health & Safety Consultancy, Legionella Risk Assessments",
-    metaDescription: "Health and safety risk assessments, policies, audits and Legionella risk assessments for businesses, landlords and contractors. Chartered Member of IOSH. Request a quote.",
+    metaDescription: "Health and safety risk assessments, audits, policies and Legionella risk assessments for businesses, landlords and contractors. Chartered Member of IOSH.",
     showCredentials: true,
     // Repositioning PR5: "RAMS" dropped from this summary sentence now that
     // RAMS and Construction Phase Plans has its own page — see `pointer`
@@ -661,6 +662,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     // moves all twenty-four content hashes. The slug and canonical URL are
     // deliberately unchanged.
     title: "Construction Health & Safety and Project Assurance",
+    metaDescription: "Construction health and safety support: site inspections, CDM 2015 advice, RAMS, construction phase plans and project assurance. Request a quote.",
     short: "Site inspections, CDM 2015 advisory support, RAMS and construction phase plans, incident investigation and independent project assurance for construction clients, developers and contractors.",
     intro: "Independent construction health and safety consultancy for UK clients, developers, contractors and project teams — from pre-construction planning and CDM 2015 advisory support through to site delivery and handover. We inspect, advise, investigate and report: you get prioritised findings backed by photographic evidence, recommended actions with owners and dates, and a record of what was raised and what was closed that holds for the life of the project.",
     // Icon cards, as on the Manufacturing and Training pages. No photographs:
@@ -922,6 +924,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     imageAlt: "Health and safety inspection of a construction site",
     eyebrow: "Independent Assurance",
     title: "Independent Health & Safety Inspections and Audits",
+    metaDescription: "Independent health and safety inspections and audits for construction sites and workplaces, one-off or as a regular programme. Request a quote.",
     short: "Independent health and safety inspections and audits for construction sites, workplaces and commercial premises — delivered as one-off assignments or regular inspection programmes.",
     intro: "Independent inspections and audits for developers, contractors, project managers and commercial clients. We assess what is actually happening on site and in the workplace, report prioritised findings supported by photographic evidence, and track corrective actions through to closure. We offer both one-off inspections and regular inspection programmes, and every inspection, finding and action is held in our own digital compliance platform.",
     sections: [
@@ -1144,6 +1147,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     imageAlt: "Health and safety assessment in an industrial workplace",
     eyebrow: "Industrial Safety",
     title: "Manufacturing & Industrial Safety",
+    metaDescription: "Health and safety consultancy for manufacturing and industrial premises: audits, machinery and process safety reviews, COSHH and safe systems of work.",
     short: "Health and safety consultancy for manufacturing, production and industrial premises — audits, inspections, machinery and process safety reviews, hazardous substances, and safe systems of work.",
     intro: "Health and safety consultancy for factories, production facilities, workshops and warehousing. We audit and inspect industrial premises as they actually operate, review the arrangements and controls in place around machinery, processes, substances and contractors, and report prioritised findings with photographic evidence and corrective actions tracked to closure. Statutory thorough examinations, machinery certification and engineering design approval are specialist functions carried out by others; where your site needs one, we identify the gap and tell you what kind of specialist to appoint.",
     sections: [
@@ -1315,6 +1319,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     imageAlt: "Site team receiving a safety briefing before starting work",
     eyebrow: "Training",
     title: "Health & Safety and Fire Safety Training",
+    metaDescription: "Practical fire safety and health and safety training at your premises: fire marshal, manual handling, working at height and COSHH awareness.",
     short:
       "Practical fire safety and health & safety training delivered at your premises — fire marshal, manual handling, working at height, COSHH awareness, site inductions and toolbox talks.",
     intro:
@@ -1480,6 +1485,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     imageAlt: "Compliance records and documentation management",
     eyebrow: "Compliance Support",
     title: "Compliance Management",
+    metaDescription: "Ongoing compliance management: actions tracked to closure, reviews scheduled and records kept audit-ready after every assessment. Request a quote.",
     short: "Every assessment we deliver feeds a live compliance record — actions tracked, reviews scheduled, and documentation audit-ready. Ongoing support to keep your compliance current.",
     intro: "The assessment is the start, not the end. Every assessment feeds into ongoing compliance management: actions tracked to completion, review dates scheduled, and your documentation kept audit-ready. One consultancy supporting your compliance from assessment through to ongoing management.",
     items: [
