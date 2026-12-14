@@ -300,9 +300,9 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
     source: "change-record: 2026-12-09 \u2014 search title and description for fire engineering and fire strategies, credentials strip added beneath the hero",
   },
   "/services/health-safety": {
-    lastModified: "2026-12-09",
-    contentHash: "0e6ab5464cca7dd9",
-    source: "change-record: 2026-12-09 \u2014 Legionella Risk Assessments item added, search title and description, credentials strip added beneath the hero",
+    lastModified: "2026-12-14",
+    contentHash: "e1b7fa101e1ad0b3",
+    source: "856d29a \u2014 \"Also available\" card linking to the new Legionella Risk Assessment page",
   },
   "/services/construction-health-safety": {
     lastModified: "2026-11-01",
@@ -355,6 +355,11 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
     lastModified: "2026-11-01",
     contentHash: "12800423cc4ad948",
     source: "d79a9d7 — new page; health & safety and fire safety training, carved out of construction-health-safety#training-inductions",
+  },
+  "/services/legionella-risk-assessment": {
+    lastModified: "2026-12-14",
+    contentHash: "f5f34788b81f8776",
+    source: "856d29a — new page; Legionella risk assessment of domestic hot and cold water systems, draft for director review",
   },
   "/services/compliance-support": {
     lastModified: "2026-07-29",

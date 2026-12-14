@@ -264,8 +264,8 @@ describe("Authored-page content hashes", () => {
       .slice(0, 16);
   };
 
-  test("all 24 authored routes are registered", () => {
-    assert.equal(AUTHORED_ROUTES.length, 24);
+  test("all 25 authored routes are registered", () => {
+    assert.equal(AUTHORED_ROUTES.length, 25);
   });
 
   test("every recorded hash matches the page as built", () => {

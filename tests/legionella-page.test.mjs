@@ -31,13 +31,18 @@ describe("Legionella risk assessment page copy rules", () => {
   });
 
   test("never offers sampling, flushing, disinfection or remedial work", () => {
-    // These words may appear only as things the page says it does NOT do.
-    const lines = COPY.split("\n")
-      .filter((l) => !/^\s*q:/.test(l)) // FAQ questions only ask; the answers below them carry the negation
-      .filter((l) => /sampl|flush|disinfect|descal|remedial|monitoring programme/i.test(l));
-    assert.ok(lines.length > 0);
-    for (const l of lines) {
-      assert.match(l, /\b(not|No\.|nor)\b|only needed|not usually|needed only|assess and advise|Where the assessment identifies work|Domestic hot/i, `ambiguous line: ${l.trim()}`);
+    // Work at sentence level over whitespace-normalised copy (JSX wraps lines).
+    // These words may appear only in sentences that say we do NOT do them, or
+    // that report what HSE says, or in FAQ questions that merely ask.
+    const text = COPY.replace(/\s+/g, " ");
+    const sentences = text.split(/(?<=[.?!]["'`]?)\s+/).filter((x) => /sampl|flush|disinfect|descal|remedial|monitoring programme/i.test(x));
+    assert.ok(sentences.length >= 3);
+    for (const x of sentences) {
+      assert.match(
+        x,
+        /\bnot\b|\bNo\.|assess and advise|Do you|Where the assessment identifies work|^\W*q:/i,
+        `sentence could read as an offer: ${x.slice(0, 120)}`
+      );
     }
   });
 

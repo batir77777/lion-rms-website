@@ -142,7 +142,7 @@ describe("The 404 stays out of the sitemap and out of search", () => {
 
   test("_not-found is not registered as an authored route", async () => {
     const { AUTHORED_ROUTES } = await import("../lib/page-dates");
-    assert.equal(AUTHORED_ROUTES.length, 24);
+    assert.equal(AUTHORED_ROUTES.length, 25);
     assert.equal(
       AUTHORED_ROUTES.some((r) => /not-found|404/.test(r)),
       false
@@ -225,7 +225,7 @@ describe("The 404 stays out of the sitemap and out of search", () => {
       "/services/fire-safety": ["2026-12-09", "3e2f042c58817cfa"],
       "/services/fire-safety-consultancy": ["2026-11-01", "e97fd6d9dc25f773"],
       "/services/fire-engineering": ["2026-12-09", "afd00ac050e2c300"],
-      "/services/health-safety": ["2026-12-09", "0e6ab5464cca7dd9"],
+      "/services/health-safety": ["2026-12-14", "e1b7fa101e1ad0b3"],
       "/services/construction-health-safety": ["2026-11-01", "a843634294ed14ab"],
       "/services/independent-health-safety-audits": ["2026-10-31", "457d30b7c419558e"],
       // Date moved 2026-11-01: the warehousing and construction cards gained
@@ -246,9 +246,14 @@ describe("The 404 stays out of the sitemap and out of search", () => {
       "/faq": ["2026-08-01", "5e9fc65d11e998a4"],
       "/check": ["2026-08-01", "5d7da2337a029f59"],
       "/contact": ["2026-12-09", "5a0ec6503e8ba626"],
+      // Legionella Risk Assessment page, 2026-12-14 (draft). The new route and
+      // the health-safety card that links to it carry hashes from the sandbox
+      // build; like every other recorded hash they are to be re-recorded from
+      // the owner's Windows build in one step.
+      "/services/legionella-risk-assessment": ["2026-12-14", "f5f34788b81f8776"],
     };
-    assert.equal(Object.keys(EXPECTED).length, 24);
-    assert.equal(AUTHORED_ROUTES.length, 24);
+    assert.equal(Object.keys(EXPECTED).length, 25);
+    assert.equal(AUTHORED_ROUTES.length, 25);
 
     const wrong = [];
     for (const [route, [date, hash]] of Object.entries(EXPECTED)) {
