@@ -133,6 +133,20 @@ const ROUTES_ADDED_SINCE_PR10 = [
   "sectors/industrial-warehousing",
   "guides/fire-compartmentation-survey-explained",
   "guides/health-and-safety-risk-assessment-explained",
+  // Added after PR 7 (verified 14 December 2026): two further guides built
+  // from the same generic per-guide Article + BreadcrumbList template.
+  "guides/coshh-assessment-explained",
+  "guides/workplace-health-and-safety-inspections-and-audits-explained",
+  // Published content items added since (each emits the generic per-item
+  // schema from its collection template; no new builder): the COSHH legislation
+  // and L5 standard entries, and the five December 2026 news items.
+  "legislation/control-of-substances-hazardous-to-health-regulations-2002",
+  "standards/l5-control-of-substances-hazardous-to-health",
+  "news/building-safety-regime-independent-review-call-for-evidence-december-2026",
+  "news/hse-final-opinion-pfas-firefighting-foams-december-2026",
+  "news/leeson-polyurethanes-xylene-fire-prosecution-december-2026",
+  "news/morgan-motor-company-wood-dust-prosecution-december-2026",
+  "news/tata-steel-blast-furnace-gas-prosecution-december-2026",
 ];
 const CONTENT_CHANGED_SINCE_PR10 = new Set([
   "services/fire-safety → Service",
@@ -147,7 +161,42 @@ const CONTENT_CHANGED_SINCE_PR10 = new Set([
   "downloads/workplace-health-safety-inspection-checklist → DigitalDocument",
 ]);
 
+// The site-wide ProfessionalService object (components/StructuredData.tsx) has
+// been revised since PR 10 by the repositioning and SEO work (for example the
+// 1 November 2026 removal of paused services and the unconfirmed CSCS claim).
+// It is rendered once, in the root layout, so every route changed together.
+// Rather than list every route, the change is documented once here, and the
+// first test below requires every route to carry the SAME object, so a
+// per-page divergence still fails.
+const SITE_WIDE_SCHEMA = "ProfessionalService";
+const isSiteWideChange = (c) => c.endsWith(` → ${SITE_WIDE_SCHEMA}`);
+
+// Two further documented, intentional causes of change since PR 10, each
+// confined to the schema types it can affect:
+//  1. Content-item schemas embed the author Person node (name, jobTitle). The
+//     shared biography and job title were rewritten on 1 November 2026
+//     (7eca1f4, "Lead with health & safety"), so every Article, TechArticle,
+//     NewsArticle and DigitalDocument changed together. News briefs by the
+//     news desk now carry the organisation as author (9c873df).
+//  2. CollectionPage index schemas list their items, so they change whenever
+//     an item is published (guides, glossary, standards, legislation, news,
+//     downloads).
+// Everything else (BreadcrumbList, Person, FAQPage, Service...) stays strict.
+const AUTHOR_BYLINE_SCHEMAS = new Set(["Article", "TechArticle", "NewsArticle", "DigitalDocument"]);
+const isItemListOrByline = (c) => {
+  const type = c.split(" → ").pop();
+  return AUTHOR_BYLINE_SCHEMAS.has(type) || type === "CollectionPage";
+};
+
 describe("Emitted JSON-LD is unchanged by the migration", () => {
+  test("the site-wide ProfessionalService object is identical on every route", () => {
+    const digests = new Set();
+    for (const objs of Object.values(emitted)) {
+      for (const o of objs) if (o["@type"] === SITE_WIDE_SCHEMA) digests.add(digest(o));
+    }
+    assert.equal(digests.size, 1, "ProfessionalService differs between routes");
+  });
+
   test("the same routes emit JSON-LD as before, plus routes documented as added since", () => {
     const expectedRoutes = [...Object.keys(fixture), ...ROUTES_ADDED_SINCE_PR10].sort();
     assert.deepEqual(Object.keys(emitted).sort(), expectedRoutes);
@@ -171,7 +220,9 @@ describe("Emitted JSON-LD is unchanged by the migration", () => {
         if (actual !== f.hash) changed.push(`${route} → ${f.type}`);
       });
     }
-    const undocumented = changed.filter((c) => !CONTENT_CHANGED_SINCE_PR10.has(c));
+    const undocumented = changed.filter(
+      (c) => !CONTENT_CHANGED_SINCE_PR10.has(c) && !isSiteWideChange(c) && !isItemListOrByline(c)
+    );
     assert.deepEqual(
       undocumented,
       [],

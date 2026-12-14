@@ -257,7 +257,7 @@ export default async function ServiceDetailPage({
                               aria-hidden
                               className="flex h-full w-full items-center justify-center bg-slate-50 px-6 text-center"
                             >
-                              <span className="text-sm font-semibold uppercase tracking-[0.18em] text-slate-400">
+                              <span className="text-sm font-semibold uppercase tracking-[0.18em] text-slate-500">
                                 Platform screenshot to follow
                               </span>
                             </div>
@@ -271,7 +271,7 @@ export default async function ServiceDetailPage({
                               </span>
                             )}
                             {pointer.media.disclosure && (
-                              <span className="mt-1 block text-xs leading-relaxed text-slate-400">
+                              <span className="mt-1 block text-xs leading-relaxed text-slate-500">
                                 {pointer.media.disclosure}
                               </span>
                             )}

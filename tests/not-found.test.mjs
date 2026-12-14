@@ -14,6 +14,7 @@
 // index, which is built from the same .next/server/app directory the 404 is
 // emitted into.
 
+import { expectedSitemapCount, expectedItemCount } from "./helpers/expected-counts.mjs";
 import { test, describe, before } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -133,7 +134,8 @@ describe("The 404 stays out of the sitemap and out of search", () => {
     const mod = await import("../app/sitemap.ts");
     const fn = typeof mod.default === "function" ? mod.default : mod.default.default;
     const entries = await fn();
-    assert.equal(entries.length, 86, `the sitemap should still list 86 URLs, found ${entries.length}`);
+    const expectedUrls = expectedSitemapCount();
+    assert.equal(entries.length, expectedUrls, `the sitemap should list ${expectedUrls} URLs, found ${entries.length}`);
     const offenders = entries
       .map((e) => new URL(e.url).pathname)
       .filter((p) => /not-found|404/.test(p));
@@ -267,13 +269,14 @@ describe("The 404 stays out of the sitemap and out of search", () => {
     assert.ok(dates.size >= 4, "the registry has collapsed to too few distinct dates");
   });
 
-  test("the index still holds exactly 54 pages", () => {
+  test("the index holds exactly one page per published content item", () => {
     // The 404 is emitted into the same directory the index is built from, so
     // this is the number that would move if the allow-list ever stopped
     // filtering it. 52 through PR6; +1 for
     // guides/fire-compartmentation-survey-explained; +1 for PR 7's
     // guides/health-and-safety-risk-assessment-explained.
     const fragments = fs.readdirSync(path.join(repoRoot, "public/pagefind/fragment"));
-    assert.equal(fragments.length, 54, `expected 54 indexed pages, found ${fragments.length}`);
+    const expectedPages = expectedItemCount();
+    assert.equal(fragments.length, expectedPages, `expected ${expectedPages} indexed pages, found ${fragments.length}`);
   });
 });
