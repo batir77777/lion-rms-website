@@ -6,7 +6,7 @@
 // footer, skip link and <main> landmark. What it lacked was everything a lost
 // reader needs: the heading was the bare numeral "404", the document title was
 // "404: This page could not be found." (which also bypasses the site's
-// "%s | Lion Risk Management Solutions" template), and there was no
+// "%s | Lion RMS" template), and there was no
 // explanation and no route onward.
 //
 // Two things this suite pins that are easy to get wrong later. The 404 must
@@ -59,7 +59,7 @@ describe("The 404 exists and is ours", () => {
   test("the title follows the site template rather than bypassing it", () => {
     const title = html().match(/<title>([^<]*)<\/title>/)?.[1] ?? "";
     assert.match(title, /Page not found/);
-    assert.match(title, /Lion Risk Management Solutions/);
+    assert.match(title, / \| Lion RMS$/);
   });
 
   test("it is marked noindex, and still followable", () => {

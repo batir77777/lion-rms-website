@@ -7,7 +7,7 @@ import { SECTORS, CTA_PRIMARY_LABEL, CTA_SECONDARY_LABEL, CTA_SECONDARY_HREF } f
 import { DEFAULT_OG_IMAGE } from "@/lib/content-jsonld";
 
 export const metadata: Metadata = {
-  title: "Sectors",
+  title: "Fire and Health & Safety Consultancy by Sector",
   description:
     "Fire safety and health & safety consultancy across residential, commercial, and construction sectors — with dedicated expertise in residential blocks & HMOs, offices & commercial workplaces, and education.",
   alternates: { canonical: "/sectors" },
