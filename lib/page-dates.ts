@@ -300,9 +300,9 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
     source: "change-record: 2026-12-09 \u2014 search title and description for fire engineering and fire strategies, credentials strip added beneath the hero",
   },
   "/services/health-safety": {
-    lastModified: "2026-12-12",
-    contentHash: "0e6ab5464cca7dd9",
-    source: "490712a \u2014 pointer to the IOSH Managing Safely\u00ae course added",
+    lastModified: "2026-12-14",
+    contentHash: "e1b7fa101e1ad0b3",
+    source: "856d29a \u2014 \"Also available\" cards linking to the IOSH Managing Safely\u00ae course (490712a) and the new Legionella Risk Assessment page",
   },
   "/services/construction-health-safety": {
     lastModified: "2026-12-12",
@@ -355,6 +355,11 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
     lastModified: "2026-12-12",
     contentHash: "12800423cc4ad948",
     source: "490712a \u2014 IOSH Managing Safely\u00ae pointer added and the scope note now separates it from these sessions",
+  },
+  "/services/legionella-risk-assessment": {
+    lastModified: "2026-12-14",
+    contentHash: "f5f34788b81f8776",
+    source: "856d29a — new page; Legionella risk assessment of domestic hot and cold water systems, draft for director review",
   },
   "/services/compliance-support": {
     lastModified: "2026-07-29",
