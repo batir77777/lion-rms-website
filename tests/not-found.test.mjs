@@ -221,13 +221,13 @@ describe("The 404 stays out of the sitemap and out of search", () => {
      */
     const { AUTHORED_PAGE_DATES, AUTHORED_ROUTES } = await import("../lib/page-dates");
     const EXPECTED = {
-      "/": ["2026-12-15", "aac197ee88cd8fa1"],
+      "/": ["2026-12-15", "1f6b489916ecb110"],
       "/about": ["2026-11-01", "5143ea10ed1a81d8"],
-      "/services": ["2026-12-15", "3e03703e57967b4b"],
+      "/services": ["2026-12-15", "de160e0b17cb50b9"],
       "/services/fire-safety": ["2026-12-09", "bd6706ce043c2134"],
       "/services/fire-safety-consultancy": ["2026-11-01", "dcecb9f3692ef2d4"],
       "/services/fire-engineering": ["2026-12-09", "edf36cbf80baadab"],
-      "/services/health-safety": ["2026-12-14", "d0d1a49e9b0d01a3"],
+      "/services/health-safety": ["2026-12-15", "545cfdf05874d4d0"],
       "/services/construction-health-safety": ["2026-12-12", "d79591ba60687437"],
       "/services/independent-health-safety-audits": ["2026-10-31", "b478f38a5cdbde06"],
       // Date moved 2026-11-01: the warehousing and construction cards gained
@@ -261,7 +261,7 @@ describe("The 404 stays out of the sitemap and out of search", () => {
       // the health-safety card that links to it carry hashes from the sandbox
       // build; like every other recorded hash they are to be re-recorded from
       // the owner's Windows build in one step.
-      "/services/legionella-risk-assessment": ["2026-12-14", "b62a658cb9d1ac17"],
+      "/services/legionella-risk-assessment": ["2026-12-15", "ddf58effd1f0a0b1"],
     };
     assert.equal(Object.keys(EXPECTED).length, 27);
     assert.equal(AUTHORED_ROUTES.length, 27);

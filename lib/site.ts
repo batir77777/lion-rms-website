@@ -556,7 +556,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
       // out by us, or any remedial or water treatment work — those are not
       // services we provide. Do not add accreditation or scheme-membership
       // wording here without the director's confirmation.
-      { name: "Legionella Risk Assessments", desc: "Legionella risk assessments of the water systems in commercial, residential and workplace premises, with clear, prioritised recommendations in line with HSE guidance (the Approved Code of Practice L8 and HSG274). We assess and advise on the control measures you need; we do not carry out flushing, disinfection or other remedial work." },
+      { name: "Legionella Risk Assessments", desc: "Legionella risk assessments of domestic hot and cold water systems in residential, commercial and workplace premises, with clear, prioritised recommendations in line with HSE guidance (the Approved Code of Practice L8 and HSG274). We assess and advise on the control measures you need; we do not carry out flushing, disinfection or other remedial work." },
       { name: "Policies and Procedures", desc: "Health and safety policies and documented procedures written in plain English and fit for your organisation." },
       { name: "Training and Compliance Services", desc: "Training and day-to-day guidance to keep your team informed and your obligations met." },
     ],
@@ -608,7 +608,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
         id: "legionella-risk-assessment",
         eyebrow: "Also Available",
         title: "Legionella Risk Assessment",
-        body: "Legionella risk assessments of domestic hot and cold water systems, to HSE L8 and HSG274, for landlords, managing agents and employers. Assessment and advice only.",
+        body: "Legionella risk assessments of domestic hot and cold water systems in residential, commercial and workplace premises, to HSE L8 and HSG274. Assessment and advice only.",
         href: "/services/legionella-risk-assessment",
         linkLabel: "View Legionella Risk Assessment",
       },
@@ -1772,7 +1772,7 @@ export const HOMEPAGE_SERVICE_CLUSTERS: HomepageServiceCluster[] = (() => {
     // anyone's qualifications, certificates, refresher training or expiry
     // dates. Assessment and advice only. Merge only once insurance cover is
     // confirmed (see PR #86 and app/services/legionella-risk-assessment).
-    { icon: "💧", title: "Legionella Risk Assessment", desc: "Legionella risk assessments of domestic hot and cold water systems, to HSE L8 and HSG274, for landlords, managing agents and employers. Assessment and advice only.", href: "/services/legionella-risk-assessment" },
+    { icon: "💧", title: "Legionella Risk Assessment", desc: "Legionella risk assessments of domestic hot and cold water systems in residential, commercial and workplace premises, to HSE L8 and HSG274. Assessment and advice only.", href: "/services/legionella-risk-assessment" },
   ];
 
   const fireCards: (HomepageServiceCard | false | undefined)[] = [

@@ -83,8 +83,8 @@ export default function ServicesPage() {
                   Legionella Risk Assessment
                 </h2>
                 <p className="mt-2 max-w-2xl text-base leading-relaxed text-slate-500">
-                  Legionella risk assessments of domestic hot and cold water systems, to HSE L8 and
-                  HSG274, for landlords, managing agents and employers. Assessment and advice only.
+                  Legionella risk assessments of domestic hot and cold water systems in residential, commercial and workplace premises,
+                  to HSE L8 and HSG274. Assessment and advice only.
                 </p>
               </div>
               <span className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-teal-700 transition-all group-hover:gap-2.5">
