@@ -288,8 +288,8 @@ export interface PageDate {
 export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   "/": {
     lastModified: "2026-12-15",
-    contentHash: "aac197ee88cd8fa1",
-    source: "b495010 \u2014 Legionella Risk Assessment card added to the homepage service cards",
+    contentHash: "1f6b489916ecb110",
+    source: "a02b84a \u2014 Legionella Risk Assessment card states the aligned service scope",
   },
   "/about": {
     lastModified: "2026-11-01",
@@ -298,8 +298,8 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   },
   "/services": {
     lastModified: "2026-12-15",
-    contentHash: "3e03703e57967b4b",
-    source: "b495010 \u2014 Legionella Risk Assessment listed on the services index",
+    contentHash: "de160e0b17cb50b9",
+    source: "a02b84a \u2014 Legionella Risk Assessment entry states the aligned service scope",
   },
   "/services/fire-safety": {
     lastModified: "2026-12-09",
@@ -317,9 +317,9 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
     source: "change-record: 2026-12-09 \u2014 search title and description for fire engineering and fire strategies, credentials strip added beneath the hero",
   },
   "/services/health-safety": {
-    lastModified: "2026-12-14",
-    contentHash: "d0d1a49e9b0d01a3",
-    source: "856d29a \u2014 \"Also available\" cards linking to the IOSH Managing Safely\u00ae course (490712a) and the new Legionella Risk Assessment page",
+    lastModified: "2026-12-15",
+    contentHash: "545cfdf05874d4d0",
+    source: "a02b84a \u2014 Legionella Risk Assessments item states the aligned service scope",
   },
   "/services/construction-health-safety": {
     lastModified: "2026-12-12",
@@ -374,9 +374,9 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
     source: "490712a \u2014 IOSH Managing Safely\u00ae pointer added and the scope note now separates it from these sessions",
   },
   "/services/legionella-risk-assessment": {
-    lastModified: "2026-12-14",
-    contentHash: "b62a658cb9d1ac17",
-    source: "856d29a — new page; Legionella risk assessment of domestic hot and cold water systems, draft for director review",
+    lastModified: "2026-12-15",
+    contentHash: "ddf58effd1f0a0b1",
+    source: "a02b84a \u2014 service scope aligned to domestic hot and cold water systems in residential, commercial and workplace premises",
   },
   "/services/compliance-support": {
     lastModified: "2026-07-29",
