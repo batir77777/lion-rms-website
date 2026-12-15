@@ -52,7 +52,8 @@
 // Linux build (GitHub Actions ubuntu-latest, Node 22, `npm ci`, real Google
 // Fonts), the same environment class Vercel builds in. They were reproduced
 // by two independent runners, each building twice from a clean tree, so four
-// builds in all, with identical output for all 27 routes.
+// builds in all, with identical output for every route (26 while the Legionella
+// page is held; 27 once it is published, recorded in the publish follow-up).
 //
 // The earlier recorded hashes could not be reproduced on any platform that
 // could be tried (sandbox Linux, GitHub Actions Linux, Windows), so they were
@@ -288,52 +289,52 @@ export interface PageDate {
 export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   "/": {
     lastModified: "2026-12-12",
-    contentHash: "c979bbb92855cf98",
+    contentHash: "2bc5c867510cab11",
     source: "490712a \u2014 Training card added to the homepage service cards",
   },
   "/about": {
     lastModified: "2026-11-01",
-    contentHash: "5143ea10ed1a81d8",
+    contentHash: "6fb3af3866f3cfd8",
     source: "7eca1f4 \u2014 H1, metadata and prose reordered to lead with health & safety, the hero no longer repeats the biography, and the \u201cevery assessment personally undertaken\u201d absolute is replaced",
   },
   "/services": {
     lastModified: "2026-11-01",
-    contentHash: "4269e6ea4ea0de01",
+    contentHash: "c16c1c1daae0bdd1",
     source: "67d1ec6 \u2014 the services grid now leads with health & safety, construction, audits and manufacturing, followed by the fire safety services",
   },
   "/services/fire-safety": {
     lastModified: "2026-12-09",
-    contentHash: "bd6706ce043c2134",
+    contentHash: "d3e5606de797040d",
     source: "change-record: 2026-12-09 \u2014 search title and description for fire risk assessments, credentials strip added beneath the hero",
   },
   "/services/fire-safety-consultancy": {
     lastModified: "2026-11-01",
-    contentHash: "dcecb9f3692ef2d4",
+    contentHash: "8672cc8afb316559",
     source: "601ba29 \u2014 the Fire Door Inspections and Compartmentation items replaced by one describing visual observation within a fire risk assessment; both standalone surveys are paused",
   },
   "/services/fire-engineering": {
     lastModified: "2026-12-09",
-    contentHash: "edf36cbf80baadab",
+    contentHash: "e4c92a0622423e1b",
     source: "change-record: 2026-12-09 \u2014 search title and description for fire engineering and fire strategies, credentials strip added beneath the hero",
   },
   "/services/health-safety": {
     lastModified: "2026-12-14",
-    contentHash: "d0d1a49e9b0d01a3",
+    contentHash: "01c9026bbea8bb08",
     source: "856d29a \u2014 \"Also available\" cards linking to the IOSH Managing Safely\u00ae course (490712a) and the new Legionella Risk Assessment page",
   },
   "/services/construction-health-safety": {
     lastModified: "2026-12-12",
-    contentHash: "d79591ba60687437",
+    contentHash: "62cbc37de81a03dc",
     source: "490712a \u2014 pointer to the IOSH Managing Safely\u00ae course added",
   },
   "/services/independent-health-safety-audits": {
     lastModified: "2026-10-31",
-    contentHash: "b478f38a5cdbde06",
+    contentHash: "6885202c9f9ed09c",
     source: "08a563d — new page, carved out of construction-health-safety's audits-monitoring section and health-safety's Workplace Inspections and Audits item",
   },
   "/services/manufacturing-industrial-safety": {
     lastModified: "2026-11-01",
-    contentHash: "c8de8b05b4f9e296",
+    contentHash: "5c39196ca76c8c51",
     source: "cd70ce1 — the platform left the card band for the digital-records block, which now carries a genuine screenshot of the demonstration environment; the band is a clean 3x2 of hazards",
   },
   // PROVISIONAL HASH — computed in a Linux sandbox where Google Fonts is
@@ -370,82 +371,82 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   // dishonesty this registry exists to prevent.
   "/services/health-safety-training": {
     lastModified: "2026-12-12",
-    contentHash: "dc24ceb2d91e1197",
+    contentHash: "dbd4dddfe9723f8a",
     source: "490712a \u2014 IOSH Managing Safely\u00ae pointer added and the scope note now separates it from these sessions",
   },
   "/services/compliance-support": {
     lastModified: "2026-07-29",
-    contentHash: "7de787e92a4355ce",
+    contentHash: "f1ba2dcca6d962e8",
     source: "2caa255 — service pages link related guides instead of insights",
   },
   "/sectors": {
     lastModified: "2026-10-31",
-    contentHash: "294d2ee01c20384f",
+    contentHash: "e832aa5688f6f2e5",
     source: "aa35f69 — Industrial & Warehousing retitled Manufacturing, Industrial & Warehousing, summary rewritten, and the card now links to a page",
   },
   "/sectors/residential-blocks-hmos": {
     lastModified: "2026-07-29",
-    contentHash: "1e51107d83bc45fb",
+    contentHash: "7a56b5cf0e8803c2",
     source: "1e19d62 — sector pages link related guides",
   },
   "/sectors/offices-commercial-workplaces": {
     lastModified: "2026-07-29",
-    contentHash: "e38db967f403e7ea",
+    contentHash: "81e65e48b742ce1b",
     source: "1e19d62 — sector pages link related guides",
   },
   "/sectors/education": {
     lastModified: "2026-07-29",
-    contentHash: "e15c0b604941261b",
+    contentHash: "6c87b87df3c90bac",
     source: "1e19d62 — sector pages link related guides",
   },
   "/sectors/industrial-warehousing": {
     lastModified: "2026-10-31",
-    contentHash: "458a44d5e210f181",
+    contentHash: "a9d84f31b68eccc1",
     source: "aa35f69 — sector given a page; retitled Manufacturing, Industrial & Warehousing and rewritten to lead with health and safety",
   },
   "/case-studies": {
     lastModified: "2026-11-01",
-    contentHash: "5d6ca3788695d3d8",
+    contentHash: "48f436c465ac9173",
     source: "601ba29 \u2014 the mixed-use case-study summary no longer claims the fire strategy unlocked planning approval",
   },
   "/case-studies/residential-portfolio-fire-risk-assessment": {
     lastModified: "2026-11-01",
-    contentHash: "72c121b303ae9c4f",
+    contentHash: "d85b0e27f170b5cd",
     source: "601ba29 \u2014 unverified testimonials removed from case-study detail pages",
   },
   "/case-studies/mixed-use-fire-strategy-change-of-use": {
     lastModified: "2026-11-01",
-    contentHash: "37a569159c747aba",
+    contentHash: "8914a7c78568e1e6",
     source: "601ba29 \u2014 unverified testimonials removed, and the outcome no longer claims the fire strategy unlocked planning approval",
   },
   "/case-studies/multi-site-commercial-compliance-management": {
     lastModified: "2026-11-01",
-    contentHash: "36aa8ef35381fdcd",
+    contentHash: "9a2d30571cc689c7",
     source: "601ba29 \u2014 unverified testimonials removed from case-study detail pages",
   },
   "/faq": {
     lastModified: "2026-08-01",
-    contentHash: "fbea146b2a87e6ba",
+    contentHash: "230dd75f55da4604",
     source: "574519f — FAQS Type 1-4 answer rewritten in lib/site.ts",
   },
   "/check": {
     lastModified: "2026-08-01",
-    contentHash: "17d2c7077c4e3916",
+    contentHash: "cc15a028319bf84e",
     source: "8822620 — 'What this result is, and is not' disclaimer added",
   },
   "/training": {
     lastModified: "2026-12-12",
-    contentHash: "e8c071c853ae6c65",
+    contentHash: "2986b792266ed009",
     source: "490712a \u2014 new Training index page added with the IOSH Managing Safely\u00ae training section",
   },
   "/training/iosh-managing-safely": {
     lastModified: "2026-12-12",
-    contentHash: "adc39e2338046f4c",
+    contentHash: "ffb32944a5780834",
     source: "490712a \u2014 new IOSH Managing Safely\u00ae course page added",
   },
   "/contact": {
     lastModified: "2026-12-14",
-    contentHash: "cacc4d56489b4b35",
+    contentHash: "bf92e0694432e60b",
     source: "change-record: 2026-12-09 \u2014 contact introduction rewritten, same-day and broad fire-engineering claims removed, Request a Quote added, Legionella enquiry option added; 2026-12-14 \u2014 \u201cwhat happens next\u201d panel and service-specific enquiry presets added",
   },
 };
