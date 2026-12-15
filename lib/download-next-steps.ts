@@ -113,7 +113,7 @@ export const DOWNLOAD_NEXT_STEPS: Record<string, DownloadNextSteps> = {
       },
       {
         title: "Hot and cold water systems",
-        text: "Legionella risk assessments of domestic hot and cold water systems, to HSE L8 and HSG274. Assessment and advice only.",
+        text: "Legionella risk assessments of domestic hot and cold water systems in residential, commercial and workplace premises, to HSE L8 and HSG274. Assessment and advice only.",
         href: "/services/legionella-risk-assessment",
         cta: "Legionella risk assessment",
       },
