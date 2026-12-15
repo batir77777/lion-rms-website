@@ -59,6 +59,38 @@ const nextConfig = {
   // ---------------------------------------------------------------------
   async headers() {
     return [
+      // ---------------------------------------------------------------------
+      // Baseline security headers for every response.
+      //
+      // Deliberately conservative: none of these can block a script, style,
+      // font, image or form request the site makes today (it has no iframes,
+      // sets no cookies, and posts its forms with fetch to Formspree).
+      //
+      // NOT included: a script-src / style-src content security policy. Next.js
+      // emits inline bootstrap scripts and the pages carry inline JSON-LD, so a
+      // restrictive policy needs per-request nonces, which would make every page
+      // dynamic. That is a separate, larger change and is left out on purpose.
+      //
+      // HSTS has no includeSubDomains and no preload, so it cannot affect any
+      // other lionrms.uk subdomain.
+      // ---------------------------------------------------------------------
+      {
+        source: "/:path*",
+        headers: [
+          { key: "Strict-Transport-Security", value: "max-age=31536000" },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          {
+            key: "Permissions-Policy",
+            value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+          },
+          {
+            key: "Content-Security-Policy",
+            value: "frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'",
+          },
+        ],
+      },
       {
         source: "/static/:path*",
         headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }],
