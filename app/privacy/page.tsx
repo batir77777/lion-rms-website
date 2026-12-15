@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   },
 };
 
-const LAST_UPDATED = "27 June 2026";
+const LAST_UPDATED = "14 December 2026";
 
 export default function PrivacyPage() {
   return (
@@ -80,8 +80,9 @@ export default function PrivacyPage() {
             <ul className="mt-3 space-y-1.5 list-disc pl-5">
               <li><strong>Contact data:</strong> name, email address, phone number</li>
               <li><strong>Business data:</strong> company name, job title, premises address</li>
-              <li><strong>Enquiry data:</strong> the content of messages you send us via our contact form or email</li>
-              <li><strong>Technical data:</strong> IP address, browser type, pages visited, time spent on pages (via analytics)</li>
+              <li><strong>Enquiry data:</strong> the content of messages you send us via our contact form or email, the page of this website you used the form from and, if you came to the form from one of our free templates, a tag that says which one</li>
+              <li><strong>Self-check data:</strong> if you ask for your Free Compliance Self-Check result to be emailed to you, your email address, your score and the questions you answered &ldquo;no&rdquo; to</li>
+              <li><strong>Technical data:</strong> when you visit this website, our hosting provider, Vercel, processes your IP address and browser details in its server logs so that pages can be delivered and the site kept secure. We do not use this to identify you</li>
               <li><strong>Communication data:</strong> records of emails and calls between us</li>
             </ul>
             <p className="mt-3">
@@ -93,8 +94,8 @@ export default function PrivacyPage() {
             <ul className="space-y-1.5 list-disc pl-5">
               <li>When you fill in our contact form</li>
               <li>When you email or call us directly</li>
-              <li>When you book a call or demo</li>
-              <li>Automatically when you visit our website (analytics and cookies)</li>
+              <li>When you ask for your Free Compliance Self-Check result to be emailed to you</li>
+              <li>Automatically when you visit our website (hosting server logs only; see section 10)</li>
               <li>When we carry out a site visit or assessment and you provide us with information</li>
             </ul>
           </Section>
@@ -115,7 +116,7 @@ export default function PrivacyPage() {
                   ["Sending you a quote or proposal", "Contract / Legitimate interests"],
                   ["Maintaining a record of assessments carried out", "Legal obligation / Legitimate interests"],
                   ["Sending service-related updates (non-marketing)", "Legitimate interests"],
-                  ["Improving our website and services", "Legitimate interests"],
+                  ["Understanding how our pages perform in Google search (aggregate Search Console data)", "Legitimate interests"],
                   ["Complying with legal or regulatory obligations", "Legal obligation"],
                 ].map(([purpose, basis]) => (
                   <tr key={purpose}>
@@ -142,7 +143,7 @@ export default function PrivacyPage() {
           <Section title="6. Who we share your data with">
             <p>We do not sell your personal data. We may share it with:</p>
             <ul className="mt-3 space-y-1.5 list-disc pl-5">
-              <li><strong>Service providers:</strong> email/CRM tools, website hosting (Vercel), form processing (Formspree) — under data processing agreements</li>
+              <li><strong>Service providers:</strong> email tools, website hosting (Vercel) and form processing (Formspree), which handles what you send through our contact form and the self-check email option</li>
               <li><strong>Professional advisors:</strong> accountants, insurers, legal advisors where necessary</li>
               <li><strong>Regulators or authorities:</strong> where required by law (e.g. HSE, local fire authority)</li>
             </ul>
@@ -167,11 +168,12 @@ export default function PrivacyPage() {
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {[
-                  ["Enquiry / contact form data (no contract)", "12 months"],
+                  ["Enquiries, contact form and self-check submissions that do not lead to a contract", "Only as long as needed to reply and deal with any follow-up (see the note below)"],
                   ["Client records and assessment reports", "7 years from end of contract"],
-                  ["Invoices and financial records", "7 years (HMRC requirement)"],
-                  ["Website analytics data", "26 months"],
-                  ["Email correspondence", "7 years"],
+                  ["Invoices and financial records", "6 years from the end of the financial year they relate to (HMRC requirement), longer where the law requires"],
+                  ["Email correspondence with clients", "7 years"],
+                  ["Search Console performance data (aggregate, held by Google)", "16 months, as set by Google"],
+                  ["Website server logs (held by Vercel)", "A short period set by Vercel, typically between one hour and a few days"],
                 ].map(([type, period]) => (
                   <tr key={type}>
                     <td className="py-2 pr-4 text-slate-600">{type}</td>
@@ -181,7 +183,7 @@ export default function PrivacyPage() {
               </tbody>
             </table>
             <p className="mt-3 text-sm text-slate-500">
-              After the retention period, data is securely deleted or anonymised.
+              A copy of each enquiry reaches us by email. Our form provider, Formspree, also keeps its own archive of submissions for as long as its service plan allows. We do not keep enquiry data for longer than is needed for the purpose it was given. After the retention period, data is securely deleted or anonymised.
             </p>
           </Section>
 
@@ -202,14 +204,15 @@ export default function PrivacyPage() {
             </p>
           </Section>
 
-          <Section title="10. Cookies">
-            <p>Our website uses the following types of cookies:</p>
-            <ul className="mt-3 space-y-1.5 list-disc pl-5">
-              <li><strong>Essential cookies:</strong> required for the website to function — no consent needed</li>
-              <li><strong>Analytics cookies:</strong> help us understand how visitors use the site — only set with your consent</li>
-            </ul>
+          <Section title="10. Cookies and similar technologies">
+            <p>
+              This website does not set cookies and does not store anything on your device. We do not use analytics or advertising cookies, tracking pixels or tag managers, so there is no cookie banner.
+            </p>
             <p className="mt-3">
-              You can control cookies through your browser settings at any time.
+              We use Google Search Console, which shows us aggregated information about how our pages appear and are clicked in Google search. That information does not identify you.
+            </p>
+            <p className="mt-3">
+              The free templates can be downloaded without giving us your name or email address. If you use the WhatsApp button to contact us, your message is handled by WhatsApp under its own terms and privacy policy, and we receive only what you send.
             </p>
           </Section>
 

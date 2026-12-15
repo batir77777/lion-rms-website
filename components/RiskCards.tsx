@@ -218,7 +218,7 @@ export default function RiskCards({
           premises — is true of both and stays.
         */}
         {cards.some((c) => c.image) && (
-          <p className="mt-8 max-w-3xl text-xs leading-relaxed text-slate-400">
+          <p className="mt-8 max-w-3xl text-xs leading-relaxed text-slate-600">
             Images are licensed stock photographs or AI-generated illustrations, used to show the
             types of premises, activities and hazards we assess. None of them depicts a Lion RMS
             project or a client&rsquo;s premises.

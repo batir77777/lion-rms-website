@@ -7,19 +7,19 @@ import { DEFAULT_OG_IMAGE } from "@/lib/content-jsonld";
 export const metadata: Metadata = {
   title: "Free Compliance Self-Check — Fire & Health & Safety",
   description:
-    "Ten yes/no questions covering your fire safety and health & safety duties. Get a red/amber/green score with a plain-English explanation of where you stand — free, no sign-up needed.",
+    "Ten yes/no questions on your fire safety and health & safety duties. Get a red/amber/green score and a plain-English explanation. Free, no sign-up.",
   alternates: { canonical: "/check" },
   openGraph: {
     type: "website",
     title: "Free Compliance Self-Check — Fire & Health & Safety",
-    description: "Ten yes/no questions covering your fire safety and health & safety duties. Get a red/amber/green score with a plain-English explanation of where you stand — free, no sign-up needed.",
+    description: "Ten yes/no questions on your fire safety and health & safety duties. Get a red/amber/green score and a plain-English explanation. Free, no sign-up.",
     url: "/check",
     images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: "Free Compliance Self-Check — Fire & Health & Safety",
-    description: "Ten yes/no questions covering your fire safety and health & safety duties. Get a red/amber/green score with a plain-English explanation of where you stand — free, no sign-up needed.",
+    description: "Ten yes/no questions on your fire safety and health & safety duties. Get a red/amber/green score and a plain-English explanation. Free, no sign-up.",
     images: [DEFAULT_OG_IMAGE],
   },
 };

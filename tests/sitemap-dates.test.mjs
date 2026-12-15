@@ -30,6 +30,7 @@ import { publishedStandards, lastModified as standardLastModified } from "@/lib/
 import { publishedLegislation, lastModified as legislationLastModified } from "@/lib/legislation";
 import { publishedNews, newsInYear, archiveYears, lastModified as newsLastModified } from "@/lib/news";
 import { publishedDownloads, lastModified as downloadLastModified } from "@/lib/downloads";
+import { expectedSitemapCount } from "./helpers/expected-counts.mjs";
 
 /* The transpiler double-wraps a route module's default export under the test
    runner, so unwrap until a callable is reached. */
@@ -116,12 +117,15 @@ describe("No sitemap date is a build timestamp", () => {
 });
 
 describe("Every sitemap route has a date source", () => {
-  test("the sitemap emits exactly the expected 86 URLs", () => {
-    // 80 before repositioning PR5, +1 for the new /services/construction-health-safety.
-    // 81 before PR6, +1 for the new /guides/fire-compartmentation-survey-explained.
-    // 82 before PR7, +1 for the new /guides/health-and-safety-risk-assessment-explained.
-    assert.equal(entries.length, 86);
-    assert.equal(new Set(entries.map((e) => e.url)).size, 86, "a URL is listed twice");
+  test("the sitemap emits exactly the URLs the published data implies", () => {
+    // Derived, not pinned (tests/helpers/expected-counts.mjs). History of the
+    // old pinned total: 80 before repositioning PR5, 81 before PR6, 82 before
+    // PR7, 86 by 1 November 2026 (54 content items). It reached 96 with nine
+    // further news items and the 2026 news archive page, and the pinned figure
+    // was never updated.
+    const expected = expectedSitemapCount();
+    assert.equal(entries.length, expected);
+    assert.equal(new Set(entries.map((e) => e.url)).size, expected, "a URL is listed twice");
   });
 
   test("an unregistered authored route throws rather than defaulting", () => {
@@ -264,8 +268,11 @@ describe("Authored-page content hashes", () => {
       .slice(0, 16);
   };
 
-  test("all 24 authored routes are registered", () => {
-    assert.equal(AUTHORED_ROUTES.length, 24);
+  // 26 while the Legionella page is held; 27 once it is published.
+  // (The IOSH Managing Safely® section added /training and
+  // /training/iosh-managing-safely on 2026-12-12.)
+  test("all 26 authored routes are registered", () => {
+    assert.equal(AUTHORED_ROUTES.length, 26);
   });
 
   test("every recorded hash matches the page as built", () => {

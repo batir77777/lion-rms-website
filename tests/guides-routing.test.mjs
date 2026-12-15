@@ -51,18 +51,18 @@ describe("Guides routing", () => {
     });
     assert.equal(
       withSeoTitle.title,
-      "PAS 79 methodology: how a fire risk assessment is carried out"
+      "PAS 79: how a fire risk assessment is carried out"
     );
     assert.equal(withSeoTitle.alternates.canonical, "/guides/pas-79-methodology-explained");
     assert.ok(withSeoTitle.description.length >= 120 && withSeoTitle.description.length <= 170);
     assert.equal(withSeoTitle.openGraph.type, "article");
 
     const withoutSeoTitle = await mod.generateMetadata({
-      params: Promise.resolve({ slug: "fire-door-inspections-explained" }),
+      params: Promise.resolve({ slug: "coshh-assessment-explained" }),
     });
     assert.equal(
       withoutSeoTitle.title,
-      "Fire door inspections: what's checked and why it matters"
+      "What Is COSHH and When Is a COSHH Assessment Required?"
     );
   });
 

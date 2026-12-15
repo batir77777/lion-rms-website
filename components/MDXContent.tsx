@@ -128,7 +128,7 @@ const components: Record<string, unknown> = {
   ),
 
   a: ({ href, children, ...rest }: ComponentPropsWithoutRef<"a">) => {
-    const className = "font-semibold text-teal-700 underline underline-offset-2 hover:text-teal-800";
+    const className = "break-words font-semibold text-teal-700 underline underline-offset-2 hover:text-teal-800";
     if (isExternal(href)) {
       return (
         <a

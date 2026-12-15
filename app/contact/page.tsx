@@ -11,7 +11,7 @@ const DESCRIPTION =
   "Contact Lion Risk Management Solutions for fire risk assessments, fire strategies, health and safety audits and Legionella risk assessments. Request a quote.";
 
 export const metadata: Metadata = {
-  title: "Contact",
+  title: "Contact Fire and Health & Safety Consultants, London",
   description: DESCRIPTION,
   alternates: { canonical: "/contact" },
   openGraph: {
@@ -135,7 +135,16 @@ export default function ContactPage() {
           <div id="enquiry-form" className="scroll-mt-28 rounded-2xl border border-slate-100 bg-white p-6 shadow-sm sm:p-8">
             <h2 className="mb-1 text-xl font-bold text-navy-900">Send us a message</h2>
             <p className="mb-6 text-sm text-slate-500">Tell us about your premises or project and we will be in touch to discuss your requirements.</p>
-            <Suspense fallback={<p className="text-sm text-slate-500">Loading form…</p>}>
+            <Suspense
+              fallback={
+                <p className="text-sm text-slate-500">
+                  Loading form… If it does not appear, email{" "}
+                  <a href={SITE.emailHref} className="font-semibold text-teal-700 underline underline-offset-2">{SITE.email}</a>{" "}
+                  or call{" "}
+                  <a href={SITE.phoneHref} className="font-semibold text-teal-700 underline underline-offset-2">{SITE.phone}</a>.
+                </p>
+              }
+            >
               <ContactForm />
             </Suspense>
             <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-slate-100 pt-5 text-xs font-semibold text-slate-500">

@@ -17,7 +17,7 @@ import { buildCollectionPageSchema, DEFAULT_OG_IMAGE } from "@/lib/content-jsonl
 
 const TITLE = "Standards and guidance";
 const DESCRIPTION =
-  "The British Standards, PAS documents and official guidance UK fire safety and health & safety compliance is measured against — and where each one currently stands.";
+  "The British Standards, PAS documents and official guidance that UK fire safety and health & safety compliance is measured against, and their current status.";
 
 export const metadata: Metadata = {
   title: TITLE,

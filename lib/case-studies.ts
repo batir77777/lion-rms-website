@@ -27,6 +27,9 @@ export interface CaseStudy {
   sectorLabel: string;
   sectorSlug?: string; // slug into SECTORS, for the badge + related content
   excerpt: string; // used on the index card
+  /** Search-result title and description, where the on-page title or card excerpt is too long to serve as one. */
+  metaTitle?: string;
+  metaDescription?: string;
   tags: string[];
   keyFacts: KeyFacts;
   overview: string;
@@ -44,6 +47,8 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     slug: "residential-portfolio-fire-risk-assessment",
     title: "Portfolio fire risk assessments with ongoing action tracking",
+    metaTitle: "Portfolio fire risk assessments with action tracking",
+    metaDescription: "Type 1 and Type 4 fire risk assessments across a residential block portfolio, feeding a prioritised action schedule and audit-ready records.",
     sectorLabel: "Residential · Managing Agent",
     sectorSlug: "residential-blocks-hmos",
     excerpt:
@@ -88,6 +93,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     slug: "mixed-use-fire-strategy-change-of-use",
     title: "Fire strategy for a change-of-use scheme",
+    metaDescription: "A bespoke fire strategy supporting a change-of-use planning application, covering evacuation principles and construction details for Building Regulations.",
     sectorLabel: "Mixed-use · Developer",
     sectorSlug: "mixed-use-developments",
     excerpt:
@@ -139,6 +145,8 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     slug: "multi-site-commercial-compliance-management",
     title: "Bespoke compliance management for a multi-site commercial portfolio",
+    metaTitle: "Multi-site commercial compliance management",
+    metaDescription: "A tailored service centralising inspections, actions and records across all sites, giving clear visibility of fire and health & safety compliance.",
     sectorLabel: "Commercial · Multi-site Business",
     sectorSlug: "offices-commercial-workplaces",
     excerpt:

@@ -13,6 +13,10 @@ import { SITE } from "@/lib/site";
 const SERVICE_LABELS: Record<string, string> = {
   "fire-risk-assessment": "Book a Fire Risk Assessment",
   training: "Enquire about training",
+  "iosh-managing-safely": "Enquire about IOSH Managing Safely®",
+  "legionella-risk-assessment": "Request a Legionella Risk Assessment",
+  "fire-strategy": "Request a fire strategy",
+  "health-safety": "Health & safety support",
 };
 
 /* Campaign parameters carried through with an enquiry when present. */
@@ -215,6 +219,7 @@ export default function ContactForm() {
             <option value="fire-training">Fire Safety Training</option>
             <option value="health-safety">Health &amp; Safety Support</option>
             <option value="training">Health &amp; Safety Training</option>
+            <option value="iosh-managing-safely">IOSH Managing Safely® Training</option>
             <option value="other">Other</option>
           </select>
         </div>

@@ -14,9 +14,9 @@ import {
 } from "@/lib/guides";
 import { buildCollectionPageSchema, DEFAULT_OG_IMAGE } from "@/lib/content-jsonld";
 
-const TITLE = "Guides";
+const TITLE = "Fire Safety and Health & Safety Guides";
 const DESCRIPTION =
-  "Practical fire safety and health & safety guidance for duty holders — fire risk assessments, fire doors, statutory responsibilities and day-to-day compliance.";
+  "Practical fire safety and health & safety guidance for duty holders: fire risk assessments, fire doors, statutory responsibilities and compliance.";
 
 export const metadata: Metadata = {
   title: TITLE,

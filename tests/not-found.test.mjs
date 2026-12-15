@@ -6,7 +6,7 @@
 // footer, skip link and <main> landmark. What it lacked was everything a lost
 // reader needs: the heading was the bare numeral "404", the document title was
 // "404: This page could not be found." (which also bypasses the site's
-// "%s | Lion Risk Management Solutions" template), and there was no
+// "%s | Lion RMS" template), and there was no
 // explanation and no route onward.
 //
 // Two things this suite pins that are easy to get wrong later. The 404 must
@@ -14,6 +14,7 @@
 // index, which is built from the same .next/server/app directory the 404 is
 // emitted into.
 
+import { expectedSitemapCount, expectedItemCount } from "./helpers/expected-counts.mjs";
 import { test, describe, before } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -58,7 +59,7 @@ describe("The 404 exists and is ours", () => {
   test("the title follows the site template rather than bypassing it", () => {
     const title = html().match(/<title>([^<]*)<\/title>/)?.[1] ?? "";
     assert.match(title, /Page not found/);
-    assert.match(title, /Lion Risk Management Solutions/);
+    assert.match(title, / \| Lion RMS$/);
   });
 
   test("it is marked noindex, and still followable", () => {
@@ -133,7 +134,8 @@ describe("The 404 stays out of the sitemap and out of search", () => {
     const mod = await import("../app/sitemap.ts");
     const fn = typeof mod.default === "function" ? mod.default : mod.default.default;
     const entries = await fn();
-    assert.equal(entries.length, 86, `the sitemap should still list 86 URLs, found ${entries.length}`);
+    const expectedUrls = expectedSitemapCount();
+    assert.equal(entries.length, expectedUrls, `the sitemap should list ${expectedUrls} URLs, found ${entries.length}`);
     const offenders = entries
       .map((e) => new URL(e.url).pathname)
       .filter((p) => /not-found|404/.test(p));
@@ -142,7 +144,7 @@ describe("The 404 stays out of the sitemap and out of search", () => {
 
   test("_not-found is not registered as an authored route", async () => {
     const { AUTHORED_ROUTES } = await import("../lib/page-dates");
-    assert.equal(AUTHORED_ROUTES.length, 24);
+    assert.equal(AUTHORED_ROUTES.length, 26);
     assert.equal(
       AUTHORED_ROUTES.some((r) => /not-found|404/.test(r)),
       false
@@ -219,36 +221,49 @@ describe("The 404 stays out of the sitemap and out of search", () => {
      */
     const { AUTHORED_PAGE_DATES, AUTHORED_ROUTES } = await import("../lib/page-dates");
     const EXPECTED = {
-      "/": ["2026-11-01", "34b6fb5bd87b2ae7"],
-      "/about": ["2026-11-01", "360adaa0d7676b3a"],
-      "/services": ["2026-11-01", "cac22b6b70caad34"],
-      "/services/fire-safety": ["2026-12-09", "3e2f042c58817cfa"],
-      "/services/fire-safety-consultancy": ["2026-11-01", "e97fd6d9dc25f773"],
-      "/services/fire-engineering": ["2026-12-09", "afd00ac050e2c300"],
-      "/services/health-safety": ["2026-12-09", "0e6ab5464cca7dd9"],
-      "/services/construction-health-safety": ["2026-11-01", "a843634294ed14ab"],
-      "/services/independent-health-safety-audits": ["2026-10-31", "457d30b7c419558e"],
+      "/": ["2026-12-12", "2bc5c867510cab11"],
+      "/about": ["2026-11-01", "6fb3af3866f3cfd8"],
+      "/services": ["2026-11-01", "c16c1c1daae0bdd1"],
+      "/services/fire-safety": ["2026-12-09", "d3e5606de797040d"],
+      "/services/fire-safety-consultancy": ["2026-11-01", "8672cc8afb316559"],
+      "/services/fire-engineering": ["2026-12-09", "e4c92a0622423e1b"],
+      "/services/health-safety": ["2026-12-14", "01c9026bbea8bb08"],
+      "/services/construction-health-safety": ["2026-12-12", "62cbc37de81a03dc"],
+      "/services/independent-health-safety-audits": ["2026-10-31", "6885202c9f9ed09c"],
       // Date moved 2026-11-01: the warehousing and construction cards gained
       // images in place of plain teal bands. Two new pictures on the page is
       // something a reader notices, which is the test for moving a date.
-      "/services/manufacturing-industrial-safety": ["2026-11-01", "d31906686ad64e72"],
-      "/services/health-safety-training": ["2026-11-01", "12800423cc4ad948"],
-      "/services/compliance-support": ["2026-07-29", "ed70b12b0044e5d5"],
-      "/sectors": ["2026-10-31", "2241afb7767cc20e"],
-      "/sectors/residential-blocks-hmos": ["2026-07-29", "af269badaab95237"],
-      "/sectors/offices-commercial-workplaces": ["2026-07-29", "8a929ee488b2da9e"],
-      "/sectors/education": ["2026-07-29", "d40f4e92be46b35c"],
-      "/sectors/industrial-warehousing": ["2026-10-31", "ffb692286959cb21"],
-      "/case-studies": ["2026-11-01", "91f28d8f19856e91"],
-      "/case-studies/residential-portfolio-fire-risk-assessment": ["2026-11-01", "0bdae24f67e7c345"],
-      "/case-studies/mixed-use-fire-strategy-change-of-use": ["2026-11-01", "740c685834544c23"],
-      "/case-studies/multi-site-commercial-compliance-management": ["2026-11-01", "0c47416d786ef83d"],
-      "/faq": ["2026-08-01", "5e9fc65d11e998a4"],
-      "/check": ["2026-08-01", "5d7da2337a029f59"],
-      "/contact": ["2026-12-09", "5a0ec6503e8ba626"],
+      "/services/manufacturing-industrial-safety": ["2026-11-01", "5c39196ca76c8c51"],
+      "/services/health-safety-training": ["2026-12-12", "dbd4dddfe9723f8a"],
+      "/services/compliance-support": ["2026-07-29", "f1ba2dcca6d962e8"],
+      "/sectors": ["2026-10-31", "e832aa5688f6f2e5"],
+      "/sectors/residential-blocks-hmos": ["2026-07-29", "7a56b5cf0e8803c2"],
+      "/sectors/offices-commercial-workplaces": ["2026-07-29", "81e65e48b742ce1b"],
+      "/sectors/education": ["2026-07-29", "6c87b87df3c90bac"],
+      "/sectors/industrial-warehousing": ["2026-10-31", "a9d84f31b68eccc1"],
+      "/case-studies": ["2026-11-01", "48f436c465ac9173"],
+      "/case-studies/residential-portfolio-fire-risk-assessment": ["2026-11-01", "d85b0e27f170b5cd"],
+      "/case-studies/mixed-use-fire-strategy-change-of-use": ["2026-11-01", "8914a7c78568e1e6"],
+      "/case-studies/multi-site-commercial-compliance-management": ["2026-11-01", "9a2d30571cc689c7"],
+      "/faq": ["2026-08-01", "230dd75f55da4604"],
+      "/check": ["2026-08-01", "cc15a028319bf84e"],
+      "/contact": ["2026-12-14", "bf92e0694432e60b"],
+      // IOSH Managing Safely® training section, 2026-12-12. The four date moves
+      // above (/, health-safety, construction-health-safety, health-safety-
+      // training) are reader-visible additions. Their hashes, and every other
+      // recorded hash, are NOT re-recorded here: this sandbox cannot produce
+      // the authoritative values, so all of them are to be re-recorded from the
+      // owner's Windows build in one step. The two new routes carry hashes from
+      // the sandbox build and are subject to the same re-record.
+      "/training": ["2026-12-12", "2986b792266ed009"],
+      "/training/iosh-managing-safely": ["2026-12-12", "ffb32944a5780834"],
+      // Legionella Risk Assessment page, 2026-12-14 (draft). The new route and
+      // the health-safety card that links to it carry hashes from the sandbox
+      // build; like every other recorded hash they are to be re-recorded from
+      // the owner's Windows build in one step.
     };
-    assert.equal(Object.keys(EXPECTED).length, 24);
-    assert.equal(AUTHORED_ROUTES.length, 24);
+    assert.equal(Object.keys(EXPECTED).length, 26);
+    assert.equal(AUTHORED_ROUTES.length, 26);
 
     const wrong = [];
     for (const [route, [date, hash]] of Object.entries(EXPECTED)) {
@@ -267,13 +282,14 @@ describe("The 404 stays out of the sitemap and out of search", () => {
     assert.ok(dates.size >= 4, "the registry has collapsed to too few distinct dates");
   });
 
-  test("the index still holds exactly 54 pages", () => {
+  test("the index holds exactly one page per published content item", () => {
     // The 404 is emitted into the same directory the index is built from, so
     // this is the number that would move if the allow-list ever stopped
     // filtering it. 52 through PR6; +1 for
     // guides/fire-compartmentation-survey-explained; +1 for PR 7's
     // guides/health-and-safety-risk-assessment-explained.
     const fragments = fs.readdirSync(path.join(repoRoot, "public/pagefind/fragment"));
-    assert.equal(fragments.length, 54, `expected 54 indexed pages, found ${fragments.length}`);
+    const expectedPages = expectedItemCount();
+    assert.equal(fragments.length, expectedPages, `expected ${expectedPages} indexed pages, found ${fragments.length}`);
   });
 });

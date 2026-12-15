@@ -274,16 +274,21 @@ describe("News schema — what reached Velite's output", () => {
     }
   });
 
-  test("a future effectiveDate is present in real content", async () => {
+  test("an item announced ahead of commencement exists in real content", async () => {
     // The N3 correction exists to allow this: a change announced ahead of
     // commencement is exactly the item worth publishing while a reader can
     // still act. If this disappears, the correction has stopped being exercised.
+    //
+    // Measured against each item's own publishedDate, not against today's
+    // date. The earlier form compared with the wall clock, so it failed on the
+    // day the last such change took effect even though nothing about the
+    // library had changed (N3 itself is exercised with an injected `now` in
+    // news-editorial.test.mjs). "Announced ahead of" is a property of the item.
     const { news } = await import("../.velite");
-    const today = new Date().toISOString().slice(0, 10);
-    assert.ok(
-      news.some((i) => i.effectiveDate && String(i.effectiveDate).slice(0, 10) > today),
-      "no item announces a change that has not yet taken effect"
+    const ahead = news.filter(
+      (i) => i.effectiveDate && String(i.effectiveDate).slice(0, 10) > String(i.publishedDate).slice(0, 10)
     );
+    assert.ok(ahead.length > 0, "no item was published before the change it announces took effect");
   });
 
   test("body compiled to a populated MDX function body on every item", async () => {

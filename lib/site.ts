@@ -68,6 +68,10 @@ export const IMAGES = {
 export const NAV = [
   { label: "Home", href: "/" },
   { label: "Services", href: "/services" },
+  // Added December 2026 with the IOSH Managing Safely® training section. The
+  // header's width budget at 1280px was re-measured when this went in; see
+  // the note in components/Header.tsx.
+  { label: "Training", href: "/training" },
   { label: "Sectors", href: "/sectors" },
   { label: "Free Check", href: "/check" },
   { label: "About", href: "/about" },
@@ -414,8 +418,9 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     // it should not still claim to in its own metadata and heading copy.
     title: "Fire Risk Assessments",
     metaTitle: "Fire Risk Assessments in London",
-    metaDescription: "Fire risk assessments for residential, commercial and complex premises in London and the Home Counties. Chartered Member of IOSH, Member of the IFE. Request a quote.",
+    metaDescription: "Fire risk assessments for residential, commercial and complex premises in London and the Home Counties, by a Chartered Member of IOSH. Request a quote.",
     showCredentials: true,
+    ctaHref: "/contact?service=fire-risk-assessment",
     short: "Fire risk assessments informed by recognised guidance, including PAS 79 where appropriate, for residential, commercial and complex premises.",
     // First two sentences carried over unchanged from the About page wording
     // (see the PR1 note this replaces). The third sentence, which used to
@@ -465,8 +470,9 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     eyebrow: "Fire Engineering",
     title: "Fire Engineering",
     metaTitle: "Fire Engineering and Fire Strategies",
-    metaDescription: "Fire engineering consultancy and fire strategies for new build, refurbishment and change-of-use projects. Member of the Institution of Fire Engineers. Request a quote.",
+    metaDescription: "Fire engineering consultancy and fire strategies for new build, refurbishment and change-of-use projects. Member of the IFE. Request a quote.",
     showCredentials: true,
+    ctaHref: "/contact?service=fire-strategy",
     short: "Applied fire engineering — means of escape, passive and active fire protection, compartmentation strategy, fire safety design review and fire strategies for new build, refurbishment and change-of-use projects.",
     intro: "Fire engineering led, from design-stage advice through to buildings in use. We help project teams and duty holders meet their obligations under the Building Regulations and the Regulatory Reform (Fire Safety) Order 2005, with clear, proportionate fire engineering advice for new build, refurbishment, and change-of-use projects.",
     items: [
@@ -500,6 +506,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     // includes visual observation of fire doors and compartmentation, which
     // is how the page now describes it. Do not reinstate either as a
     // standalone offer without Batir saying so.
+    metaDescription: "Fire safety advice for landlords, duty holders and Responsible Persons: fire risk assessments, training and day-to-day guidance. Request a quote.",
     short: "Fire safety advice and support for buildings already in use — fire risk assessments, training, and day-to-day guidance for landlords, duty holders and Responsible Persons.",
     // Reused verbatim from the sentence that used to introduce this content on
     // /services/fire-safety (repositioning PR1), minus its leading "Alongside
@@ -532,12 +539,13 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     imageAlt: "Organised modern office workstation representing workplace compliance and risk assessment",
     eyebrow: "Health & Safety",
     title: "Health & Safety Consultancy",
-    metaTitle: "Health & Safety Consultancy, Legionella Risk Assessments",
-    metaDescription: "Health and safety risk assessments, policies, audits and Legionella risk assessments for businesses, landlords and contractors. Chartered Member of IOSH. Request a quote.",
+    metaTitle: "Health & Safety Consultancy & Legionella Assessments",
+    metaDescription: "Health and safety risk assessments, audits, policies and Legionella risk assessments for businesses, landlords and contractors. Chartered Member of IOSH.",
     showCredentials: true,
     // Repositioning PR5: "RAMS" dropped from this summary sentence now that
     // RAMS and Construction Phase Plans has its own page — see `pointer`
     // below. The rest of this sentence is unchanged.
+    ctaHref: "/contact?service=health-safety",
     short: "Risk assessments, audits, inspections, policies, competent person support, and compliance advice.",
     intro: "Practical health and safety support that helps businesses, landlords, and contractors meet their obligations under the Health and Safety at Work etc. Act 1974 and associated regulations — without unnecessary complexity.",
     items: [
@@ -587,6 +595,14 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
         body: "Risk assessments, method statements and construction phase plans developed alongside your project team, with ongoing competent-person support for construction clients.",
         href: "/services/construction-health-safety",
         linkLabel: "View Construction Health & Safety",
+      },
+      {
+        id: "iosh-managing-safely",
+        eyebrow: "Training",
+        title: "IOSH Managing Safely® Training",
+        body: "IOSH Managing Safely® for managers, supervisors and team leaders, with in-house and group courses available on enquiry.",
+        href: "/training/iosh-managing-safely",
+        linkLabel: "View IOSH Managing Safely® training",
       },
     ],
   },
@@ -641,6 +657,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     // moves all twenty-four content hashes. The slug and canonical URL are
     // deliberately unchanged.
     title: "Construction Health & Safety and Project Assurance",
+    metaDescription: "Construction health and safety support: site inspections, CDM 2015 advice, RAMS, construction phase plans and project assurance. Request a quote.",
     short: "Site inspections, CDM 2015 advisory support, RAMS and construction phase plans, incident investigation and independent project assurance for construction clients, developers and contractors.",
     intro: "Independent construction health and safety consultancy for UK clients, developers, contractors and project teams — from pre-construction planning and CDM 2015 advisory support through to site delivery and handover. We inspect, advise, investigate and report: you get prioritised findings backed by photographic evidence, recommended actions with owners and dates, and a record of what was raised and what was closed that holds for the life of the project.",
     // Icon cards, as on the Manufacturing and Training pages. No photographs:
@@ -838,6 +855,14 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
         href: "/services/independent-health-safety-audits",
         linkLabel: "View Independent Inspections & Audits",
       },
+      {
+        id: "iosh-managing-safely",
+        eyebrow: "Training",
+        title: "IOSH Managing Safely® Training",
+        body: "IOSH Managing Safely® for site managers, supervisors and team leaders, with in-house and group courses available on enquiry.",
+        href: "/training/iosh-managing-safely",
+        linkLabel: "View IOSH Managing Safely® training",
+      },
       // The "Workforce Safety Training and Site Inductions" section moved to
       // /services/health-safety-training, where the fire, workplace and site
       // sessions are covered together instead of only in a construction
@@ -894,6 +919,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     imageAlt: "Health and safety inspection of a construction site",
     eyebrow: "Independent Assurance",
     title: "Independent Health & Safety Inspections and Audits",
+    metaDescription: "Independent health and safety inspections and audits for construction sites and workplaces, one-off or as a regular programme. Request a quote.",
     short: "Independent health and safety inspections and audits for construction sites, workplaces and commercial premises — delivered as one-off assignments or regular inspection programmes.",
     intro: "Independent inspections and audits for developers, contractors, project managers and commercial clients. We assess what is actually happening on site and in the workplace, report prioritised findings supported by photographic evidence, and track corrective actions through to closure. We offer both one-off inspections and regular inspection programmes, and every inspection, finding and action is held in our own digital compliance platform.",
     sections: [
@@ -1116,6 +1142,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     imageAlt: "Health and safety assessment in an industrial workplace",
     eyebrow: "Industrial Safety",
     title: "Manufacturing & Industrial Safety",
+    metaDescription: "Health and safety consultancy for manufacturing and industrial premises: audits, machinery and process safety reviews, COSHH and safe systems of work.",
     short: "Health and safety consultancy for manufacturing, production and industrial premises — audits, inspections, machinery and process safety reviews, hazardous substances, and safe systems of work.",
     intro: "Health and safety consultancy for factories, production facilities, workshops and warehousing. We audit and inspect industrial premises as they actually operate, review the arrangements and controls in place around machinery, processes, substances and contractors, and report prioritised findings with photographic evidence and corrective actions tracked to closure. Statutory thorough examinations, machinery certification and engineering design approval are specialist functions carried out by others; where your site needs one, we identify the gap and tell you what kind of specialist to appoint.",
     sections: [
@@ -1254,12 +1281,16 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
   {
     // SCOPE BOUNDARY — read before editing any copy on this category.
     //
-    // Lion RMS is NOT an approved or accredited training provider. It holds no
-    // IOSH, NEBOSH, CITB or other awarding-body approval. Nothing here may
-    // claim, imply or hint at one, and no course may be named after an
-    // awarding body's product. The IOSH Training Provider and NEBOSH Learning
-    // Partner applications are unresolved; until one is granted in writing,
-    // neither exists as far as this website is concerned.
+    // The sessions on THIS page are Lion RMS's own practical, non-accredited
+    // workplace sessions. Nothing here may describe them as IOSH, NEBOSH, CITB
+    // or other awarding-body courses, and no session may be named after an
+    // awarding body's product. IOSH Managing Safely® is a different thing: an
+    // IOSH course delivered under an IOSH training licence, with its own page
+    // at /training/iosh-managing-safely and its own copy rules in
+    // lib/training.ts. The two are cross-linked but must never be blended; do
+    // not move IOSH wording onto these cards. The NEBOSH Learning Partner
+    // application remains unresolved: until one is granted in writing,
+    // NEBOSH does not exist as far as this website is concerned.
     //
     // Equally out of bounds, because none of it is settled: session durations,
     // prices, certificate or attendance-certificate arrangements, course
@@ -1283,6 +1314,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     imageAlt: "Site team receiving a safety briefing before starting work",
     eyebrow: "Training",
     title: "Health & Safety and Fire Safety Training",
+    metaDescription: "Practical fire safety and health and safety training at your premises: fire marshal, manual handling, working at height and COSHH awareness.",
     short:
       "Practical fire safety and health & safety training delivered at your premises — fire marshal, manual handling, working at height, COSHH awareness, site inductions and toolbox talks.",
     intro:
@@ -1414,12 +1446,20 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
           },
           {
             name: "Where a formal qualification is needed",
-            desc: "Some roles call for a regulated qualification or an accredited certificate — operator tickets for plant and access equipment, for instance, or management-level safety qualifications. Where that applies to your people, we will tell you plainly and point you to a provider holding the relevant approval.",
+            desc: "Some roles call for a regulated qualification or an accredited certificate — operator tickets for plant and access equipment, for instance. Where that applies to your people, we will tell you plainly and point you to a provider holding the relevant approval. For managers and supervisors, IOSH Managing Safely® is offered separately as an IOSH course.",
           },
         ],
       },
     ],
     pointers: [
+      {
+        id: "iosh-managing-safely",
+        eyebrow: "Training",
+        title: "IOSH Managing Safely® Training",
+        body: "IOSH Managing Safely® is an IOSH course for managers, supervisors and team leaders. It is separate from the practical sessions on this page; in-house and group courses are available on enquiry.",
+        href: "/training/iosh-managing-safely",
+        linkLabel: "View IOSH Managing Safely® training",
+      },
       {
         id: "training-records",
         eyebrow: "Digital and AI",
@@ -1440,6 +1480,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     imageAlt: "Compliance records and documentation management",
     eyebrow: "Compliance Support",
     title: "Compliance Management",
+    metaDescription: "Ongoing compliance management: actions tracked to closure, reviews scheduled and records kept audit-ready after every assessment. Request a quote.",
     short: "Every assessment we deliver feeds a live compliance record — actions tracked, reviews scheduled, and documentation audit-ready. Ongoing support to keep your compliance current.",
     intro: "The assessment is the start, not the end. Every assessment feeds into ongoing compliance management: actions tracked to completion, review dates scheduled, and your documentation kept audit-ready. One consultancy supporting your compliance from assessment through to ongoing management.",
     items: [
@@ -1541,6 +1582,7 @@ export const SERVICE_MENU: ServiceMenuGroup[] = (() => {
         entry("independent-health-safety-audits"),
         entry("manufacturing-industrial-safety"),
         entry("health-safety-training"),
+        { label: "IOSH Managing Safely® training", href: "/training/iosh-managing-safely" },
         entry("compliance-support"),
       ].filter(keep),
     },
@@ -1605,6 +1647,7 @@ export const FOOTER_SERVICE_LINKS: { label: string; href: string }[] = (() => {
     audits && { label: audits.title, href: `/services/${audits.slug}` },
     manufacturing && { label: manufacturing.title, href: `/services/${manufacturing.slug}` },
     training && { label: training.title, href: `/services/${training.slug}` },
+    { label: "IOSH Managing Safely® training", href: "/training/iosh-managing-safely" },
     fra && { label: fra.title, href: `/services/fire-safety#${fra.id}` },
     fsc && { label: fsc.title, href: `/services/${fsc.slug}` },
     fireEngineering && { label: fireEngineering.title, href: `/services/${fireEngineering.slug}` },
@@ -1724,6 +1767,10 @@ export const HOMEPAGE_SERVICE_CLUSTERS: HomepageServiceCluster[] = (() => {
 
   const supportingCards: (HomepageServiceCard | false | undefined)[] = [
     training && { icon: "🎓", title: training.title, desc: training.short, href: `/services/${training.slug}` },
+    // Text only. The IOSH logo and Approved Centre Number are shown on the
+    // course page alone, never on a card: IOSH's Training Provider Handbook
+    // allows them alongside the relevant course, not as a general endorsement.
+    { icon: "📘", title: "IOSH Managing Safely® Training", desc: "IOSH Managing Safely® for managers, supervisors and team leaders. Enquire about in-house and group training for your organisation.", href: "/training/iosh-managing-safely" },
     complianceSupport && { icon: "📋", title: complianceSupport.title, desc: complianceSupport.short, href: `/services/${complianceSupport.slug}` },
   ];
 
@@ -1742,8 +1789,12 @@ export const HOMEPAGE_SERVICE_CLUSTERS: HomepageServiceCluster[] = (() => {
 export interface Sector {
   slug: string;
   title: string;
+  /** Search-result title, where the on-page title is too short or too long to serve as one. */
+  metaTitle?: string;
   summary: string;
   body?: string;
+  /** Search-result description (about 150 characters); the on-page `body` is used when this is absent. */
+  metaDescription?: string;
   considerations?: string[];
   relatedServices?: string[]; // slugs into SERVICE_CATEGORIES
   hasPage: boolean;
@@ -1753,6 +1804,7 @@ export const SECTORS: Sector[] = [
   {
     slug: "residential-blocks-hmos",
     title: "Residential Blocks & HMOs",
+    metaDescription: "Fire risk assessments and compliance support for residential blocks, flats and HMOs, with clear, prioritised action plans for landlords and managing agents.",
     summary: "Fire risk assessments and ongoing compliance support for residential blocks, purpose-built flats, and HMOs.",
     body: "Fire risk assessments and ongoing compliance support for residential blocks, purpose-built flats, and HMOs — meeting your duties under the Fire Safety Order for the common parts, with clear, prioritised action plans landlords and managing agents can work through.",
     considerations: [
@@ -1767,6 +1819,7 @@ export const SECTORS: Sector[] = [
   {
     slug: "offices-commercial-workplaces",
     title: "Offices & Commercial Workplaces",
+    metaDescription: "Practical fire safety and health & safety support for offices and commercial workplaces: fire precautions, evacuation planning and risk assessment.",
     summary: "Practical fire safety and health & safety support for offices and commercial workplaces.",
     body: "Practical fire safety and health & safety support for offices and commercial workplaces — general fire precautions, evacuation planning, and day-to-day health & safety risk assessment, delivered with minimal disruption to your business.",
     considerations: [
@@ -1781,6 +1834,8 @@ export const SECTORS: Sector[] = [
   {
     slug: "education",
     title: "Education",
+    metaTitle: "Fire and Health & Safety for Schools and Colleges",
+    metaDescription: "Fire risk assessments and health & safety support for schools and colleges, carried out with site awareness and clear, prioritised recommendations.",
     summary: "Fire risk assessments and health & safety support for schools, colleges, and other education settings.",
     body: "Fire risk assessments and health & safety support for education settings, carried out with the scheduling and site awareness that schools and colleges need — clear, prioritised recommendations that account for higher-occupancy, vulnerable-occupant environments.",
     considerations: [
@@ -1827,6 +1882,7 @@ export const SECTORS: Sector[] = [
     // the service page and the two drift apart.
     slug: "industrial-warehousing",
     title: "Manufacturing, Industrial & Warehousing",
+    metaDescription: "Health and safety and fire risk support for manufacturers, workshops, warehousing and logistics operators, and industrial estate landlords and agents.",
     summary: "Health and safety support for manufacturing plants, production facilities, workshops, warehouses and logistics sites.",
     body: "Manufacturing and industrial premises carry a different risk profile from an office or a retail unit: moving machinery, hot works, hazardous substances, vehicle movements and maintenance activity all running in the same space, often across shifts. We support manufacturers, production facilities, engineering workshops, fabrication shops, warehousing and logistics operators, and the landlords and managing agents responsible for industrial estates.",
     considerations: [

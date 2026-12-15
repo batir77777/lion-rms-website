@@ -7,21 +7,21 @@ import { SECTORS, CTA_PRIMARY_LABEL, CTA_SECONDARY_LABEL, CTA_SECONDARY_HREF } f
 import { DEFAULT_OG_IMAGE } from "@/lib/content-jsonld";
 
 export const metadata: Metadata = {
-  title: "Sectors",
+  title: "Fire and Health & Safety Consultancy by Sector",
   description:
-    "Fire safety and health & safety consultancy across residential, commercial, and construction sectors — with dedicated expertise in residential blocks & HMOs, offices & commercial workplaces, and education.",
+    "Fire safety and health & safety consultancy for residential blocks and HMOs, offices and commercial workplaces, education and industrial premises.",
   alternates: { canonical: "/sectors" },
   openGraph: {
     type: "website",
     title: "Sectors",
-    description: "Fire safety and health & safety consultancy across residential, commercial, and construction sectors — with dedicated expertise in residential blocks & HMOs, offices & commercial workplaces, and education.",
+    description: "Fire safety and health & safety consultancy for residential blocks and HMOs, offices and commercial workplaces, education and industrial premises.",
     url: "/sectors",
     images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: "Sectors",
-    description: "Fire safety and health & safety consultancy across residential, commercial, and construction sectors — with dedicated expertise in residential blocks & HMOs, offices & commercial workplaces, and education.",
+    description: "Fire safety and health & safety consultancy for residential blocks and HMOs, offices and commercial workplaces, education and industrial premises.",
     images: [DEFAULT_OG_IMAGE],
   },
 };
