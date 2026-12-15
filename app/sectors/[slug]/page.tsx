@@ -128,7 +128,7 @@ export default async function SectorDetailPage({
           )}
 
           {/* Related services */}
-          {relatedCategories.length > 0 && (
+          {(relatedCategories.length > 0 || (sector.relatedLinks?.length ?? 0) > 0) && (
             <div className="mt-12 flex flex-wrap items-center gap-4 border-t border-slate-100 pt-8">
               <p className="text-sm font-medium text-slate-500">Relevant services:</p>
               {relatedCategories.map((c) => (
@@ -138,6 +138,15 @@ export default async function SectorDetailPage({
                   className="rounded-full border border-teal-100 bg-teal-50 px-4 py-1.5 text-sm font-semibold text-teal-700 transition hover:bg-teal-100"
                 >
                   {c.title}
+                </Link>
+              ))}
+              {(sector.relatedLinks ?? []).map((l) => (
+                <Link
+                  key={l.href}
+                  href={l.href}
+                  className="rounded-full border border-teal-100 bg-teal-50 px-4 py-1.5 text-sm font-semibold text-teal-700 transition hover:bg-teal-100"
+                >
+                  {l.label}
                 </Link>
               ))}
             </div>

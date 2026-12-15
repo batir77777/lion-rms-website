@@ -1767,6 +1767,12 @@ export const HOMEPAGE_SERVICE_CLUSTERS: HomepageServiceCluster[] = (() => {
     },
     audits && { icon: "🔍", title: audits.title, desc: audits.short, href: `/services/${audits.slug}` },
     manufacturing && { icon: "🏭", title: manufacturing.title, desc: manufacturing.short, href: `/services/${manufacturing.slug}` },
+    // Added 15 December 2026 on the director's instruction. Text only, like the
+    // IOSH card below: the service is described, and nothing is said about
+    // anyone's qualifications, certificates, refresher training or expiry
+    // dates. Assessment and advice only. Merge only once insurance cover is
+    // confirmed (see PR #86 and app/services/legionella-risk-assessment).
+    { icon: "💧", title: "Legionella Risk Assessment", desc: "Legionella risk assessments of domestic hot and cold water systems, to HSE L8 and HSG274, for landlords, managing agents and employers. Assessment and advice only.", href: "/services/legionella-risk-assessment" },
   ];
 
   const fireCards: (HomepageServiceCard | false | undefined)[] = [
@@ -1807,6 +1813,8 @@ export interface Sector {
   metaDescription?: string;
   considerations?: string[];
   relatedServices?: string[]; // slugs into SERVICE_CATEGORIES
+  /** Extra "Relevant services" links to standalone service pages that are not SERVICE_CATEGORIES entries. */
+  relatedLinks?: { label: string; href: string }[];
   hasPage: boolean;
 }
 
@@ -1824,6 +1832,7 @@ export const SECTORS: Sector[] = [
       "External wall and compartmentation considerations where relevant",
     ],
     relatedServices: ["fire-safety"],
+    relatedLinks: [{ label: "Legionella Risk Assessment", href: "/services/legionella-risk-assessment" }],
     hasPage: true,
   },
   {

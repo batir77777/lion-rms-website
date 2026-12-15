@@ -58,6 +58,29 @@ describe("Legionella risk assessment page copy rules", () => {
     assert.match(read("lib/site.ts"), /href: "\/services\/legionella-risk-assessment"/);
   });
 
+  test("homepage, services index, menu, footer and residential sector all link to the page", async () => {
+    const { HOMEPAGE_SERVICE_CLUSTERS, SERVICE_MENU, FOOTER_SERVICE_LINKS, getSector } = await import("../lib/site.ts");
+    const href = "/services/legionella-risk-assessment";
+    const card = HOMEPAGE_SERVICE_CLUSTERS.flatMap((c) => c.cards).find((c) => c.href === href);
+    assert.ok(card, "homepage card missing");
+    assert.equal(card.title, "Legionella Risk Assessment");
+    assert.ok(SERVICE_MENU.flatMap((g) => g.items).some((i) => i.href === href), "services menu entry missing");
+    assert.ok(FOOTER_SERVICE_LINKS.some((l) => l.href === href), "footer link missing");
+    assert.ok(getSector("residential-blocks-hmos").relatedLinks.some((l) => l.href === href), "sector link missing");
+    assert.match(read("app/services/page.tsx"), /href="\/services\/legionella-risk-assessment"/);
+  });
+
+  test("the new homepage, index and sector copy carries no qualification, certificate, refresher, expiry or insurance wording", async () => {
+    const { HOMEPAGE_SERVICE_CLUSTERS, getSector } = await import("../lib/site.ts");
+    const card = HOMEPAGE_SERVICE_CLUSTERS.flatMap((c) => c.cards).find((c) => c.href === "/services/legionella-risk-assessment");
+    const indexBlock = read("app/services/page.tsx").split("Also available")[1].split("Compliance Check promo")[0];
+    const copy = [card.title, card.desc, indexBlock, JSON.stringify(getSector("residential-blocks-hmos").relatedLinks)].join(" ");
+    for (const re of [/qualif/i, /certificat/i, /refresher/i, /expir/i, /valid for/i, /insur/i, /accredit/i, /CMIOSH|Chartered Member/i, /\bLC[123]\b/]) {
+      assert.ok(!re.test(copy), `forbidden wording ${re}`);
+    }
+    assert.match(card.desc, /Assessment and advice only/);
+  });
+
   test("the enquiry preset exists in the contact form (label and option)", () => {
     const form = read("components/ContactForm.tsx");
     assert.match(form, /"legionella-risk-assessment": "Request a Legionella Risk Assessment"/);

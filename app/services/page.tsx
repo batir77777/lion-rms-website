@@ -68,6 +68,34 @@ export default function ServicesPage() {
             ))}
           </div>
 
+          {/* Also available: a standalone service page that is not a SERVICE_CATEGORIES entry */}
+          <Reveal>
+            <Link
+              href="/services/legionella-risk-assessment"
+              className="group mt-7 flex flex-col gap-2 rounded-2xl border border-slate-100 bg-white p-8 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-teal-100 hover:shadow-xl sm:flex-row sm:items-center sm:justify-between sm:gap-8"
+            >
+              <div>
+                <p className="mb-2 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-teal-700">
+                  <span className="h-1.5 w-1.5 rounded-full bg-teal-500" aria-hidden />
+                  Also Available
+                </p>
+                <h2 className="text-2xl font-bold text-navy-900 leading-snug group-hover:text-navy-800">
+                  Legionella Risk Assessment
+                </h2>
+                <p className="mt-2 max-w-2xl text-base leading-relaxed text-slate-500">
+                  Legionella risk assessments of domestic hot and cold water systems, to HSE L8 and
+                  HSG274, for landlords, managing agents and employers. Assessment and advice only.
+                </p>
+              </div>
+              <span className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-teal-700 transition-all group-hover:gap-2.5">
+                View details
+                <svg className="h-4 w-4" viewBox="0 0 16 16" fill="none" aria-hidden>
+                  <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </span>
+            </Link>
+          </Reveal>
+
           {/* Compliance Check promo */}
           <div className="mt-16">
             <ServiceCheckCTA />
