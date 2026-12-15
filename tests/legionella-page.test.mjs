@@ -81,6 +81,29 @@ describe("Legionella risk assessment page copy rules", () => {
     assert.match(card.desc, /Assessment and advice only/);
   });
 
+  test("every description states the same scope: domestic hot and cold water systems in residential, commercial and workplace premises", async () => {
+    // Director's instruction of 15 December 2026. One scope sentence, everywhere
+    // the service is described, so the page, cards and Health & Safety listing
+    // cannot drift apart.
+    const SCOPE = /domestic hot and cold water systems in residential, commercial and workplace premises/i;
+    const { HOMEPAGE_SERVICE_CLUSTERS } = await import("../lib/site.ts");
+    const homeCard = HOMEPAGE_SERVICE_CLUSTERS.flatMap((c) => c.cards).find((c) => c.href === "/services/legionella-risk-assessment");
+    assert.match(homeCard.desc, SCOPE, "homepage card");
+    const site = read("lib/site.ts").replace(/\s+/g, " ");
+    assert.match(site, /name: "Legionella Risk Assessments", desc: "Legionella risk assessments of domestic hot and cold water systems in residential, commercial and workplace premises/, "Health & Safety listing");
+    assert.match(site, /title: "Legionella Risk Assessment",\s*body: "Legionella risk assessments of domestic hot and cold water systems in residential, commercial and workplace premises/, "also-available strip data");
+    assert.match(read("app/services/page.tsx").replace(/\s+/g, " "), SCOPE, "services index");
+    assert.match(read("lib/download-next-steps.ts"), SCOPE, "download next steps");
+    const page = SRC.replace(/\s+/g, " ");
+    assert.match(page, new RegExp("META_DESCRIPTION =\\s*\"Legionella risk assessments of " + SCOPE.source.replace(/\//g, "\\/"), "i"), "meta description");
+    assert.match(page, /Domestic hot and cold water systems in residential, commercial and workplace premises\. It does not cover/, "FAQ answer");
+    assert.match(page, /What we assess[\s\S]*Domestic hot and cold water systems in residential, commercial and workplace premises\./, "What we assess intro");
+    // The old, narrower or wider phrasings must not survive anywhere.
+    for (const old of [/water systems in commercial, residential and workplace premises/i, /homes, blocks and workplaces/i]) {
+      assert.ok(!old.test(site) && !old.test(page), `stale scope wording ${old}`);
+    }
+  });
+
   test("the enquiry preset exists in the contact form (label and option)", () => {
     const form = read("components/ContactForm.tsx");
     assert.match(form, /"legionella-risk-assessment": "Request a Legionella Risk Assessment"/);

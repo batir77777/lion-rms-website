@@ -15,7 +15,8 @@ import { DEFAULT_OG_IMAGE, buildFaqPageSchema } from "@/lib/content-jsonld";
  *
  * Copy discipline. This page may state ONLY:
  *   - that Lion RMS carries out Legionella risk assessments of domestic hot
- *     and cold water systems, as an assessment and advice service;
+ *     and cold water systems in residential, commercial and workplace
+ *     premises, as an assessment and advice service;
  *   - nothing about anyone's qualifications, certificates, refresher
  *     training or expiry dates. On the director's instruction of 14 December
  *     2026 the page presents Legionella risk assessment as a professional
@@ -40,7 +41,7 @@ const ENQUIRY_HREF = "/contact?service=legionella-risk-assessment";
 const TITLE = "Legionella Risk Assessment";
 const META_TITLE = "Legionella Risk Assessment London & Home Counties";
 const META_DESCRIPTION =
-  "Legionella risk assessments of domestic hot and cold water systems for landlords, managing agents and employers, to HSE L8 and HSG274. London and Home Counties.";
+  "Legionella risk assessments of domestic hot and cold water systems in residential, commercial and workplace premises. London and the Home Counties.";
 
 export const metadata: Metadata = {
   title: META_TITLE,
@@ -137,7 +138,7 @@ const FAQS = [
   },
   {
     q: "Which systems does the service cover?",
-    a: "Domestic hot and cold water systems in homes, blocks and workplaces. It does not cover cooling towers, evaporative condensers, spa pools or other specialist systems.",
+    a: "Domestic hot and cold water systems in residential, commercial and workplace premises. It does not cover cooling towers, evaporative condensers, spa pools or other specialist systems.",
   },
   {
     q: "Who carries out the assessment?",
@@ -186,7 +187,7 @@ export default function LegionellaRiskAssessmentPage() {
         eyebrow="Health & Safety"
         title="Legionella Risk Assessment"
         body={[
-          "Legionella risk assessments of domestic hot and cold water systems, for landlords, managing agents and employers in London and the Home Counties.",
+          "Legionella risk assessments of domestic hot and cold water systems in residential, commercial and workplace premises, in London and the Home Counties.",
           "We assess and advise; we do not carry out sampling or remedial work.",
         ]}
       >
@@ -266,7 +267,7 @@ export default function LegionellaRiskAssessmentPage() {
               </p>
               <h2 className="text-2xl font-extrabold text-navy-900">What we assess</h2>
               <p className="mt-3 text-base leading-relaxed text-slate-500">
-                Domestic hot and cold water systems in homes, blocks and workplaces.
+                Domestic hot and cold water systems in residential, commercial and workplace premises.
               </p>
             </div>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

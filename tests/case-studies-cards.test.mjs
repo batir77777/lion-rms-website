@@ -209,6 +209,12 @@ describe("Structured data and dates", () => {
     // /services/manufacturing-industrial-safety are brand new authored
     // routes with no prior date to have kept, and are likewise absent.
     //
+    // "/sectors/residential-blocks-hmos" is deliberately absent as of the
+    // Legionella Risk Assessment promotion (15 December 2026): the sector page
+    // gained a visible "Legionella Risk Assessment" link among its relevant
+    // services, a change a reader would notice, so its date legitimately
+    // moved too. The other sector pages are unchanged and stay pinned.
+    //
     // The three case-study DETAIL pages left this list on 1 November 2026.
     // TestimonialGrid was unmounted from CaseStudyDetail, so all three lost a
     // visible section — three quotes attributed to job titles only, with no
@@ -220,7 +226,6 @@ describe("Structured data and dates", () => {
     const { AUTHORED_PAGE_DATES } = await import("../lib/page-dates");
     const DATES = {
       "/services/compliance-support": "2026-07-29",
-      "/sectors/residential-blocks-hmos": "2026-07-29",
       "/sectors/offices-commercial-workplaces": "2026-07-29",
       "/sectors/education": "2026-07-29",
       "/faq": "2026-08-01",
@@ -230,7 +235,7 @@ describe("Structured data and dates", () => {
       .filter(([route, date]) => AUTHORED_PAGE_DATES[route].lastModified !== date)
       .map(([route]) => route);
     assert.deepEqual(drifted, []);
-    assert.equal(Object.keys(DATES).length, 6);
+    assert.equal(Object.keys(DATES).length, 5);
   });
 
   test("the three detail pages share one date, whatever it is", async () => {
