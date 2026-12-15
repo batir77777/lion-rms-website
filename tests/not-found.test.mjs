@@ -144,7 +144,7 @@ describe("The 404 stays out of the sitemap and out of search", () => {
 
   test("_not-found is not registered as an authored route", async () => {
     const { AUTHORED_ROUTES } = await import("../lib/page-dates");
-    assert.equal(AUTHORED_ROUTES.length, 26);
+    assert.equal(AUTHORED_ROUTES.length, 27);
     assert.equal(
       AUTHORED_ROUTES.some((r) => /not-found|404/.test(r)),
       false
@@ -221,33 +221,33 @@ describe("The 404 stays out of the sitemap and out of search", () => {
      */
     const { AUTHORED_PAGE_DATES, AUTHORED_ROUTES } = await import("../lib/page-dates");
     const EXPECTED = {
-      "/": ["2026-12-12", "2bc5c867510cab11"],
-      "/about": ["2026-11-01", "6fb3af3866f3cfd8"],
-      "/services": ["2026-11-01", "c16c1c1daae0bdd1"],
-      "/services/fire-safety": ["2026-12-09", "d3e5606de797040d"],
-      "/services/fire-safety-consultancy": ["2026-11-01", "8672cc8afb316559"],
-      "/services/fire-engineering": ["2026-12-09", "e4c92a0622423e1b"],
-      "/services/health-safety": ["2026-12-14", "01c9026bbea8bb08"],
-      "/services/construction-health-safety": ["2026-12-12", "62cbc37de81a03dc"],
-      "/services/independent-health-safety-audits": ["2026-10-31", "6885202c9f9ed09c"],
+      "/": ["2026-12-12", "c979bbb92855cf98"],
+      "/about": ["2026-11-01", "5143ea10ed1a81d8"],
+      "/services": ["2026-11-01", "4269e6ea4ea0de01"],
+      "/services/fire-safety": ["2026-12-09", "bd6706ce043c2134"],
+      "/services/fire-safety-consultancy": ["2026-11-01", "dcecb9f3692ef2d4"],
+      "/services/fire-engineering": ["2026-12-09", "edf36cbf80baadab"],
+      "/services/health-safety": ["2026-12-14", "d0d1a49e9b0d01a3"],
+      "/services/construction-health-safety": ["2026-12-12", "d79591ba60687437"],
+      "/services/independent-health-safety-audits": ["2026-10-31", "b478f38a5cdbde06"],
       // Date moved 2026-11-01: the warehousing and construction cards gained
       // images in place of plain teal bands. Two new pictures on the page is
       // something a reader notices, which is the test for moving a date.
-      "/services/manufacturing-industrial-safety": ["2026-11-01", "5c39196ca76c8c51"],
-      "/services/health-safety-training": ["2026-12-12", "dbd4dddfe9723f8a"],
-      "/services/compliance-support": ["2026-07-29", "f1ba2dcca6d962e8"],
-      "/sectors": ["2026-10-31", "e832aa5688f6f2e5"],
-      "/sectors/residential-blocks-hmos": ["2026-07-29", "7a56b5cf0e8803c2"],
-      "/sectors/offices-commercial-workplaces": ["2026-07-29", "81e65e48b742ce1b"],
-      "/sectors/education": ["2026-07-29", "6c87b87df3c90bac"],
-      "/sectors/industrial-warehousing": ["2026-10-31", "a9d84f31b68eccc1"],
-      "/case-studies": ["2026-11-01", "48f436c465ac9173"],
-      "/case-studies/residential-portfolio-fire-risk-assessment": ["2026-11-01", "d85b0e27f170b5cd"],
-      "/case-studies/mixed-use-fire-strategy-change-of-use": ["2026-11-01", "8914a7c78568e1e6"],
-      "/case-studies/multi-site-commercial-compliance-management": ["2026-11-01", "9a2d30571cc689c7"],
-      "/faq": ["2026-08-01", "230dd75f55da4604"],
-      "/check": ["2026-08-01", "cc15a028319bf84e"],
-      "/contact": ["2026-12-14", "bf92e0694432e60b"],
+      "/services/manufacturing-industrial-safety": ["2026-11-01", "c8de8b05b4f9e296"],
+      "/services/health-safety-training": ["2026-12-12", "dc24ceb2d91e1197"],
+      "/services/compliance-support": ["2026-07-29", "7de787e92a4355ce"],
+      "/sectors": ["2026-10-31", "294d2ee01c20384f"],
+      "/sectors/residential-blocks-hmos": ["2026-07-29", "1e51107d83bc45fb"],
+      "/sectors/offices-commercial-workplaces": ["2026-07-29", "e38db967f403e7ea"],
+      "/sectors/education": ["2026-07-29", "e15c0b604941261b"],
+      "/sectors/industrial-warehousing": ["2026-10-31", "458a44d5e210f181"],
+      "/case-studies": ["2026-11-01", "5d6ca3788695d3d8"],
+      "/case-studies/residential-portfolio-fire-risk-assessment": ["2026-11-01", "72c121b303ae9c4f"],
+      "/case-studies/mixed-use-fire-strategy-change-of-use": ["2026-11-01", "37a569159c747aba"],
+      "/case-studies/multi-site-commercial-compliance-management": ["2026-11-01", "36aa8ef35381fdcd"],
+      "/faq": ["2026-08-01", "fbea146b2a87e6ba"],
+      "/check": ["2026-08-01", "17d2c7077c4e3916"],
+      "/contact": ["2026-12-14", "cacc4d56489b4b35"],
       // IOSH Managing Safely® training section, 2026-12-12. The four date moves
       // above (/, health-safety, construction-health-safety, health-safety-
       // training) are reader-visible additions. Their hashes, and every other
@@ -255,15 +255,16 @@ describe("The 404 stays out of the sitemap and out of search", () => {
       // the authoritative values, so all of them are to be re-recorded from the
       // owner's Windows build in one step. The two new routes carry hashes from
       // the sandbox build and are subject to the same re-record.
-      "/training": ["2026-12-12", "2986b792266ed009"],
-      "/training/iosh-managing-safely": ["2026-12-12", "ffb32944a5780834"],
+      "/training": ["2026-12-12", "e8c071c853ae6c65"],
+      "/training/iosh-managing-safely": ["2026-12-12", "adc39e2338046f4c"],
       // Legionella Risk Assessment page, 2026-12-14 (draft). The new route and
       // the health-safety card that links to it carry hashes from the sandbox
       // build; like every other recorded hash they are to be re-recorded from
       // the owner's Windows build in one step.
+      "/services/legionella-risk-assessment": ["2026-12-14", "b62a658cb9d1ac17"],
     };
-    assert.equal(Object.keys(EXPECTED).length, 26);
-    assert.equal(AUTHORED_ROUTES.length, 26);
+    assert.equal(Object.keys(EXPECTED).length, 27);
+    assert.equal(AUTHORED_ROUTES.length, 27);
 
     const wrong = [];
     for (const [route, [date, hash]] of Object.entries(EXPECTED)) {

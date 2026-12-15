@@ -112,6 +112,12 @@ export const DOWNLOAD_NEXT_STEPS: Record<string, DownloadNextSteps> = {
         cta: "Health and safety consultancy",
       },
       {
+        title: "Hot and cold water systems",
+        text: "Legionella risk assessments of domestic hot and cold water systems, to HSE L8 and HSG274. Assessment and advice only.",
+        href: "/services/legionella-risk-assessment",
+        cta: "Legionella risk assessment",
+      },
+      {
         title: "Managers and supervisors who run the inspections",
         text: "IOSH Managing Safely® is the IOSH course for managers, supervisors and team leaders.",
         href: "/training/iosh-managing-safely",

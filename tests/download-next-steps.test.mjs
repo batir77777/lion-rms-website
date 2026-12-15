@@ -51,14 +51,12 @@ test("panel copy makes no price, accreditation or turnaround claim", () => {
   }
 });
 
-// The dedicated Legionella page is held until insurance cover is confirmed, so
-// the menu and footer link only to IOSH Managing Safely for now. The publish
-// follow-up restores the Legionella assertions.
-test("IOSH Managing Safely is in the service menu and footer", () => {
+test("Legionella and IOSH Managing Safely are in the service menu and footer", () => {
   const home = html("/");
+  assert.match(home, /href="\/services\/legionella-risk-assessment"/);
   assert.match(home, /href="\/training\/iosh-managing-safely"/);
   const footerStart = home.lastIndexOf("<footer");
   const footer = home.slice(footerStart);
-  assert.doesNotMatch(home, /href="\/services\/legionella-risk-assessment"/);
+  assert.match(footer, /href="\/services\/legionella-risk-assessment"/, "footer lacks Legionella");
   assert.match(footer, /href="\/training\/iosh-managing-safely"/, "footer lacks IOSH");
 });
