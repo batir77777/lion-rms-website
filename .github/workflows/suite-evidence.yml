@@ -19,7 +19,17 @@ jobs:
         with:
           node-version: 22
       - run: npm ci
-      - run: npm audit --omit=dev | tail -5 || true
+      - name: Audit detail
+        run: |
+          npm -v
+          npm audit --omit=dev --json > audit.json || true
+          python3 - <<'PY'
+          import json
+          d=json.load(open('audit.json'))
+          print(d.get('metadata',{}).get('vulnerabilities'))
+          for n,v in d['vulnerabilities'].items():
+              print(n,v['severity'],'direct' if v['isDirect'] else 'transitive',v['range'],'fix:',v['fixAvailable'] if not isinstance(v['fixAvailable'],dict) else v['fixAvailable']['name']+'@'+v['fixAvailable']['version'])
+          PY
       - run: npm run build
       - name: Hash check (exits 1 on drift)
         run: npm run sitemap:hashes
