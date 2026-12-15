@@ -67,6 +67,13 @@ export default async function SectorDetailPage({
     .map((s) => getCategory(s))
     .filter((c): c is NonNullable<typeof c> => Boolean(c));
 
+  // Category pages first, then any standalone service pages (sector.relatedLinks).
+  // One list, one map, so a sector without relatedLinks renders exactly as before.
+  const relatedChips = [
+    ...relatedCategories.map((c) => ({ key: c.slug, href: `/services/${c.slug}`, label: c.title })),
+    ...(sector.relatedLinks ?? []).map((l) => ({ key: l.href, href: l.href, label: l.label })),
+  ];
+
   const relatedCaseStudies = getCaseStudiesForSector(slug);
   const relatedGuides = getGuidesForSector(slug);
 
@@ -128,25 +135,16 @@ export default async function SectorDetailPage({
           )}
 
           {/* Related services */}
-          {(relatedCategories.length > 0 || (sector.relatedLinks?.length ?? 0) > 0) && (
+          {relatedChips.length > 0 && (
             <div className="mt-12 flex flex-wrap items-center gap-4 border-t border-slate-100 pt-8">
               <p className="text-sm font-medium text-slate-500">Relevant services:</p>
-              {relatedCategories.map((c) => (
+              {relatedChips.map((c) => (
                 <Link
-                  key={c.slug}
-                  href={`/services/${c.slug}`}
+                  key={c.key}
+                  href={c.href}
                   className="rounded-full border border-teal-100 bg-teal-50 px-4 py-1.5 text-sm font-semibold text-teal-700 transition hover:bg-teal-100"
                 >
-                  {c.title}
-                </Link>
-              ))}
-              {(sector.relatedLinks ?? []).map((l) => (
-                <Link
-                  key={l.href}
-                  href={l.href}
-                  className="rounded-full border border-teal-100 bg-teal-50 px-4 py-1.5 text-sm font-semibold text-teal-700 transition hover:bg-teal-100"
-                >
-                  {l.label}
+                  {c.label}
                 </Link>
               ))}
             </div>
