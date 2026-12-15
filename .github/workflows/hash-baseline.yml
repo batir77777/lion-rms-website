@@ -1,0 +1,56 @@
+# TEMPORARY evidence run. Lives only on the throwaway branch ci/hash-baseline-2026-12-14; never merge to main.
+# Builds the commit twice per runner, on two independent runners, with real Google Fonts on Linux (the same
+# environment Vercel builds in), and compares every authored-page content hash across all four builds.
+# Read-only token, no secrets, no deployment.
+name: Hash baseline (temporary)
+on:
+  push:
+    branches: [ci/hash-baseline-legionella-2026-12-15]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [a, b]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Clean build 1
+        run: |
+          npm run build
+          node scripts/sitemap-hashes.mjs | awk '/^  \//{print $1, $3}' > hashes-1.txt || true
+      - name: Clean build 2 (.next removed first)
+        run: |
+          rm -rf .next
+          npm run build
+          node scripts/sitemap-hashes.mjs | awk '/^  \//{print $1, $3}' > hashes-2.txt || true
+      - name: Compare the two builds on this runner
+        run: |
+          wc -l hashes-1.txt hashes-2.txt
+          if diff hashes-1.txt hashes-2.txt; then echo "RUNNER ${{ matrix.runner }}: two clean builds IDENTICAL"; else echo "RUNNER ${{ matrix.runner }}: two clean builds DIFFER"; exit 1; fi
+          echo "----- hashes (runner ${{ matrix.runner }}) -----"
+          cat hashes-1.txt
+          sha256sum hashes-1.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hashes-${{ matrix.runner }}
+          path: hashes-*.txt
+  compare:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: h
+      - name: Compare across independent runners
+        run: |
+          ls -R h
+          sha256sum h/*/hashes-*.txt
+          if [ "$(sha256sum h/*/hashes-*.txt | awk '{print $1}' | sort -u | wc -l)" = "1" ]; then echo "ALL FOUR BUILDS IDENTICAL"; else echo "BUILDS DIFFER"; exit 1; fi
