@@ -287,9 +287,9 @@ export interface PageDate {
 
 export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   "/": {
-    lastModified: "2026-12-12",
-    contentHash: "c979bbb92855cf98",
-    source: "490712a \u2014 Training card added to the homepage service cards",
+    lastModified: "2026-12-15",
+    contentHash: "aac197ee88cd8fa1",
+    source: "b495010 \u2014 Legionella Risk Assessment card added to the homepage service cards",
   },
   "/about": {
     lastModified: "2026-11-01",
@@ -297,9 +297,9 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
     source: "7eca1f4 \u2014 H1, metadata and prose reordered to lead with health & safety, the hero no longer repeats the biography, and the \u201cevery assessment personally undertaken\u201d absolute is replaced",
   },
   "/services": {
-    lastModified: "2026-11-01",
-    contentHash: "4269e6ea4ea0de01",
-    source: "67d1ec6 \u2014 the services grid now leads with health & safety, construction, audits and manufacturing, followed by the fire safety services",
+    lastModified: "2026-12-15",
+    contentHash: "3e03703e57967b4b",
+    source: "b495010 \u2014 Legionella Risk Assessment listed on the services index",
   },
   "/services/fire-safety": {
     lastModified: "2026-12-09",
@@ -389,9 +389,9 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
     source: "aa35f69 — Industrial & Warehousing retitled Manufacturing, Industrial & Warehousing, summary rewritten, and the card now links to a page",
   },
   "/sectors/residential-blocks-hmos": {
-    lastModified: "2026-07-29",
-    contentHash: "1e51107d83bc45fb",
-    source: "1e19d62 — sector pages link related guides",
+    lastModified: "2026-12-15",
+    contentHash: "6bd8fa34dd0d593c",
+    source: "b495010 \u2014 Legionella Risk Assessment added to the relevant services links",
   },
   "/sectors/offices-commercial-workplaces": {
     lastModified: "2026-07-29",

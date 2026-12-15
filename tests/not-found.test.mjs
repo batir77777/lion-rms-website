@@ -221,9 +221,9 @@ describe("The 404 stays out of the sitemap and out of search", () => {
      */
     const { AUTHORED_PAGE_DATES, AUTHORED_ROUTES } = await import("../lib/page-dates");
     const EXPECTED = {
-      "/": ["2026-12-12", "c979bbb92855cf98"],
+      "/": ["2026-12-15", "aac197ee88cd8fa1"],
       "/about": ["2026-11-01", "5143ea10ed1a81d8"],
-      "/services": ["2026-11-01", "4269e6ea4ea0de01"],
+      "/services": ["2026-12-15", "3e03703e57967b4b"],
       "/services/fire-safety": ["2026-12-09", "bd6706ce043c2134"],
       "/services/fire-safety-consultancy": ["2026-11-01", "dcecb9f3692ef2d4"],
       "/services/fire-engineering": ["2026-12-09", "edf36cbf80baadab"],
@@ -237,7 +237,7 @@ describe("The 404 stays out of the sitemap and out of search", () => {
       "/services/health-safety-training": ["2026-12-12", "dc24ceb2d91e1197"],
       "/services/compliance-support": ["2026-07-29", "7de787e92a4355ce"],
       "/sectors": ["2026-10-31", "294d2ee01c20384f"],
-      "/sectors/residential-blocks-hmos": ["2026-07-29", "1e51107d83bc45fb"],
+      "/sectors/residential-blocks-hmos": ["2026-12-15", "6bd8fa34dd0d593c"],
       "/sectors/offices-commercial-workplaces": ["2026-07-29", "e38db967f403e7ea"],
       "/sectors/education": ["2026-07-29", "e15c0b604941261b"],
       "/sectors/industrial-warehousing": ["2026-10-31", "458a44d5e210f181"],
