@@ -144,7 +144,7 @@ describe("The 404 stays out of the sitemap and out of search", () => {
 
   test("_not-found is not registered as an authored route", async () => {
     const { AUTHORED_ROUTES } = await import("../lib/page-dates");
-    assert.equal(AUTHORED_ROUTES.length, 27);
+    assert.equal(AUTHORED_ROUTES.length, 26);
     assert.equal(
       AUTHORED_ROUTES.some((r) => /not-found|404/.test(r)),
       false
@@ -261,10 +261,9 @@ describe("The 404 stays out of the sitemap and out of search", () => {
       // the health-safety card that links to it carry hashes from the sandbox
       // build; like every other recorded hash they are to be re-recorded from
       // the owner's Windows build in one step.
-      "/services/legionella-risk-assessment": ["2026-12-14", "b62a658cb9d1ac17"],
     };
-    assert.equal(Object.keys(EXPECTED).length, 27);
-    assert.equal(AUTHORED_ROUTES.length, 27);
+    assert.equal(Object.keys(EXPECTED).length, 26);
+    assert.equal(AUTHORED_ROUTES.length, 26);
 
     const wrong = [];
     for (const [route, [date, hash]] of Object.entries(EXPECTED)) {

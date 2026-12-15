@@ -268,10 +268,11 @@ describe("Authored-page content hashes", () => {
       .slice(0, 16);
   };
 
-  // 27 since the IOSH Managing Safely® training section added /training and
-  // /training/iosh-managing-safely (2026-12-12).
-  test("all 27 authored routes are registered", () => {
-    assert.equal(AUTHORED_ROUTES.length, 27);
+  // 26 while the Legionella page is held; 27 once it is published.
+  // (The IOSH Managing Safely® section added /training and
+  // /training/iosh-managing-safely on 2026-12-12.)
+  test("all 26 authored routes are registered", () => {
+    assert.equal(AUTHORED_ROUTES.length, 26);
   });
 
   test("every recorded hash matches the page as built", () => {

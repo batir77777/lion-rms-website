@@ -373,11 +373,6 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
     contentHash: "dc24ceb2d91e1197",
     source: "490712a \u2014 IOSH Managing Safely\u00ae pointer added and the scope note now separates it from these sessions",
   },
-  "/services/legionella-risk-assessment": {
-    lastModified: "2026-12-14",
-    contentHash: "b62a658cb9d1ac17",
-    source: "856d29a — new page; Legionella risk assessment of domestic hot and cold water systems, draft for director review",
-  },
   "/services/compliance-support": {
     lastModified: "2026-07-29",
     contentHash: "7de787e92a4355ce",
