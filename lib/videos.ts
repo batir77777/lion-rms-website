@@ -34,6 +34,9 @@ export interface ExplainerVideo {
   title: string;
   /** Visible lead-in under the heading. */
   lead: string;
+  /** Title and meta description of the video's own page in the Knowledge Centre. Unique to the video. */
+  pageTitle: string;
+  pageDescription: string;
   /** Used in JSON-LD and the video sitemap. */
   description: string;
   durationSeconds: number;
@@ -59,6 +62,9 @@ export const FRA_EXPLAINER: ExplainerVideo = {
   id: "what-happens-during-a-fire-risk-assessment",
   title: "What happens during a Fire Risk Assessment?",
   lead: "A 53-second overview of the four steps: prepare, inspect, record and review.",
+  pageTitle: "What happens during a fire risk assessment? A 53-second video guide",
+  pageDescription:
+    "Watch a 53-second plain-English video guide to a fire risk assessment: preparing, inspecting, recording and reviewing. With subtitles, a transcript and a three-question knowledge check.",
   description:
     "A 53-second plain-English guide to the steps of a fire risk assessment: preparing, inspecting, recording and reviewing. Illustrative AI-generated footage and AI-generated narration. General information for England and Wales.",
   durationSeconds: 53,
@@ -138,4 +144,33 @@ export const EXPLAINER_VIDEOS: Record<string, ExplainerVideo> = {
 
 export function getExplainerVideo(key: string | undefined): ExplainerVideo | undefined {
   return key ? EXPLAINER_VIDEOS[key] : undefined;
+}
+
+// ---------------------------------------------------------------------------
+// Video guides in the Knowledge Centre.
+//
+// Each video has its own watch page under /knowledge/videos, because Google
+// treats a page whose main purpose is one video as a "watch page" and offers
+// the richer video features only for those. The video also stays embedded on
+// the service page it explains; the same video on both is allowed.
+//
+// This is deliberately NOT a seventh entry in KNOWLEDGE_SECTIONS: the six
+// sections drive the hub counts, the "recently updated" panel, the footer, the
+// section navigation and the search index, and all of those are asserted by
+// tests. Video guides are linked from the hub instead.
+// ---------------------------------------------------------------------------
+
+export const VIDEO_GUIDES_PATH = "/knowledge/videos";
+
+/** Every video guide, in editorial order. The id doubles as the URL slug. */
+export function videoGuides(): ExplainerVideo[] {
+  return Object.values(EXPLAINER_VIDEOS);
+}
+
+export function getVideoGuide(slug: string): ExplainerVideo | undefined {
+  return videoGuides().find((v) => v.id === slug);
+}
+
+export function videoGuidePath(video: ExplainerVideo): string {
+  return `${VIDEO_GUIDES_PATH}/${video.id}`;
 }

@@ -24,12 +24,16 @@ export default function KnowledgeCheck({
   quoteHref,
   quoteLabel,
   enquiryHref,
+  headingLevel = 3,
 }: {
+  /* 3 under a section heading (the service page); 2 where no section heading precedes it. */
+  headingLevel?: 2 | 3;
   questions: readonly QuizQuestion[];
   quoteHref: string;
   quoteLabel: string;
   enquiryHref: string;
 }) {
+  const Heading = headingLevel === 2 ? "h2" : "h3";
   const [answers, setAnswers] = useState<(number | null)[]>(() => questions.map(() => null));
   const firstRef = useRef<HTMLInputElement>(null);
   const summaryRef = useRef<HTMLParagraphElement>(null);
@@ -54,9 +58,9 @@ export default function KnowledgeCheck({
       aria-labelledby="knowledge-check-heading"
       className="rounded-[18px] border border-navy-200 border-t-4 border-t-teal-600 bg-navy-50 p-5 sm:p-7"
     >
-      <h3 id="knowledge-check-heading" className="text-xl font-extrabold text-navy-900 sm:text-2xl">
+      <Heading id="knowledge-check-heading" className="text-xl font-extrabold text-navy-900 sm:text-2xl">
         Test your understanding
-      </h3>
+      </Heading>
       <p className="mt-1 max-w-2xl text-[17px] leading-relaxed text-slate-700">
         Three quick questions on the video. You get feedback as you answer. Nothing is recorded or sent anywhere.
       </p>

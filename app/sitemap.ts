@@ -29,7 +29,7 @@ import {
 import { KNOWLEDGE_PATH } from "@/lib/knowledge";
 import { authoredPageDate } from "@/lib/page-dates";
 import { TRAINING_PATH, TRAINING_COURSES, trainingCoursePath } from "@/lib/training";
-import { getExplainerVideo } from "@/lib/videos";
+import { videoGuides, videoGuidePath, VIDEO_GUIDES_PATH } from "@/lib/videos";
 
 // ---------------------------------------------------------------------------
 // The sitemap (Phase 5A, PR 10 — sitemap truthfulness).
@@ -109,40 +109,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...CASE_STUDIES.map((c) => `/case-studies/${c.slug}`),
   ];
 
-  // Video sitemap entries (Google's video extension, supported natively by
-  // Next.js). A page appears here only if its service category names a video,
-  // and the entry is built from the same registry record that renders the
-  // player and the VideoObject JSON-LD, so the three cannot disagree.
-  const videoByRoute = new Map<string, NonNullable<ReturnType<typeof getExplainerVideo>>>();
-  for (const c of SERVICE_CATEGORIES) {
-    const v = getExplainerVideo(c.video);
-    if (v) videoByRoute.set(`/services/${c.slug}`, v);
-  }
-
-  const authoredEntries: MetadataRoute.Sitemap = authoredRoutes.map((route) => {
-    const v = videoByRoute.get(route);
-    return {
-      url: `${base}${route}`,
-      lastModified: authoredPageDate(route === "" ? "/" : route),
-      changeFrequency: "monthly" as const,
-      priority: route === "" ? 1 : 0.7,
-      ...(v
-        ? {
-            videos: [
-              {
-                title: v.title,
-                thumbnail_loc: `${base}${v.thumbnail}`,
-                description: v.description,
-                content_loc: `${base}${v.mp4}`,
-                duration: v.durationSeconds,
-                publication_date: v.uploadDate,
-                family_friendly: "yes" as const,
-              },
-            ],
-          }
-        : {}),
-    };
-  });
+  const authoredEntries: MetadataRoute.Sitemap = authoredRoutes.map((route) => ({
+    url: `${base}${route}`,
+    lastModified: authoredPageDate(route === "" ? "/" : route),
+    changeFrequency: "monthly" as const,
+    priority: route === "" ? 1 : 0.7,
+  }));
 
   // --- Knowledge Centre hub ---------------------------------------------
   //
@@ -156,6 +128,39 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...publishedLegislation().map((l) => legislationLastModified(l)),
     ...publishedNews().map((n) => newsLastModified(n)),
     ...publishedDownloads().map((d) => downloadLastModified(d)),
+  ];
+
+  // --- Video guides -------------------------------------------------------
+  //
+  // The video sitemap extension is attached to each video's OWN page (its watch
+  // page), as Google asks: <loc> is the page where the video is the main
+  // content. The same video is also embedded on the service page it explains;
+  // that page is not repeated here.
+  const videoDates = videoGuides().map((v) => v.uploadDate);
+  const videoEntries: MetadataRoute.Sitemap = [
+    {
+      url: `${base}${VIDEO_GUIDES_PATH}`,
+      lastModified: newestOf(videoDates, "the video guides index"),
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    },
+    ...videoGuides().map((v) => ({
+      url: `${base}${videoGuidePath(v)}`,
+      lastModified: isoDate(v.uploadDate, `video guide "${v.id}"`),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+      videos: [
+        {
+          title: v.title,
+          thumbnail_loc: `${base}${v.thumbnail}`,
+          description: v.description,
+          content_loc: `${base}${v.mp4}`,
+          duration: v.durationSeconds,
+          publication_date: v.uploadDate,
+          family_friendly: "yes" as const,
+        },
+      ],
+    })),
   ];
 
   const knowledgeEntries: MetadataRoute.Sitemap = [
@@ -302,6 +307,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...authoredEntries,
     ...knowledgeEntries,
+    ...videoEntries,
     ...guideEntries,
     ...glossaryEntries,
     ...standardEntries,
