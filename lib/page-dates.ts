@@ -288,17 +288,17 @@ export interface PageDate {
 export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   "/": {
     lastModified: "2026-12-16",
-    contentHash: "32748d52e744e83b",
+    contentHash: "58d4f839cedb1db2",
     source: "8e0acc7 \u2014 homepage redesign: simplified lower sections",
   },
   "/about": {
     lastModified: "2026-11-01",
-    contentHash: "c6929eaf3123a547",
+    contentHash: "d37510e927e331e9",
     source: "7eca1f4 \u2014 H1, metadata and prose reordered to lead with health & safety, the hero no longer repeats the biography, and the \u201cevery assessment personally undertaken\u201d absolute is replaced",
   },
   "/services": {
     lastModified: "2026-12-16",
-    contentHash: "278e47d4867def19",
+    contentHash: "e88e88a739c143c6",
     source: "4367fa8 \u2014 What clients receive moved here from the homepage",
   },
   // Hero layout fix and Knowledge Centre video guide (16 December 2026): every
@@ -308,6 +308,8 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   // fire-safety hero, the five photo-less service pages' accent panel and the
   // Knowledge hub panel differ, and those are layout-only, so no lastModified
   // moved). All hashes are from a real-font Linux CI run on both runners.
+  // Video guides in the navigation (16 December 2026): every page's footer gained
+  // a Video guides link, so every hash moved again; site chrome, hash only.
   // FRA explainer video (preview): /services/fire-safety gained a substantive
   // user-facing section, so its entry carries the new source. The other eight
   // [slug] service pages moved hash only: the new player and quiz client
@@ -315,37 +317,37 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   // visible content is unchanged. All nine hashes are from a real-font Linux CI run.
   "/services/fire-safety": {
     lastModified: "2026-12-16",
-    contentHash: "c77753dcfd1b38fd",
+    contentHash: "c4f94873697447d8",
     source: "a104a4d \u2014 FRA explainer video preview: click-to-play 53-second video with captions, transcript, knowledge check and quote options on the Fire Risk Assessments page",
   },
   "/services/fire-safety-consultancy": {
     lastModified: "2026-11-01",
-    contentHash: "f46dfd03f2563367",
+    contentHash: "801d594cefb61123",
     source: "601ba29 \u2014 the Fire Door Inspections and Compartmentation items replaced by one describing visual observation within a fire risk assessment; both standalone surveys are paused",
   },
   "/services/fire-engineering": {
     lastModified: "2026-12-16",
-    contentHash: "fb0b94141a1265dd",
+    contentHash: "30e55c425601d61c",
     source: "fec18f5 \u2014 site-wide visual refresh: breadcrumbs, a four-step process section and the closing enquiry band on the category pages",
   },
   "/services/health-safety": {
     lastModified: "2026-12-16",
-    contentHash: "4bf56a40bb6e71a8",
+    contentHash: "5a544677da370401",
     source: "fec18f5 \u2014 site-wide visual refresh: breadcrumbs, a four-step process section and the closing enquiry band on the category pages",
   },
   "/services/construction-health-safety": {
     lastModified: "2026-12-12",
-    contentHash: "0c57dc51107a1a8f",
+    contentHash: "fd2866bbafc97d83",
     source: "490712a \u2014 pointer to the IOSH Managing Safely\u00ae course added",
   },
   "/services/independent-health-safety-audits": {
     lastModified: "2026-10-31",
-    contentHash: "542bbcbf8521b422",
+    contentHash: "91aae57f4fad6443",
     source: "08a563d — new page, carved out of construction-health-safety's audits-monitoring section and health-safety's Workplace Inspections and Audits item",
   },
   "/services/manufacturing-industrial-safety": {
     lastModified: "2026-11-01",
-    contentHash: "55d0160313bcaf53",
+    contentHash: "e815e901d6ed864b",
     source: "cd70ce1 — the platform left the card band for the digital-records block, which now carries a genuine screenshot of the demonstration environment; the band is a clean 3x2 of hazards",
   },
   // PROVISIONAL HASH — computed in a Linux sandbox where Google Fonts is
@@ -382,87 +384,87 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   // dishonesty this registry exists to prevent.
   "/services/health-safety-training": {
     lastModified: "2026-12-12",
-    contentHash: "bef05f34f75b6fc7",
+    contentHash: "d4d945de188cd11e",
     source: "490712a \u2014 IOSH Managing Safely\u00ae pointer added and the scope note now separates it from these sessions",
   },
   "/services/legionella-risk-assessment": {
     lastModified: "2026-12-16",
-    contentHash: "b68ff0e9bfc82e5d",
+    contentHash: "135d145641d4953c",
     source: "fec18f5 \u2014 site-wide visual refresh: an at-a-glance panel and the closing enquiry band; no change to the scope or the limits stated",
   },
   "/services/compliance-support": {
     lastModified: "2026-07-29",
-    contentHash: "e57392e19ea76379",
+    contentHash: "c79a521bd2001ef6",
     source: "2caa255 — service pages link related guides instead of insights",
   },
   "/sectors": {
     lastModified: "2026-12-16",
-    contentHash: "0c34be7a6b359730",
+    contentHash: "0529214e4721f2a0",
     source: "4367fa8 \u2014 Who we help moved here from the homepage",
   },
   "/sectors/residential-blocks-hmos": {
     lastModified: "2026-12-15",
-    contentHash: "f5d185b021970373",
+    contentHash: "3651fb64549b2f31",
     source: "b495010 \u2014 Legionella Risk Assessment added to the relevant services links",
   },
   "/sectors/offices-commercial-workplaces": {
     lastModified: "2026-07-29",
-    contentHash: "5a8514edf73d4041",
+    contentHash: "7588b001255d8c8d",
     source: "1e19d62 — sector pages link related guides",
   },
   "/sectors/education": {
     lastModified: "2026-07-29",
-    contentHash: "c6441a2812b12ca7",
+    contentHash: "1fdd40b3c4efd9de",
     source: "1e19d62 — sector pages link related guides",
   },
   "/sectors/industrial-warehousing": {
     lastModified: "2026-10-31",
-    contentHash: "ca9228fb8749f03a",
+    contentHash: "408ce180679fc0b9",
     source: "aa35f69 — sector given a page; retitled Manufacturing, Industrial & Warehousing and rewritten to lead with health and safety",
   },
   "/case-studies": {
     lastModified: "2026-11-01",
-    contentHash: "e2caad350ebb9015",
+    contentHash: "a67ee9f84ff82be5",
     source: "601ba29 \u2014 the mixed-use case-study summary no longer claims the fire strategy unlocked planning approval",
   },
   "/case-studies/residential-portfolio-fire-risk-assessment": {
     lastModified: "2026-11-01",
-    contentHash: "108af814db26b54e",
+    contentHash: "e772bc33926fd92d",
     source: "601ba29 \u2014 unverified testimonials removed from case-study detail pages",
   },
   "/case-studies/mixed-use-fire-strategy-change-of-use": {
     lastModified: "2026-11-01",
-    contentHash: "b9ed501b5014e833",
+    contentHash: "cafc8e2fde4a9aad",
     source: "601ba29 \u2014 unverified testimonials removed, and the outcome no longer claims the fire strategy unlocked planning approval",
   },
   "/case-studies/multi-site-commercial-compliance-management": {
     lastModified: "2026-11-01",
-    contentHash: "e9236328394ba759",
+    contentHash: "e5b5bd44d87546b5",
     source: "601ba29 \u2014 unverified testimonials removed from case-study detail pages",
   },
   "/faq": {
     lastModified: "2026-08-01",
-    contentHash: "014fd104ea9bf558",
+    contentHash: "44c6b9fbdaa7a40f",
     source: "574519f — FAQS Type 1-4 answer rewritten in lib/site.ts",
   },
   "/check": {
     lastModified: "2026-08-01",
-    contentHash: "447f63b6504baea1",
+    contentHash: "9a8eb38524af27e0",
     source: "8822620 — 'What this result is, and is not' disclaimer added",
   },
   "/training": {
     lastModified: "2026-12-12",
-    contentHash: "b9d88e8b5f858718",
+    contentHash: "6876043910d70c3d",
     source: "490712a \u2014 new Training index page added with the IOSH Managing Safely\u00ae training section",
   },
   "/training/iosh-managing-safely": {
     lastModified: "2026-12-12",
-    contentHash: "ba12ff5bf8bed3a6",
+    contentHash: "4d3d408859a79355",
     source: "490712a \u2014 new IOSH Managing Safely\u00ae course page added",
   },
   "/contact": {
     lastModified: "2026-12-14",
-    contentHash: "39b82920833b1699",
+    contentHash: "3d0b19b38ce621c5",
     source: "change-record: 2026-12-09 \u2014 contact introduction rewritten, same-day and broad fire-engineering claims removed, Request a Quote added, Legionella enquiry option added; 2026-12-14 \u2014 \u201cwhat happens next\u201d panel and service-specific enquiry presets added",
   },
 };
