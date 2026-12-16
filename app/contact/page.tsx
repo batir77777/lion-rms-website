@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import PhotoHero from "@/components/PhotoHero";
+import ServiceHero from "@/components/ServiceHero";
 import ContactForm from "@/components/ContactForm";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import WebsiteQRCode from "@/components/WebsiteQRCode";
@@ -33,10 +33,11 @@ export default function ContactPage() {
   return (
     <>
       <BreadcrumbJsonLd items={[{ name: "Home", path: "/" }, { name: "Contact" }]} />
-      <PhotoHero
+      <ServiceHero
+        crumbs={[{ name: "Home", href: "/" }, { name: "Contact" }]}
+        showCtas={false}
         eyebrow="Contact"
         title="Get in Touch"
-        compact
         body={[
           "Contact Lion Risk Management Solutions for professional fire risk assessments, fire strategies, health and safety audits, Legionella risk assessments and compliance consultancy.",
           "We provide practical, proportionate solutions tailored to your premises and business requirements.",
@@ -52,19 +53,18 @@ export default function ContactPage() {
         <div className="flex flex-wrap items-center gap-3">
           <a
             href="#enquiry-form"
-            className="inline-flex items-center justify-center rounded-full px-7 py-3 text-base font-semibold text-white shadow-sm transition hover:opacity-90"
-            style={{ background: "linear-gradient(135deg, #0ea5a0, #10b981)" }}
+            className="inline-flex items-center justify-center rounded-full bg-teal-500 px-7 py-3 text-base font-semibold text-navy-950 shadow-sm transition hover:bg-teal-400"
           >
             {CTA_PRIMARY_LABEL}
           </a>
           <a
             href={SITE.phoneHref}
-            className="hidden items-center justify-center rounded-full border border-slate-200 bg-white px-7 py-3 text-base font-semibold text-navy-900 shadow-sm transition hover:border-teal-500 sm:inline-flex"
+            className="hidden items-center justify-center rounded-full border border-white/30 px-7 py-3 text-base font-semibold text-white transition hover:bg-white/10 sm:inline-flex"
           >
             Call {SITE.phone}
           </a>
         </div>
-      </PhotoHero>
+      </ServiceHero>
 
       <section className="bg-white">
         <div className="mx-auto grid max-w-6xl gap-12 px-4 py-10 sm:px-6 sm:py-16 lg:grid-cols-[1fr_1.4fr]">

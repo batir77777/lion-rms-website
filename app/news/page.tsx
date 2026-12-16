@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import PhotoHero from "@/components/PhotoHero";
+import ServiceHero from "@/components/ServiceHero";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import KnowledgeCentreNav from "@/components/KnowledgeCentreNav";
@@ -90,7 +90,8 @@ export default function NewsPage() {
       />
       <BreadcrumbJsonLd items={NEWS_INDEX_CRUMBS} />
 
-      <PhotoHero
+      <ServiceHero
+        crumbs={[{ name: "Home", href: "/" }, { name: "Knowledge Centre", href: "/knowledge" }, { name: "News" }]} showCtas={false}
         eyebrow="Knowledge Centre"
         title="News &amp; regulatory updates"
         body="What has actually changed in UK fire and health &amp; safety regulation — enforcement, prosecutions, consultations, standards, recalls and new duties, each reported from its primary source."

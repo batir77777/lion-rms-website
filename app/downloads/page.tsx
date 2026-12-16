@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import PhotoHero from "@/components/PhotoHero";
+import ServiceHero from "@/components/ServiceHero";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import KnowledgeCentreNav from "@/components/KnowledgeCentreNav";
@@ -96,7 +96,8 @@ export default function DownloadsPage() {
       />
       <BreadcrumbJsonLd items={DOWNLOADS_INDEX_CRUMBS} />
 
-      <PhotoHero
+      <ServiceHero
+        crumbs={[{ name: "Home", href: "/" }, { name: "Knowledge Centre", href: "/knowledge" }, { name: "Downloads" }]} showCtas={false}
         eyebrow="Knowledge Centre"
         title="Checklists, records &amp; templates"
         body="Practical resources for the fire and health &amp; safety duties that come round weekly, monthly and annually. Free to download and adapt — no sign-up, and no email address required."

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import PhotoHero from "@/components/PhotoHero";
+import ServiceHero from "@/components/ServiceHero";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import KnowledgeCentreNav from "@/components/KnowledgeCentreNav";
@@ -69,7 +69,8 @@ export default function GuidesPage() {
       />
       <BreadcrumbJsonLd items={GUIDES_INDEX_CRUMBS} />
 
-      <PhotoHero
+      <ServiceHero
+        crumbs={[{ name: "Home", href: "/" }, { name: "Knowledge Centre", href: "/knowledge" }, { name: "Guides" }]} showCtas={false}
         eyebrow="Knowledge Centre"
         title="Fire &amp; safety guides"
         body="Practical guidance for duty holders on fire risk assessments, fire doors, statutory responsibilities and day-to-day compliance — written and reviewed in-house."

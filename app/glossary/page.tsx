@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import PhotoHero from "@/components/PhotoHero";
+import ServiceHero from "@/components/ServiceHero";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import KnowledgeCentreNav from "@/components/KnowledgeCentreNav";
@@ -62,7 +62,8 @@ export default function GlossaryPage() {
       />
       <BreadcrumbJsonLd items={GLOSSARY_INDEX_CRUMBS} />
 
-      <PhotoHero
+      <ServiceHero
+        crumbs={[{ name: "Home", href: "/" }, { name: "Knowledge Centre", href: "/knowledge" }, { name: "Glossary" }]} showCtas={false}
         eyebrow="Knowledge Centre"
         title="Glossary"
         body="Plain-English definitions of the fire safety and health &amp; safety terms that turn up in risk assessments, inspection reports and compliance correspondence."

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import PhotoHero from "@/components/PhotoHero";
+import ServiceHero from "@/components/ServiceHero";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import KnowledgeCentreNav from "@/components/KnowledgeCentreNav";
@@ -73,7 +73,8 @@ export default function KnowledgePage() {
       />
       <BreadcrumbJsonLd items={KNOWLEDGE_INDEX_CRUMBS} />
 
-      <PhotoHero
+      <ServiceHero
+        crumbs={[{ name: "Home", href: "/" }, { name: "Knowledge Centre" }]} showCtas={false}
         eyebrow="Knowledge Centre"
         title="Fire &amp; health and safety, explained properly"
         body={`${total} pages of reference material written and reviewed by a practising fire risk assessor — the duties, the terms, the documents behind them, what has changed recently, and templates to take away and use.`}

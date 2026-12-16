@@ -59,10 +59,6 @@ const SLATE_400_DARK_ALLOWLIST = {
   // under the Pages column), plus 2 more for the new Services column's
   // heading and link list. Same #060e1f background, same measured 7.51:1.
   "components/Footer.tsx": 18, // footer root, body, nav links, Services column, Knowledge Centre sections, credentials, legal line — bg #060e1f throughout (verified 14 Dec 2026: 18 since 31 Oct 2026, the pinned 17 was never updated)
-  "app/services/[slug]/page.tsx": 1, // dark gradient CTA panel
-  "app/services/page.tsx": 1, // dark gradient CTA panel
-  "app/sectors/[slug]/page.tsx": 1, // dark gradient CTA panel
-  "app/sectors/page.tsx": 1, // dark gradient CTA panel
   "app/guides/[slug]/page.tsx": 1, // dark gradient CTA panel
   "app/glossary/[slug]/page.tsx": 1, // dark gradient CTA panel (PR 4)
   "app/standards/[slug]/page.tsx": 1, // dark gradient CTA panel (PR 5)
@@ -77,8 +73,9 @@ const SLATE_400_DARK_ALLOWLIST = {
   "app/downloads/[slug]/page.tsx": 1, // dark gradient CTA panel (PR 8A)
   "app/about/page.tsx": 1, // dark gradient CTA panel
   "app/faq/page.tsx": 1, // dark gradient CTA panel
-  "app/case-studies/page.tsx": 1, // dark gradient CTA panel
-  "components/CaseStudyDetail.tsx": 1, // dark gradient CTA panel
+  // 16 December 2026 design refresh: the services, sectors, case-study and sector
+  // pages now close with components/EnquiryBand.tsx (white-on-navy, no slate-400),
+  // so their dark gradient panels, and their allowlist entries, are gone.
   // The ten question-helper paragraphs on /check. These sit on that page's
   // translucent overlay (#6d798c), where slate-400 measures 1.71:1 — a failure,
   // but one belonging to the deferred /check overlay cluster rather than to the

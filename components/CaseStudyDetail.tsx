@@ -1,9 +1,9 @@
 import Link from "next/link";
-import Reveal from "@/components/Reveal";
+import EnquiryBand from "@/components/EnquiryBand";
 import RelatedContent from "@/components/RelatedContent";
 import TestimonialGrid from "@/components/TestimonialGrid";
 import type { CaseStudy } from "@/lib/case-studies";
-import { getSector, getCategory, CTA_PRIMARY_LABEL, CTA_SECONDARY_LABEL, CTA_SECONDARY_HREF } from "@/lib/site";
+import { getSector, getCategory } from "@/lib/site";
 import { getGuide } from "@/lib/guides";
 
 function KeyFactsPanel({ facts }: { facts: CaseStudy["keyFacts"] }) {
@@ -17,13 +17,13 @@ function KeyFactsPanel({ facts }: { facts: CaseStudy["keyFacts"] }) {
     ["Year", facts.yearCompleted],
   ];
   return (
-    <div className="rounded-2xl border border-slate-100 bg-slate-50 p-7">
+    <div className="rounded-[18px] border border-teal-100 bg-teal-50/60 p-5 sm:p-7">
       <p className="mb-4 text-xs font-bold uppercase tracking-[0.14em] text-teal-700">Key facts</p>
       <dl className="grid gap-x-6 gap-y-4 sm:grid-cols-2">
         {rows.map(([label, value]) => (
           <div key={label}>
             <dt className="text-xs font-semibold uppercase tracking-wide text-slate-600">{label}</dt>
-            <dd className="mt-1 text-sm font-medium text-navy-900">{value}</dd>
+            <dd className="mt-1 text-[15px] font-medium text-navy-900">{value}</dd>
           </div>
         ))}
       </dl>
@@ -37,7 +37,7 @@ function ListSection({ title, items }: { title: string; items: string[] }) {
       <h2 className="mb-4 text-xl font-bold text-navy-900">{title}</h2>
       <ul className="space-y-3">
         {items.map((item, i) => (
-          <li key={i} className="flex items-start gap-3 text-base leading-relaxed text-slate-600">
+          <li key={i} className="flex items-start gap-3 text-[17px] leading-relaxed text-slate-700">
             <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-teal-500" aria-hidden />
             <span>{item}</span>
           </li>
@@ -69,38 +69,22 @@ export default function CaseStudyDetail({ study }: { study: CaseStudy }) {
 
   return (
     <>
-    <section className="bg-white py-20">
-      <div className="mx-auto max-w-4xl px-4 sm:px-6">
-        <Reveal>
-          <KeyFactsPanel facts={study.keyFacts} />
-        </Reveal>
+    <section className="bg-white py-12 lg:py-20">
+      <div className="mx-auto max-w-4xl px-5 sm:px-6">
+        <KeyFactsPanel facts={study.keyFacts} />
 
         <div className="mt-12 space-y-12">
-          <Reveal>
             <div>
               <h2 className="mb-4 text-xl font-bold text-navy-900">Overview</h2>
-              <p className="text-base leading-relaxed text-slate-600">{study.overview}</p>
+              <p className="text-[17px] leading-relaxed text-slate-700">{study.overview}</p>
             </div>
-          </Reveal>
-
-          <Reveal>
             <ListSection title="Scope of work" items={study.scopeOfWork} />
-          </Reveal>
-
-          <Reveal>
             <ListSection title="Challenges identified" items={study.challenges} />
-          </Reveal>
-
-          <Reveal>
             <ListSection title="Recommendations delivered" items={study.recommendations} />
-          </Reveal>
-
-          <Reveal>
             <div>
               <h2 className="mb-4 text-xl font-bold text-navy-900">Outcome</h2>
-              <p className="text-base leading-relaxed text-slate-600">{study.outcome}</p>
+              <p className="text-[17px] leading-relaxed text-slate-700">{study.outcome}</p>
             </div>
-          </Reveal>
         </div>
 
         <RelatedContent
@@ -123,47 +107,17 @@ export default function CaseStudyDetail({ study }: { study: CaseStudy }) {
       one line to restore once there are consented quotes to show.
     */}
 
-    <section className="bg-white py-20">
-      <div className="mx-auto max-w-4xl px-4 sm:px-6">
-        <Reveal>
-          <div
-            className="rounded-2xl border p-10 text-center"
-            style={{
-              background: "linear-gradient(135deg,#060e1f 0%,#0c1f3f 50%,#082218 100%)",
-              borderColor: "rgba(14,165,160,0.2)",
-            }}
-          >
-            <h2 className="mb-4 text-2xl font-extrabold text-white">
-              Facing something similar?
-            </h2>
-            <p className="mx-auto mb-7 max-w-xl text-base text-slate-400 leading-relaxed">
-              Get in touch to discuss how we can support fire safety and compliance for your premises or project.
-            </p>
-            <div className="flex flex-wrap justify-center gap-4">
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-base font-semibold text-white shadow-lg transition hover:opacity-90"
-                style={{ background: "linear-gradient(135deg,#0c1f3f,#0ea5a0)" }}
-              >
-                {CTA_PRIMARY_LABEL} &rarr;
-              </Link>
-              <Link
-                href={CTA_SECONDARY_HREF}
-                className="inline-flex items-center rounded-full border border-white/20 bg-white/10 px-7 py-3.5 text-base font-semibold text-white transition hover:bg-white/15"
-              >
-                {CTA_SECONDARY_LABEL}
-              </Link>
-            </div>
-          </div>
-        </Reveal>
+    <EnquiryBand
+      id="enquiry"
+      heading="Facing something similar?"
+      body="Get in touch to discuss how we can support fire safety and compliance for your premises or project."
+    />
 
-        <p className="mt-8 text-center text-sm">
-          <Link href="/case-studies" className="font-semibold text-teal-700 hover:underline">
-            ← All case studies
-          </Link>
-        </p>
-      </div>
-    </section>
+    <p className="bg-white py-6 text-center text-sm">
+      <Link href="/case-studies" className="font-semibold text-teal-700 hover:underline">
+        ← All case studies
+      </Link>
+    </p>
     </>
   );
 }

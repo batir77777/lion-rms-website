@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import PhotoHero from "@/components/PhotoHero";
+import ServiceHero from "@/components/ServiceHero";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import KnowledgeCentreNav from "@/components/KnowledgeCentreNav";
@@ -75,7 +75,8 @@ export default function StandardsPage() {
       />
       <BreadcrumbJsonLd items={STANDARDS_INDEX_CRUMBS} />
 
-      <PhotoHero
+      <ServiceHero
+        crumbs={[{ name: "Home", href: "/" }, { name: "Knowledge Centre", href: "/knowledge" }, { name: "Standards" }]} showCtas={false}
         eyebrow="Knowledge Centre"
         title="Standards &amp; guidance"
         body="The documents UK fire safety and health &amp; safety compliance is measured against — what each one covers, how it relates to legal duty, and whether it still stands."

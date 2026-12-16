@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import PhotoHero from "@/components/PhotoHero";
+import ServiceHero from "@/components/ServiceHero";
 import FaqAccordion from "@/components/FaqAccordion";
 import FaqJsonLd from "@/components/FaqJsonLd";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
@@ -32,7 +32,8 @@ export default function FaqPage() {
     <>
       <FaqJsonLd />
       <BreadcrumbJsonLd items={[{ name: "Home", path: "/" }, { name: "FAQ" }]} />
-      <PhotoHero
+      <ServiceHero
+        crumbs={[{ name: "Home", href: "/" }, { name: "FAQ" }]} showCtas={false}
         eyebrow="FAQ"
         title="Compliance questions, answered"
         body="Straightforward answers to the questions landlords, managing agents, and businesses ask us most about fire safety, health & safety, and our compliance management service."

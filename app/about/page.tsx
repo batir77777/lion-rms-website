@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import PhotoHero from "@/components/PhotoHero";
+import ServiceHero from "@/components/ServiceHero";
 import Reveal from "@/components/Reveal";
 import PersonJsonLd from "@/components/PersonJsonLd";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
@@ -83,7 +83,8 @@ export default function AboutPage() {
         absolute that has been replaced site-wide. See the note on
         ASSESSOR.bio in lib/site.ts.
       */}
-      <PhotoHero
+      <ServiceHero
+        crumbs={[{ name: "Home", href: "/" }, { name: "About" }]}
         eyebrow="About"
         title="Health &amp; safety, construction safety and fire risk assessment"
         body="Lion Risk Management Solutions is a UK health & safety and fire safety consultancy, led by Batir Turakulov. We advise organisations that have to demonstrate compliance rather than assert it — through site inspections, risk assessments, independent audits, CDM 2015 advisory support, fire risk assessments and fire strategies. The work is practical and proportionate: clear priorities, plain-English reports, and recommendations matched to the risk actually present."
