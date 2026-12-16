@@ -143,19 +143,16 @@ describe("explainer video: scope", () => {
   });
 });
 
-describe("explainer video: sitemap", () => {
-  test("lists the video on the service page entry only", () => {
-    const src = read(path.join(repoRoot, "app/sitemap.ts"));
-    assert.match(src, /videos:/);
-    // The built sitemap is served dynamically; assert on the route manifest
-    // output when present, otherwise on the source wiring.
-    const built = path.join(outDir, "sitemap.xml.body");
-    if (fs.existsSync(built)) {
-      const xml = read(built);
-      assert.equal((xml.match(/<video:video>/g) ?? []).length, 1);
-      assert.match(xml, /<video:content_loc>https:\/\/www\.lionrms\.uk\/videos\/fra-what-happens-v1-720p\.mp4/);
-      assert.match(xml, /<video:duration>53<\/video:duration>/);
-    }
+describe("video guides: sitemap", () => {
+  test("the video is listed once, on its own page, with the index page alongside", () => {
+    const xml = read(path.join(outDir, "sitemap.xml.body"));
+    assert.equal((xml.match(/<video:video>/g) ?? []).length, 1);
+    const entry = xml.match(/<url>(?:(?!<\/url>)[\s\S])*<video:video>[\s\S]*?<\/url>/);
+    assert.ok(entry, "no <url> block holds the video");
+    assert.match(entry[0], /<loc>https:\/\/www\.lionrms\.uk\/knowledge\/videos\/what-happens-during-a-fire-risk-assessment<\/loc>/);
+    assert.match(entry[0], /<video:content_loc>https:\/\/www\.lionrms\.uk\/videos\/fra-what-happens-v1-720p\.mp4/);
+    assert.match(entry[0], /<video:duration>53<\/video:duration>/);
+    assert.match(xml, /<loc>https:\/\/www\.lionrms\.uk\/knowledge\/videos<\/loc>/);
   });
 });
 
@@ -169,3 +166,87 @@ describe("explainer video: delivery headers", () => {
     }
   });
 });
+
+describe("video guides: the video's own page in the Knowledge Centre", () => {
+  const watch = () => read(path.join(outDir, "knowledge/videos/what-happens-during-a-fire-risk-assessment.html"));
+  const index = () => read(path.join(outDir, "knowledge/videos.html"));
+
+  test("has a unique title, a canonical URL to itself and one h1", () => {
+    const html = watch();
+    const title = html.match(/<title>([^<]+)<\/title>/)[1];
+    assert.match(title, /What happens during a fire risk assessment\?/);
+    assert.notEqual(title, pageTitleOf(pageHtml("fire-safety")));
+    assert.match(
+      html,
+      /<link rel="canonical" href="https:\/\/www\.lionrms\.uk\/knowledge\/videos\/what-happens-during-a-fire-risk-assessment"/
+    );
+    assert.equal((html.match(/<h1\b/g) ?? []).length, 1);
+  });
+
+  test("shows the same player, transcript, disclosure and quiz as the service page", () => {
+    const html = watch();
+    const video = html.match(/<video\b[^>]*>/);
+    assert.ok(video, "no <video>");
+    assert.match(video[0], /preload="none"/);
+    assert.doesNotMatch(video[0], /autoplay/i);
+    assert.match(html, /<track[^>]+kind="captions"[^>]+srcLang="en-GB"/i);
+    assert.match(html, /Read the transcript/);
+    assert.match(html, /A fire risk assessment reviews/);
+    assert.match(html, /Illustrative AI-generated footage and AI-generated narration/);
+    assert.match(html, /Test your understanding/);
+    assert.equal((html.match(/<fieldset\b/g) ?? []).length, 3);
+  });
+
+  test("emits one VideoObject and a four-level breadcrumb", () => {
+    const blocks = jsonLdBlocks(watch());
+    const videos = blocks.filter((b) => b["@type"] === "VideoObject");
+    assert.equal(videos.length, 1);
+    assert.equal(videos[0].duration, "PT53S");
+    assert.match(videos[0].contentUrl, /^https:\/\/www\.lionrms\.uk\/videos\/.+\.mp4$/);
+    const crumbs = blocks.find((b) => b["@type"] === "BreadcrumbList");
+    assert.deepEqual(
+      crumbs.itemListElement.map((i) => i.name),
+      ["Home", "Knowledge Centre", "Video guides", "What happens during a Fire Risk Assessment?"]
+    );
+  });
+
+  test("links to the service, guide, legislation and glossary, and every link resolves to a built page", () => {
+    const html = watch();
+    const hrefs = [...html.matchAll(/href="(\/(?:services|guides|legislation|glossary)\/[a-z0-9-]+)"/g)].map((m) => m[1]);
+    for (const needed of ["/services/fire-safety", "/guides/", "/legislation/", "/glossary/"]) {
+      assert.ok(hrefs.some((h) => h.startsWith(needed)), `no link to ${needed}`);
+    }
+    for (const h of new Set(hrefs)) {
+      assert.ok(fs.existsSync(path.join(outDir, `${h.slice(1)}.html`)), `${h} is not a built page`);
+    }
+  });
+
+  test("offers the quotation and enquiry routes", () => {
+    const html = watch();
+    assert.match(html, /href="\/contact\?service=fire-risk-assessment"/);
+    assert.match(html, /href="\/contact"/);
+  });
+
+  test("the index lists the video and links to it", () => {
+    const html = index();
+    assert.match(html, /href="\/knowledge\/videos\/what-happens-during-a-fire-risk-assessment"/);
+    assert.equal((html.match(/<h1\b/g) ?? []).length, 1);
+  });
+
+  test("the hub and the service page both link to the video's own page", () => {
+    const target = 'href="/knowledge/videos/what-happens-during-a-fire-risk-assessment"';
+    assert.ok(read(path.join(outDir, "knowledge.html")).includes(target), "hub does not link to it");
+    assert.ok(pageHtml("fire-safety").includes(target), "service page does not link to it");
+  });
+
+  test("the six Knowledge Centre sections, the footer and the search index scope are untouched", () => {
+    const nav = read(path.join(repoRoot, "components/KnowledgeCentreNav.tsx"));
+    assert.doesNotMatch(nav, /videos/i);
+    const script = read(path.join(repoRoot, "scripts/build-search-index.mjs"));
+    assert.match(script, /const KNOWLEDGE_SECTIONS = \["guides", "glossary", "standards", "legislation", "news", "downloads"\]/);
+  });
+});
+
+function pageTitleOf(html) {
+  return html.match(/<title>([^<]+)<\/title>/)[1];
+}
