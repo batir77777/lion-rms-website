@@ -118,7 +118,7 @@ export default async function VideoGuidePage({ params }: { params: Promise<{ slu
 
       <section className="bg-white">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-16">
-          <KnowledgeCentreNav current="" />
+          <KnowledgeCentreNav current={VIDEO_GUIDES_PATH} />
 
           <VideoSection
             video={video}

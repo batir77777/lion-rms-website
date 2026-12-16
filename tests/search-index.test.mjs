@@ -19,7 +19,7 @@ import { gunzipSync } from "node:zlib";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
-import { KNOWLEDGE_SEGMENTS } from "@/lib/knowledge-sections";
+import { KNOWLEDGE_SEGMENTS, SEARCH_SEGMENTS, VIDEO_GUIDES_SEGMENT } from "@/lib/knowledge-sections";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, "..");
@@ -54,13 +54,30 @@ describe("Index scope — only Knowledge Centre content pages", () => {
     assert.deepEqual(inScript, [...KNOWLEDGE_SEGMENTS]);
   });
 
-  test("every indexed page belongs to a Knowledge Centre section", () => {
+  test("the video guides prefix in the build script matches lib/knowledge-sections", () => {
+    const source = fs.readFileSync(script, "utf8");
+    const literal = source.match(/const VIDEO_SEGMENT = \[([^\]]+)\]/);
+    assert.ok(literal, "the build script no longer declares VIDEO_SEGMENT as an array literal");
+    const inScript = literal[1].match(/"([a-z-]+)"/g).map((s) => s.replaceAll('"', "")).join("/");
+    assert.equal(inScript, VIDEO_GUIDES_SEGMENT);
+  });
+
+  test("every indexed page belongs to a Knowledge Centre section or the video guides", () => {
     for (const fragment of fragments) {
-      const segment = fragment.url.replace(/^\//, "").split("/")[0];
+      const path = fragment.url.replace(/^\/|\/$/g, "");
       assert.ok(
-        KNOWLEDGE_SEGMENTS.includes(segment),
+        SEARCH_SEGMENTS.some((segment) => path === segment || path.startsWith(`${segment}/`)),
         `${fragment.url} is indexed but is not in a Knowledge Centre section`
       );
+    }
+  });
+
+  test("video guide watch pages are indexed; the hub and the video index are not", () => {
+    const watch = fragments.filter((f) => f.url.startsWith(`/${VIDEO_GUIDES_SEGMENT}/`));
+    assert.ok(watch.length >= 1, "no video guide watch page is in the search index");
+    for (const f of watch) assert.ok(f.url.split("/").filter(Boolean).length === 3, `${f.url} is not a watch page`);
+    for (const url of ["/knowledge/", `/${VIDEO_GUIDES_SEGMENT}/`]) {
+      assert.equal(fragments.find((f) => f.url === url), undefined, `${url} should not be indexed`);
     }
   });
 
@@ -68,7 +85,7 @@ describe("Index scope — only Knowledge Centre content pages", () => {
     // /check is an interactive tool whose question fragments read as
     // authoritative guidance once lifted into an excerpt; case studies are
     // excluded by editorial decision; _not-found has no content of its own.
-    for (const prefix of ["/check", "/case-studies", "/_not-found", "/search", "/knowledge"]) {
+    for (const prefix of ["/check", "/case-studies", "/_not-found", "/search"]) {
       const hit = fragments.find((f) => f.url === `${prefix}/` || f.url.startsWith(`${prefix}/`));
       assert.equal(hit, undefined, `${prefix} should not be indexed but ${hit?.url} is`);
     }

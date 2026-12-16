@@ -62,7 +62,7 @@ export default function ExplainerPlayer({
       >
         <source src={src} type="video/mp4" />
         <track kind="captions" src={captions} srcLang="en-GB" label="English (UK)" default />
-        <p>
+        <p data-pagefind-ignore>
           Your browser cannot play this video. A full transcript follows below.
         </p>
       </video>

@@ -286,7 +286,7 @@ export default function SiteSearch({
       >
         <div className="flex-1">
           <label htmlFor={inputId} className={isCompact ? "sr-only" : "block text-sm font-semibold text-navy-900"}>
-            Search guides, glossary, standards, legislation, news and downloads
+            Search guides, glossary, standards, legislation, news, downloads and video guides
           </label>
           <input
             id={inputId}

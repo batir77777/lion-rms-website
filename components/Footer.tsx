@@ -2,6 +2,7 @@ import Link from "next/link";
 import Logo from "@/components/Logo";
 import { NAV, SITE, CREDENTIALS, COMPANY_INFO_PATH, COVERAGE_FULL, CTA_PRIMARY_LABEL, CTA_SECONDARY_LABEL, CTA_SECONDARY_HREF, FOOTER_SERVICE_LINKS, LION_DIGITAL_URL } from "@/lib/site";
 import { KNOWLEDGE_SECTIONS } from "@/components/KnowledgeCentreNav";
+import { VIDEO_GUIDES_PATH, VIDEO_GUIDES_LABEL } from "@/lib/knowledge-sections";
 
 export default function Footer() {
   return (
@@ -85,6 +86,21 @@ export default function Footer() {
                     Glossary with no route into it from global navigation at
                     all. This is the other half of that fix.
                   */}
+                  {/*
+                    Video guides (16 December 2026): one link nested under
+                    Knowledge Centre. The fuller list of sections below is keyed
+                    to "/guides", which the header stopped pointing at in PR 9,
+                    so it does not currently render; it is left as it was.
+                  */}
+                  {n.href === "/knowledge" && (
+                    <ul className="mt-2.5 space-y-2.5 border-l border-slate-800 pl-4">
+                      <li>
+                        <Link href={VIDEO_GUIDES_PATH} className="text-slate-400 transition hover:text-white">
+                          {VIDEO_GUIDES_LABEL}
+                        </Link>
+                      </li>
+                    </ul>
+                  )}
                   {n.href === "/guides" && (
                     <ul className="mt-2.5 space-y-2.5 border-l border-slate-800 pl-4">
                       {KNOWLEDGE_SECTIONS.map((section) => (
