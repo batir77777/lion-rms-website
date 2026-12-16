@@ -93,11 +93,17 @@ export default function HomePage() {
             <h1 className="mt-5 text-[clamp(2.1rem,4.6vw,3.7rem)] font-extrabold leading-[1.06] tracking-tight text-white">
               Health &amp; Safety, Construction Safety and Fire Risk Assessments
             </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/90">
-              Independent consultancy for landlords, employers and project teams. London, the Home
-              Counties, and the wider UK by arrangement.
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-white sm:text-xl">
+              Independent consultancy for landlords, employers and project teams.
             </p>
-            <div className="mt-9 flex flex-wrap gap-4">
+            <p className="mt-6 inline-flex items-center gap-3 rounded-full border border-white/30 bg-white/10 px-5 py-3 text-base font-semibold text-white backdrop-blur-sm">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#5eead4" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z" />
+                <circle cx="12" cy="10" r="2.5" />
+              </svg>
+              <span>London, the Home Counties, and the wider UK by arrangement</span>
+            </p>
+            <div className="mt-8 flex flex-wrap gap-4">
               <Link
                 href="/contact"
                 className="inline-flex min-h-12 items-center rounded-full px-8 py-3.5 text-base font-bold transition hover:brightness-110"
@@ -124,7 +130,7 @@ export default function HomePage() {
 
       {/* ── CREDENTIALS STRIP ── verified credentials only (see CREDENTIALS in lib/site.ts). */}
       <section className="bg-slate-100">
-        <ul className="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-5 text-sm font-semibold sm:px-6 lg:flex-row lg:justify-between lg:gap-6" style={{ color: "#1e3a5f" }}>
+        <ul className="mx-auto grid max-w-7xl gap-x-8 gap-y-2 px-5 py-6 text-base font-semibold leading-snug sm:grid-cols-2 sm:px-6 lg:grid-cols-4" style={{ color: "#0c1f3f" }}>
           <li>Chartered Member of IOSH (CMIOSH)</li>
           <li>Member, Institution of Fire Engineers (MIFireE)</li>
           <li>Level 4 Diploma in Fire Risk Assessment</li>
@@ -146,7 +152,7 @@ export default function HomePage() {
             <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl" style={{ color: "#0c1f3f" }}>
               Our services
             </h2>
-            <p className="mt-4 text-lg leading-relaxed text-slate-600">
+            <p className="mt-4 text-lg leading-relaxed text-slate-700">
               Six ways we help you meet your legal duties and keep people safe.
             </p>
           </div>
@@ -155,7 +161,7 @@ export default function HomePage() {
               <Link
                 key={s.title}
                 href={s.href}
-                className="group block overflow-hidden rounded-2xl bg-white shadow-[0_1px_2px_rgba(12,31,63,0.06),0_12px_32px_-12px_rgba(12,31,63,0.18)] transition hover:-translate-y-0.5"
+                className="group block h-full overflow-hidden rounded-2xl bg-white shadow-[0_1px_2px_rgba(12,31,63,0.06),0_12px_32px_-12px_rgba(12,31,63,0.18)] transition hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
               >
                 <div className="relative h-52 overflow-hidden sm:h-56 lg:h-60">
                   <Image
@@ -168,15 +174,15 @@ export default function HomePage() {
                   />
                 </div>
                 <div className="p-6">
-                  <p className="text-xs font-bold uppercase tracking-[0.14em] text-teal-700">{s.label}</p>
-                  <h3 className="mt-2 text-xl font-bold leading-snug" style={{ color: "#0c1f3f" }}>{s.title}</h3>
-                  <p className="mt-2 text-base leading-relaxed text-slate-600">{s.desc}</p>
-                  <span className="mt-4 inline-block text-sm font-bold text-teal-700">Find out more &rarr;</span>
+                  <p className="text-sm font-bold uppercase tracking-[0.12em] text-teal-800">{s.label}</p>
+                  <h3 className="mt-2 text-[22px] font-bold leading-snug" style={{ color: "#0c1f3f" }}>{s.title}</h3>
+                  <p className="mt-3 text-[17px] leading-relaxed text-slate-700">{s.desc}</p>
+                  <span className="mt-4 inline-block text-base font-bold text-teal-800 group-hover:underline">Find out more &rarr;</span>
                 </div>
               </Link>
             ))}
           </div>
-          <p className="mt-10 text-base text-slate-600">
+          <p className="mt-10 text-base leading-relaxed text-slate-700">
             <span className="font-semibold" style={{ color: "#0c1f3f" }}>More services: </span>
             {MORE_SERVICES.map((c, n) => (
               <span key={c.href}>
@@ -205,9 +211,40 @@ export default function HomePage() {
             <div key={n}>
               <p className="text-sm font-bold text-teal-700">{n}</p>
               <h3 className="mt-2 text-2xl font-bold" style={{ color: "#0c1f3f" }}>{t}</h3>
-              <p className="mt-3 text-base leading-relaxed text-slate-600">{b}</p>
+              <p className="mt-3 text-lg leading-relaxed text-slate-700">{b}</p>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* ── SECTORS ── compact band (16 December 2026): replaces the nine-card grid; every sector page stays linked. */}
+      <section className="border-b border-slate-100 bg-slate-50 py-14">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
+            <h2 className="text-2xl font-extrabold sm:text-3xl" style={{ color: "#0c1f3f" }}>Sectors we support</h2>
+            <Link href="/sectors" className="text-base font-bold text-teal-800 underline decoration-teal-800/30 underline-offset-4 hover:decoration-teal-800">
+              All sectors &rarr;
+            </Link>
+          </div>
+          <ul className="mt-6 flex flex-wrap gap-3">
+            {SECTORS.map((sec) => (
+              <li key={sec.slug}>
+                {sec.hasPage ? (
+                  <Link
+                    href={`/sectors/${sec.slug}`}
+                    className="inline-flex min-h-11 items-center rounded-full border border-slate-300 bg-white px-5 py-2 text-base font-semibold transition hover:border-teal-700 hover:text-teal-800 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
+                    style={{ color: "#0c1f3f" }}
+                  >
+                    {sec.title}
+                  </Link>
+                ) : (
+                  <span className="inline-flex min-h-11 items-center rounded-full border border-slate-200 bg-white px-5 py-2 text-base font-medium text-slate-700">
+                    {sec.title}
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -229,59 +266,6 @@ export default function HomePage() {
 
       {/* ── ABOUT THE FOUNDER ── */}
       <AssessorSection />
-
-      {/* ── SECTORS WE SERVE ── */}
-      <section className="py-20 border-b border-slate-100">
-        <div className="mx-auto max-w-6xl px-5 sm:px-6">
-          <div className="text-center mb-12">
-            {/*
-              Was "Trusted Across Nine Sectors". Both halves were a problem:
-              "Trusted" is unevidenced, and the count was a taxonomy total
-              presented as a record of delivery. Nine sector pages exist; that
-              is what this section now says.
-            */}
-            <span className="text-xs font-bold uppercase tracking-[0.16em] text-teal-700">Sectors</span>
-            <h2 className="mt-3 text-3xl font-extrabold text-slate-800 sm:text-4xl">
-              Sectors We Support
-            </h2>
-            <p className="mt-4 text-lg text-slate-500 max-w-2xl mx-auto">
-              Guidance written for the sectors we are asked about most. Each one sets out the
-              hazards, duties and arrangements that apply to it.
-            </p>
-          </div>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {SECTORS.map((s) =>
-              s.hasPage ? (
-                <Link
-                  key={s.slug}
-                  href={`/sectors/${s.slug}`}
-                  className="group flex h-full flex-col rounded-2xl border border-slate-100 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-teal-100 hover:shadow-md"
-                >
-                  <h3 className="text-base font-bold text-slate-800 group-hover:text-navy-800">{s.title}</h3>
-                  <p className="mt-2 flex-1 text-sm text-slate-500 leading-relaxed">{s.summary}</p>
-                  <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-teal-700">
-                    View details &rarr;
-                  </span>
-                </Link>
-              ) : (
-                <div key={s.slug} className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
-                  <h3 className="text-base font-bold text-slate-800">{s.title}</h3>
-                  <p className="mt-2 text-sm text-slate-500 leading-relaxed">{s.summary}</p>
-                </div>
-              ),
-            )}
-          </div>
-          <div className="mt-10 text-center">
-            <Link
-              href="/sectors"
-              className="inline-flex items-center rounded-full px-8 py-4 text-base font-bold text-white shadow-lg transition hover:-translate-y-0.5"
-              style={{ background: "linear-gradient(135deg, #0c1f3f, #0ea5a0)" }}
-            >
-              View All Sectors &rarr;
-            </Link>
-          </div>
-        </div>
-      </section>
 
       {/* ── RECENT PROJECTS ── */}
       <RecentProjects />
