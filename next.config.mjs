@@ -95,6 +95,15 @@ const nextConfig = {
         source: "/static/:path*",
         headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }],
       },
+      // Explainer videos, captions and their images (lib/videos.ts). Files are
+      // versioned by name (-v1), so a changed video is a new URL and a long
+      // cache lifetime can never serve a stale one. Range requests, which
+      // browsers use to start playback without downloading the whole file, are
+      // served by the static file handler.
+      {
+        source: "/videos/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
     ];
   },
 

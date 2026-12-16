@@ -14,7 +14,7 @@
 // index, which is built from the same .next/server/app directory the 404 is
 // emitted into.
 
-import { expectedSitemapCount, expectedItemCount } from "./helpers/expected-counts.mjs";
+import { expectedSitemapCount, expectedIndexedPages } from "./helpers/expected-counts.mjs";
 import { test, describe, before } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -221,33 +221,33 @@ describe("The 404 stays out of the sitemap and out of search", () => {
      */
     const { AUTHORED_PAGE_DATES, AUTHORED_ROUTES } = await import("../lib/page-dates");
     const EXPECTED = {
-      "/": ["2026-12-16", "a02bb077bd234ef5"],
-      "/about": ["2026-11-01", "620b62f53f6bf158"],
-      "/services": ["2026-12-16", "55dd1ff747f7dce3"],
-      "/services/fire-safety": ["2026-12-16", "3430e89236e3fb44"],
-      "/services/fire-safety-consultancy": ["2026-11-01", "6bf542fe6308f810"],
-      "/services/fire-engineering": ["2026-12-16", "bf72964149beefc9"],
-      "/services/health-safety": ["2026-12-16", "18f62374cb60ecb0"],
-      "/services/construction-health-safety": ["2026-12-12", "d1d545665b607cf6"],
-      "/services/independent-health-safety-audits": ["2026-10-31", "541cdce1d87b0072"],
+      "/": ["2026-12-16", "58d4f839cedb1db2"],
+      "/about": ["2026-11-01", "d37510e927e331e9"],
+      "/services": ["2026-12-16", "e88e88a739c143c6"],
+      "/services/fire-safety": ["2026-12-16", "c4f94873697447d8"],
+      "/services/fire-safety-consultancy": ["2026-11-01", "801d594cefb61123"],
+      "/services/fire-engineering": ["2026-12-16", "30e55c425601d61c"],
+      "/services/health-safety": ["2026-12-16", "5a544677da370401"],
+      "/services/construction-health-safety": ["2026-12-12", "fd2866bbafc97d83"],
+      "/services/independent-health-safety-audits": ["2026-10-31", "91aae57f4fad6443"],
       // Date moved 2026-11-01: the warehousing and construction cards gained
       // images in place of plain teal bands. Two new pictures on the page is
       // something a reader notices, which is the test for moving a date.
-      "/services/manufacturing-industrial-safety": ["2026-11-01", "a041fb5ece58d8c4"],
-      "/services/health-safety-training": ["2026-12-12", "5aa5c8c8b1599ae9"],
-      "/services/compliance-support": ["2026-07-29", "52d4a5cd6a1cd4e9"],
-      "/sectors": ["2026-12-16", "7458bff706f6a6fe"],
-      "/sectors/residential-blocks-hmos": ["2026-12-15", "ab2ef12907be65e7"],
-      "/sectors/offices-commercial-workplaces": ["2026-07-29", "811204331dcd98de"],
-      "/sectors/education": ["2026-07-29", "6e3bbc42f5bdff65"],
-      "/sectors/industrial-warehousing": ["2026-10-31", "1ff3fb5a37f9d6f2"],
-      "/case-studies": ["2026-11-01", "3521c7aee95c0de8"],
-      "/case-studies/residential-portfolio-fire-risk-assessment": ["2026-11-01", "7bfd3610454df7a0"],
-      "/case-studies/mixed-use-fire-strategy-change-of-use": ["2026-11-01", "b7ab2bb558d1f1a3"],
-      "/case-studies/multi-site-commercial-compliance-management": ["2026-11-01", "0eaefb5b041af100"],
-      "/faq": ["2026-08-01", "24ea019eda46ed52"],
-      "/check": ["2026-08-01", "12335c886cd80cbd"],
-      "/contact": ["2026-12-14", "5ebdcfcd0a29baff"],
+      "/services/manufacturing-industrial-safety": ["2026-11-01", "e815e901d6ed864b"],
+      "/services/health-safety-training": ["2026-12-12", "d4d945de188cd11e"],
+      "/services/compliance-support": ["2026-07-29", "c79a521bd2001ef6"],
+      "/sectors": ["2026-12-16", "0529214e4721f2a0"],
+      "/sectors/residential-blocks-hmos": ["2026-12-15", "3651fb64549b2f31"],
+      "/sectors/offices-commercial-workplaces": ["2026-07-29", "7588b001255d8c8d"],
+      "/sectors/education": ["2026-07-29", "1fdd40b3c4efd9de"],
+      "/sectors/industrial-warehousing": ["2026-10-31", "408ce180679fc0b9"],
+      "/case-studies": ["2026-11-01", "a67ee9f84ff82be5"],
+      "/case-studies/residential-portfolio-fire-risk-assessment": ["2026-11-01", "e772bc33926fd92d"],
+      "/case-studies/mixed-use-fire-strategy-change-of-use": ["2026-11-01", "cafc8e2fde4a9aad"],
+      "/case-studies/multi-site-commercial-compliance-management": ["2026-11-01", "e5b5bd44d87546b5"],
+      "/faq": ["2026-08-01", "44c6b9fbdaa7a40f"],
+      "/check": ["2026-08-01", "9a8eb38524af27e0"],
+      "/contact": ["2026-12-14", "3d0b19b38ce621c5"],
       // IOSH Managing Safely® training section, 2026-12-12. The four date moves
       // above (/, health-safety, construction-health-safety, health-safety-
       // training) are reader-visible additions. Their hashes, and every other
@@ -255,13 +255,13 @@ describe("The 404 stays out of the sitemap and out of search", () => {
       // the authoritative values, so all of them are to be re-recorded from the
       // owner's Windows build in one step. The two new routes carry hashes from
       // the sandbox build and are subject to the same re-record.
-      "/training": ["2026-12-12", "250e151c0324f098"],
-      "/training/iosh-managing-safely": ["2026-12-12", "b19e34dd62478d54"],
+      "/training": ["2026-12-12", "6876043910d70c3d"],
+      "/training/iosh-managing-safely": ["2026-12-12", "4d3d408859a79355"],
       // Legionella Risk Assessment page, 2026-12-14 (draft). The new route and
       // the health-safety card that links to it carry hashes from the sandbox
       // build; like every other recorded hash they are to be re-recorded from
       // the owner's Windows build in one step.
-      "/services/legionella-risk-assessment": ["2026-12-16", "ece0902f4f4aa50d"],
+      "/services/legionella-risk-assessment": ["2026-12-16", "135d145641d4953c"],
     };
     assert.equal(Object.keys(EXPECTED).length, 27);
     assert.equal(AUTHORED_ROUTES.length, 27);
@@ -283,14 +283,14 @@ describe("The 404 stays out of the sitemap and out of search", () => {
     assert.ok(dates.size >= 4, "the registry has collapsed to too few distinct dates");
   });
 
-  test("the index holds exactly one page per published content item", () => {
+  test("the index holds exactly one page per published content item and per video guide", () => {
     // The 404 is emitted into the same directory the index is built from, so
     // this is the number that would move if the allow-list ever stopped
     // filtering it. 52 through PR6; +1 for
     // guides/fire-compartmentation-survey-explained; +1 for PR 7's
     // guides/health-and-safety-risk-assessment-explained.
     const fragments = fs.readdirSync(path.join(repoRoot, "public/pagefind/fragment"));
-    const expectedPages = expectedItemCount();
+    const expectedPages = expectedIndexedPages();
     assert.equal(fragments.length, expectedPages, `expected ${expectedPages} indexed pages, found ${fragments.length}`);
   });
 });

@@ -29,6 +29,7 @@ import {
 import { KNOWLEDGE_PATH } from "@/lib/knowledge";
 import { authoredPageDate } from "@/lib/page-dates";
 import { TRAINING_PATH, TRAINING_COURSES, trainingCoursePath } from "@/lib/training";
+import { videoGuides, videoGuidePath, VIDEO_GUIDES_PATH } from "@/lib/videos";
 
 // ---------------------------------------------------------------------------
 // The sitemap (Phase 5A, PR 10 — sitemap truthfulness).
@@ -127,6 +128,39 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...publishedLegislation().map((l) => legislationLastModified(l)),
     ...publishedNews().map((n) => newsLastModified(n)),
     ...publishedDownloads().map((d) => downloadLastModified(d)),
+  ];
+
+  // --- Video guides -------------------------------------------------------
+  //
+  // The video sitemap extension is attached to each video's OWN page (its watch
+  // page), as Google asks: <loc> is the page where the video is the main
+  // content. The same video is also embedded on the service page it explains;
+  // that page is not repeated here.
+  const videoDates = videoGuides().map((v) => v.uploadDate);
+  const videoEntries: MetadataRoute.Sitemap = [
+    {
+      url: `${base}${VIDEO_GUIDES_PATH}`,
+      lastModified: newestOf(videoDates, "the video guides index"),
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    },
+    ...videoGuides().map((v) => ({
+      url: `${base}${videoGuidePath(v)}`,
+      lastModified: isoDate(v.uploadDate, `video guide "${v.id}"`),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+      videos: [
+        {
+          title: v.title,
+          thumbnail_loc: `${base}${v.thumbnail}`,
+          description: v.description,
+          content_loc: `${base}${v.mp4}`,
+          duration: v.durationSeconds,
+          publication_date: v.uploadDate,
+          family_friendly: "yes" as const,
+        },
+      ],
+    })),
   ];
 
   const knowledgeEntries: MetadataRoute.Sitemap = [
@@ -273,6 +307,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...authoredEntries,
     ...knowledgeEntries,
+    ...videoEntries,
     ...guideEntries,
     ...glossaryEntries,
     ...standardEntries,

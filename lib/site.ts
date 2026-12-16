@@ -381,6 +381,12 @@ export interface ServiceCategory {
   /** Opt-in. See RiskCard. Absent elsewhere, so no other page changes. */
   riskCards?: RiskCard[];
   /**
+   * Opt-in explainer video, a key into EXPLAINER_VIDEOS (lib/videos.ts).
+   * Rendered after the sections and before the pointers; absent on every other
+   * category, so no other service page changes.
+   */
+  video?: string;
+  /**
    * Heading and standfirst for the `riskCards` band. Explicit per category,
    * because the band means different things on different pages — hazards we
    * assess on an industrial site, sessions we deliver on a training page —
@@ -435,9 +441,10 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     showProcess: true,
     heroImage: "/img/services/hero-fire-risk-assessments.jpg",
     heroImageAlt: "Closed fire exit door beneath an illuminated Exit sign and running-man pictogram on a white wall",
-    heroPosition: "50% 50%",
+    heroPosition: "50% 0%",
     heroVariant: "split",
     ctaHref: "/contact?service=fire-risk-assessment",
+    video: "fra-what-happens",
     short: "Fire risk assessments informed by recognised guidance, including PAS 79 where appropriate, for residential, commercial and complex premises.",
     // First two sentences carried over unchanged from the About page wording
     // (see the PR1 note this replaces). The third sentence, which used to

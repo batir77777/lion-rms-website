@@ -98,8 +98,24 @@ export const KNOWLEDGE_SECTION_META: readonly KnowledgeSectionMeta[] = [
   },
 ] as const;
 
+/*
+ * Video guides (16 December 2026). A Knowledge Centre destination, but
+ * deliberately NOT one of the six content sections above: those drive the hub
+ * counts, the "recently updated" panel and the six-card layout, and a video is
+ * a different kind of thing (a watch page, not a reference entry). It is added
+ * to the section navigation, the footer and the search index alongside them.
+ * The pages live under /knowledge/videos, so the search allow-list needs a
+ * two-segment prefix rather than a single segment.
+ */
+export const VIDEO_GUIDES_PATH = "/knowledge/videos";
+export const VIDEO_GUIDES_SEGMENT = "knowledge/videos";
+export const VIDEO_GUIDES_LABEL = "Video guides";
+
 /** Every Knowledge Centre URL segment, in editorial order. */
 export const KNOWLEDGE_SEGMENTS: readonly string[] = KNOWLEDGE_SECTION_META.map((s) => s.segment);
+
+/** Everything the search index covers: the six sections plus the video guides. */
+export const SEARCH_SEGMENTS: readonly string[] = [...KNOWLEDGE_SEGMENTS, VIDEO_GUIDES_SEGMENT];
 
 /**
  * The section label for a page path, or undefined for anything outside the
@@ -107,6 +123,10 @@ export const KNOWLEDGE_SEGMENTS: readonly string[] = KNOWLEDGE_SECTION_META.map(
  * when you can see at a glance that it is a definition rather than a download.
  */
 export function sectionLabelForPath(path: string): string | undefined {
+  const trimmed = path.replace(/^\//, "");
+  if (trimmed === VIDEO_GUIDES_SEGMENT || trimmed.startsWith(`${VIDEO_GUIDES_SEGMENT}/`)) {
+    return VIDEO_GUIDES_LABEL;
+  }
   const segment = path.replace(/^\//, "").split("/")[0];
   return KNOWLEDGE_SECTION_META.find((s) => s.segment === segment)?.label;
 }

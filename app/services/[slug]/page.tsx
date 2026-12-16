@@ -10,11 +10,13 @@ import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import ServiceCheckCTA from "@/components/ServiceCheckCTA";
 import RelatedContent from "@/components/RelatedContent";
 import RiskCards from "@/components/RiskCards";
+import VideoSection from "@/components/VideoSection";
 import CredentialsStrip from "@/components/CredentialsStrip";
 import { SERVICE_CATEGORIES, SERVICES_IN_DISPLAY_ORDER, SITE, SITE_URL, getCategory, COVERAGE_COUNTIES } from "@/lib/site";
 import { getCaseStudiesForService } from "@/lib/case-studies";
 import { getGuidesForService } from "@/lib/guides";
-import { DEFAULT_OG_IMAGE } from "@/lib/content-jsonld";
+import { DEFAULT_OG_IMAGE, buildVideoObjectSchema } from "@/lib/content-jsonld";
+import { getExplainerVideo, videoGuidePath } from "@/lib/videos";
 
 export function generateStaticParams() {
   return SERVICE_CATEGORIES.map((c) => ({ slug: c.slug }));
@@ -60,6 +62,10 @@ export default async function ServiceDetailPage({
   const relatedCaseStudies = getCaseStudiesForService(slug);
   const relatedGuides = getGuidesForService(slug);
 
+  // Opt-in: only a category that names a `video` renders the section and emits
+  // the VideoObject, so every other service page is unchanged.
+  const video = getExplainerVideo(cat.video);
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -91,6 +97,24 @@ export default async function ServiceDetailPage({
           { name: cat.title },
         ]}
       />
+      {video && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(
+              buildVideoObjectSchema({
+                name: video.title,
+                description: video.description,
+                thumbnailPaths: [video.thumbnail, video.ogImage],
+                contentPath: video.mp4,
+                uploadDate: video.uploadDate,
+                durationSeconds: video.durationSeconds,
+                transcript: video.transcript,
+              })
+            ),
+          }}
+        />
+      )}
       <ServiceHero
         eyebrow={cat.eyebrow}
         title={cat.title}
@@ -99,6 +123,7 @@ export default async function ServiceDetailPage({
         imageAlt={cat.heroImageAlt}
         position={cat.heroPosition}
         variant={cat.heroVariant}
+        accent
         crumbs={[
           { name: "Home", href: "/" },
           { name: "Services", href: "/services" },
@@ -205,6 +230,9 @@ export default async function ServiceDetailPage({
               ))}
             </div>
           )}
+
+          {/* Opt-in explainer video, quiz and enquiry options. See components/VideoSection.tsx. */}
+          {video && <VideoSection video={video} quoteHref={cat.ctaHref ?? "/contact"} watchHref={videoGuidePath(video)} />}
 
           {/*
            * The "also available" pointer (repositioning PR3) — present only
