@@ -160,7 +160,7 @@ export default function HomePage() {
                 href={s.href}
                 className="group block h-full overflow-hidden rounded-2xl bg-white shadow-[0_1px_2px_rgba(12,31,63,0.06),0_12px_32px_-12px_rgba(12,31,63,0.18)] transition hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
               >
-                <div className="relative h-52 overflow-hidden sm:h-56 lg:h-60">
+                <div className="relative h-44 overflow-hidden sm:h-56 lg:h-60">
                   <Image
                     src={s.image}
                     alt={s.alt}
@@ -170,7 +170,7 @@ export default function HomePage() {
                     style={{ objectPosition: s.position }}
                   />
                 </div>
-                <div className="p-6">
+                <div className="p-5 sm:p-6">
                   <p className="text-sm font-bold uppercase tracking-[0.12em] text-teal-800">{s.label}</p>
                   <h3 className="mt-2 text-[22px] font-bold leading-snug" style={{ color: "#0c1f3f" }}>{s.title}</h3>
                   <p className="mt-3 text-[17px] leading-relaxed text-slate-700">{s.desc}</p>
@@ -198,8 +198,8 @@ export default function HomePage() {
       </section>
 
       {/* ── WHY LION RMS ── three short, verifiable points */}
-      <section className="border-b border-slate-100 py-16 lg:py-20">
-        <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-6 lg:grid-cols-3 lg:gap-14">
+      <section className="border-b border-slate-100 py-12 lg:py-20">
+        <div className="mx-auto grid max-w-7xl gap-8 px-5 sm:px-6 lg:grid-cols-3 lg:gap-14">
           {[
             ["01", "Led by a chartered practitioner", "Every assessment is carried out personally by Batir Turakulov CMIOSH MIFireE.", "/about", "About Batir"],
             ["02", "Reports you can act on", "Plain English, with actions prioritised so you know what to do first.", "/case-studies", "See case studies"],
@@ -226,19 +226,19 @@ export default function HomePage() {
               All sectors &rarr;
             </Link>
           </div>
-          <ul className="mt-6 flex flex-wrap gap-3">
+          <ul className="mt-5 flex flex-wrap gap-2 sm:gap-3">
             {SECTORS.map((sec) => (
               <li key={sec.slug}>
                 {sec.hasPage ? (
                   <Link
                     href={`/sectors/${sec.slug}`}
-                    className="inline-flex min-h-11 items-center rounded-full border border-slate-300 bg-white px-5 py-2 text-base font-semibold transition hover:border-teal-700 hover:text-teal-800 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
+                    className="inline-flex min-h-11 items-center rounded-full border border-slate-300 bg-white px-4 py-2 text-base font-semibold sm:px-5 transition hover:border-teal-700 hover:text-teal-800 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
                     style={{ color: "#0c1f3f" }}
                   >
                     {sec.title}
                   </Link>
                 ) : (
-                  <span className="inline-flex min-h-11 items-center rounded-full border border-slate-200 bg-white px-5 py-2 text-base font-medium text-slate-700">
+                  <span className="inline-flex min-h-11 items-center rounded-full border border-slate-200 bg-white px-4 py-2 text-base font-medium text-slate-700 sm:px-5">
                     {sec.title}
                   </span>
                 )}
