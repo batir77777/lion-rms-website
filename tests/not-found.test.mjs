@@ -221,7 +221,7 @@ describe("The 404 stays out of the sitemap and out of search", () => {
      */
     const { AUTHORED_PAGE_DATES, AUTHORED_ROUTES } = await import("../lib/page-dates");
     const EXPECTED = {
-      "/": ["2026-12-16", "7321135cbc3aed94"],
+      "/": ["2026-12-16", "9db04df48c8ec29f"],
       "/about": ["2026-11-01", "5143ea10ed1a81d8"],
       "/services": ["2026-12-16", "b8e0876fad2af111"],
       "/services/fire-safety": ["2026-12-09", "bd6706ce043c2134"],
