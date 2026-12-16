@@ -123,6 +123,7 @@ export default async function ServiceDetailPage({
         imageAlt={cat.heroImageAlt}
         position={cat.heroPosition}
         variant={cat.heroVariant}
+        accent
         crumbs={[
           { name: "Home", href: "/" },
           { name: "Services", href: "/services" },

@@ -11,10 +11,17 @@ import { CTA_PRIMARY_LABEL, SITE } from "@/lib/site";
  *
  *   overlay  A photograph with a left-to-right navy overlay and the text on
  *            top. For photographs that are dark or busy enough to carry text.
- *   split    A navy text panel beside the untouched photograph. For a bright
+ *   split    A navy hero with the text beside the photograph, which sits in a
+ *            rounded frame inside the same container as the text. For a bright
  *            photograph (a white wall, a pale interior), which an overlay
- *            would wash out or hide behind the headline. Stacks on phones.
- *   compact  No photograph. Index pages, case-study detail, contact.
+ *            would wash out or hide behind the headline. The photograph is
+ *            framed, not bled to the edge, so nothing in it can slide under
+ *            the fixed header or off the side of the screen, and it lines up
+ *            with the headline. Stacks on phones and tablets.
+ *   compact  No photograph. Index pages, case-study detail, contact. With
+ *            `accent` (service pages only) a quiet decorative panel fills the
+ *            right of a wide screen so the text is not left floating in an
+ *            empty navy band.
  *
  * The photograph is the LCP element, hence `priority`, an explicit `sizes`
  * and a fixed quality. It is never shown without alt text.
@@ -41,6 +48,7 @@ export default function ServiceHero({
   primaryHref = "/contact",
   primaryLabel = CTA_PRIMARY_LABEL,
   showCtas = true,
+  accent = false,
   children,
 }: {
   eyebrow: string;
@@ -55,13 +63,15 @@ export default function ServiceHero({
   primaryHref?: string;
   primaryLabel?: string;
   showCtas?: boolean;
+  /* Compact variant only: balance the right of a wide screen (service pages). */
+  accent?: boolean;
   children?: React.ReactNode;
 }) {
   const kind: HeroVariant = image ? (variant ?? "overlay") : "compact";
   const paragraphs = Array.isArray(body) ? body : [body];
 
   const text = (
-    <div className="max-w-2xl">
+    <div className={accent && kind === "compact" ? "max-w-3xl" : "max-w-2xl"}>
       {crumbs && crumbs.length > 0 && (
         <nav aria-label="Breadcrumb" className="mb-5 text-sm text-white">
           <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -121,18 +131,20 @@ export default function ServiceHero({
   if (kind === "split") {
     return (
       <section className="relative isolate overflow-hidden bg-navy-900">
-        <div className="mx-auto grid max-w-[1600px] lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-          <div className="flex items-center px-5 pb-12 pt-32 sm:px-8 lg:min-h-[520px] lg:pb-20 lg:pl-[max(2rem,calc((100vw-80rem)/2+1.5rem))] lg:pr-12 lg:pt-36">
-            {text}
-          </div>
-          <div className="relative min-h-[280px] sm:min-h-[360px] lg:min-h-full">
+        <div className="mx-auto grid w-full max-w-7xl gap-10 px-5 pb-12 pt-32 sm:px-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-center lg:gap-14 lg:pb-16 lg:pt-36">
+          {text}
+          {/* Framed, in the same container as the text. 4:3 is the photograph's
+              own shape, so on a wide screen nothing is cropped; the wider,
+              shorter frame on tablets crops from the bottom, never the top,
+              because the EXIT sign sits near the top of the picture. */}
+          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[18px] bg-navy-800 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.6)] ring-1 ring-white/15 md:aspect-[16/9] lg:aspect-[4/3]">
             <Image
               src={image!}
               alt={imageAlt ?? ""}
               fill
               priority
               quality={75}
-              sizes="(min-width: 1024px) 50vw, 100vw"
+              sizes="(min-width: 1280px) 560px, (min-width: 1024px) 45vw, 100vw"
               className="object-cover"
               style={{ objectPosition: position }}
             />
@@ -167,6 +179,32 @@ export default function ServiceHero({
         <div className="absolute inset-0 -z-10 bg-navy-900/55 lg:hidden" aria-hidden />
         <div className="relative mx-auto flex min-h-[460px] w-full max-w-7xl flex-col justify-center px-5 pb-14 pt-32 sm:px-6 lg:min-h-[520px] lg:pb-20 lg:pt-36">
           {text}
+        </div>
+      </section>
+    );
+  }
+
+  if (accent) {
+    return (
+      <section className="relative isolate overflow-hidden bg-navy-900">
+        <div className="mx-auto grid w-full max-w-7xl gap-10 px-5 pb-12 pt-32 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.42fr)] lg:items-center lg:gap-14 lg:pb-16 lg:pt-36">
+          {text}
+          <div
+            aria-hidden
+            className="relative hidden h-[320px] overflow-hidden rounded-[18px] ring-1 ring-white/10 lg:block"
+            style={{
+              background:
+                "radial-gradient(120% 90% at 100% 0%, rgba(20,184,166,0.28) 0%, rgba(20,184,166,0) 60%), linear-gradient(160deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0) 55%)",
+            }}
+          >
+            <svg viewBox="0 0 200 200" className="absolute -bottom-16 -right-16 h-[110%] w-[110%] text-teal-300/25" fill="none" stroke="currentColor" strokeWidth="1">
+              <circle cx="100" cy="100" r="30" />
+              <circle cx="100" cy="100" r="55" />
+              <circle cx="100" cy="100" r="80" />
+              <circle cx="100" cy="100" r="105" />
+            </svg>
+            <span className="absolute left-6 top-6 h-1 w-14 rounded-full bg-teal-400" />
+          </div>
         </div>
       </section>
     );

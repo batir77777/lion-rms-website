@@ -441,7 +441,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     showProcess: true,
     heroImage: "/img/services/hero-fire-risk-assessments.jpg",
     heroImageAlt: "Closed fire exit door beneath an illuminated Exit sign and running-man pictogram on a white wall",
-    heroPosition: "50% 50%",
+    heroPosition: "50% 0%",
     heroVariant: "split",
     ctaHref: "/contact?service=fire-risk-assessment",
     video: "fra-what-happens",
