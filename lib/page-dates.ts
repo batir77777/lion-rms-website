@@ -287,9 +287,9 @@ export interface PageDate {
 
 export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   "/": {
-    lastModified: "2026-12-15",
-    contentHash: "1f6b489916ecb110",
-    source: "a02b84a \u2014 Legionella Risk Assessment card states the aligned service scope",
+    lastModified: "2026-12-16",
+    contentHash: "ae862d7f7997f716",
+    source: "f2fb4ec \u2014 homepage redesign: architectural hero, six photographic service cards, closing contact details",
   },
   "/about": {
     lastModified: "2026-11-01",
