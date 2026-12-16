@@ -189,3 +189,17 @@ will never be deployed. Delete them locally whenever convenient.
 - Avoid anything depicting an accident, injury or distress.
 - Avoid visible company names, logos or number plates.
 - Prefer landscape, at least 1600px wide, so the 4:3 crop stays sharp.
+
+### Homepage photographs (added 16 December 2026)
+
+Unsplash Licence, as above. Sourced and inspected 16 December 2026 for the homepage redesign; none is AI-generated, and none shows a client's premises. Captions describe the subject only and imply no Lion RMS project.
+
+| File | Subject | Photographer | Source | Alt text |
+|---|---|---|---|---|
+| `home/hero-london-mansion-block.jpg` | Red-brick mansion block against a deep blue sky | Vitalijs Barilo | [unsplash.com/photos/…uY5Fe0NQ6sg](https://unsplash.com/photos/uY5Fe0NQ6sg) | Red-brick London mansion block rising against a deep blue sky |
+| `home/fire-risk-assessments.jpg` | Red-brick residential block with balconies | Jason Grant | [unsplash.com/photos/…SZ0Rwvu3MX0](https://unsplash.com/photos/SZ0Rwvu3MX0) | Red-brick residential block with balconies beside a landscaped walkway |
+| `home/fire-engineering.jpg` | Steel-and-glass diamond facade | Constantin Hyp | [unsplash.com/photos/…joQXeHz1m_8](https://unsplash.com/photos/joQXeHz1m_8) | Diamond steel-and-glass facade of a London tower |
+| `home/health-safety.jpg` | Bright open-plan office | PHC Software | [unsplash.com/photos/…7G6J0eXlmX0](https://unsplash.com/photos/7G6J0eXlmX0) | Bright open-plan office with plants and daylight |
+| `home/construction-safety.jpg` | Concrete building frame against sky | Mathias Reding | [unsplash.com/photos/…H-QInvJtKzw](https://unsplash.com/photos/H-QInvJtKzw) | Concrete frame of a building under construction against a cloudy sky |
+| `home/legionella.jpg` | Chrome tap above a white basin | Sasikan Ulevik | [unsplash.com/photos/…8jQC5RHWuSE](https://unsplash.com/photos/8jQC5RHWuSE) | Chrome tap above a clean white basin |
+| `home/managing-safely-training.jpg` | Delegates around a meeting table | Christina @ wocintechchat.com | [unsplash.com/photos/…Q80LYxv_Tbs](https://unsplash.com/photos/Q80LYxv_Tbs) | Delegates in a bright meeting room during a presentation |

@@ -3,6 +3,7 @@ import Link from "next/link";
 import PhotoHero from "@/components/PhotoHero";
 import Reveal from "@/components/Reveal";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
+import WhoWeHelp from "@/components/WhoWeHelp";
 import { SECTORS, CTA_PRIMARY_LABEL, CTA_SECONDARY_LABEL, CTA_SECONDARY_HREF } from "@/lib/site";
 import { DEFAULT_OG_IMAGE } from "@/lib/content-jsonld";
 
@@ -105,6 +106,9 @@ export default function SectorsPage() {
           </Reveal>
         </div>
       </section>
+
+      {/* Moved from the homepage, 16 December 2026 */}
+      <WhoWeHelp />
     </>
   );
 }

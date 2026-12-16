@@ -287,9 +287,9 @@ export interface PageDate {
 
 export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   "/": {
-    lastModified: "2026-12-15",
-    contentHash: "1f6b489916ecb110",
-    source: "a02b84a \u2014 Legionella Risk Assessment card states the aligned service scope",
+    lastModified: "2026-12-16",
+    contentHash: "26682aca1d368716",
+    source: "8e0acc7 \u2014 homepage redesign: simplified lower sections",
   },
   "/about": {
     lastModified: "2026-11-01",
@@ -297,9 +297,9 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
     source: "7eca1f4 \u2014 H1, metadata and prose reordered to lead with health & safety, the hero no longer repeats the biography, and the \u201cevery assessment personally undertaken\u201d absolute is replaced",
   },
   "/services": {
-    lastModified: "2026-12-15",
-    contentHash: "de160e0b17cb50b9",
-    source: "a02b84a \u2014 Legionella Risk Assessment entry states the aligned service scope",
+    lastModified: "2026-12-16",
+    contentHash: "b8e0876fad2af111",
+    source: "4367fa8 \u2014 What clients receive moved here from the homepage",
   },
   "/services/fire-safety": {
     lastModified: "2026-12-09",
@@ -323,7 +323,7 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   },
   "/services/construction-health-safety": {
     lastModified: "2026-12-12",
-    contentHash: "d79591ba60687437",
+    contentHash: "be98e36f3ef0c3e0",
     source: "490712a \u2014 pointer to the IOSH Managing Safely\u00ae course added",
   },
   "/services/independent-health-safety-audits": {
@@ -333,7 +333,7 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   },
   "/services/manufacturing-industrial-safety": {
     lastModified: "2026-11-01",
-    contentHash: "c8de8b05b4f9e296",
+    contentHash: "9d13bb7ced7cd795",
     source: "cd70ce1 — the platform left the card band for the digital-records block, which now carries a genuine screenshot of the demonstration environment; the band is a clean 3x2 of hazards",
   },
   // PROVISIONAL HASH — computed in a Linux sandbox where Google Fonts is
@@ -370,7 +370,7 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   // dishonesty this registry exists to prevent.
   "/services/health-safety-training": {
     lastModified: "2026-12-12",
-    contentHash: "dc24ceb2d91e1197",
+    contentHash: "edfa5ff4188165dc",
     source: "490712a \u2014 IOSH Managing Safely\u00ae pointer added and the scope note now separates it from these sessions",
   },
   "/services/legionella-risk-assessment": {
@@ -384,9 +384,9 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
     source: "2caa255 — service pages link related guides instead of insights",
   },
   "/sectors": {
-    lastModified: "2026-10-31",
-    contentHash: "294d2ee01c20384f",
-    source: "aa35f69 — Industrial & Warehousing retitled Manufacturing, Industrial & Warehousing, summary rewritten, and the card now links to a page",
+    lastModified: "2026-12-16",
+    contentHash: "ef37b45ad80d03c9",
+    source: "4367fa8 \u2014 Who we help moved here from the homepage",
   },
   "/sectors/residential-blocks-hmos": {
     lastModified: "2026-12-15",
@@ -435,7 +435,7 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   },
   "/check": {
     lastModified: "2026-08-01",
-    contentHash: "17d2c7077c4e3916",
+    contentHash: "2a72da7d7204e44d",
     source: "8822620 — 'What this result is, and is not' disclaimer added",
   },
   "/training": {
@@ -450,7 +450,7 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   },
   "/contact": {
     lastModified: "2026-12-14",
-    contentHash: "cacc4d56489b4b35",
+    contentHash: "123cf95b2eb24849",
     source: "change-record: 2026-12-09 \u2014 contact introduction rewritten, same-day and broad fire-engineering claims removed, Request a Quote added, Legionella enquiry option added; 2026-12-14 \u2014 \u201cwhat happens next\u201d panel and service-specific enquiry presets added",
   },
 };

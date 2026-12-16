@@ -221,22 +221,22 @@ describe("The 404 stays out of the sitemap and out of search", () => {
      */
     const { AUTHORED_PAGE_DATES, AUTHORED_ROUTES } = await import("../lib/page-dates");
     const EXPECTED = {
-      "/": ["2026-12-15", "1f6b489916ecb110"],
+      "/": ["2026-12-16", "26682aca1d368716"],
       "/about": ["2026-11-01", "5143ea10ed1a81d8"],
-      "/services": ["2026-12-15", "de160e0b17cb50b9"],
+      "/services": ["2026-12-16", "b8e0876fad2af111"],
       "/services/fire-safety": ["2026-12-09", "bd6706ce043c2134"],
       "/services/fire-safety-consultancy": ["2026-11-01", "dcecb9f3692ef2d4"],
       "/services/fire-engineering": ["2026-12-09", "edf36cbf80baadab"],
       "/services/health-safety": ["2026-12-15", "545cfdf05874d4d0"],
-      "/services/construction-health-safety": ["2026-12-12", "d79591ba60687437"],
+      "/services/construction-health-safety": ["2026-12-12", "be98e36f3ef0c3e0"],
       "/services/independent-health-safety-audits": ["2026-10-31", "b478f38a5cdbde06"],
       // Date moved 2026-11-01: the warehousing and construction cards gained
       // images in place of plain teal bands. Two new pictures on the page is
       // something a reader notices, which is the test for moving a date.
-      "/services/manufacturing-industrial-safety": ["2026-11-01", "c8de8b05b4f9e296"],
-      "/services/health-safety-training": ["2026-12-12", "dc24ceb2d91e1197"],
+      "/services/manufacturing-industrial-safety": ["2026-11-01", "9d13bb7ced7cd795"],
+      "/services/health-safety-training": ["2026-12-12", "edfa5ff4188165dc"],
       "/services/compliance-support": ["2026-07-29", "7de787e92a4355ce"],
-      "/sectors": ["2026-10-31", "294d2ee01c20384f"],
+      "/sectors": ["2026-12-16", "ef37b45ad80d03c9"],
       "/sectors/residential-blocks-hmos": ["2026-12-15", "6bd8fa34dd0d593c"],
       "/sectors/offices-commercial-workplaces": ["2026-07-29", "e38db967f403e7ea"],
       "/sectors/education": ["2026-07-29", "e15c0b604941261b"],
@@ -246,8 +246,8 @@ describe("The 404 stays out of the sitemap and out of search", () => {
       "/case-studies/mixed-use-fire-strategy-change-of-use": ["2026-11-01", "37a569159c747aba"],
       "/case-studies/multi-site-commercial-compliance-management": ["2026-11-01", "36aa8ef35381fdcd"],
       "/faq": ["2026-08-01", "fbea146b2a87e6ba"],
-      "/check": ["2026-08-01", "17d2c7077c4e3916"],
-      "/contact": ["2026-12-14", "cacc4d56489b4b35"],
+      "/check": ["2026-08-01", "2a72da7d7204e44d"],
+      "/contact": ["2026-12-14", "123cf95b2eb24849"],
       // IOSH Managing Safely® training section, 2026-12-12. The four date moves
       // above (/, health-safety, construction-health-safety, health-safety-
       // training) are reader-visible additions. Their hashes, and every other
