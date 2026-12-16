@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import AssessorSection from "@/components/AssessorSection";
 import ComplianceCheckBand from "@/components/ComplianceCheckBand";
-import RecentProjects from "@/components/RecentProjects";
-import WhoWeHelp from "@/components/WhoWeHelp";
-import { SECTORS, WHAT_CLIENTS_RECEIVE, PROCESS_STEPS, COVERAGE_SHORT, CTA_PRIMARY_LABEL, CTA_SECONDARY_LABEL, CTA_SECONDARY_HREF, HOMEPAGE_SERVICE_CLUSTERS, HOMEPAGE_FEATURED_SERVICES, SITE, LION_DIGITAL_URL } from "@/lib/site";
+import { SECTORS, CTA_PRIMARY_LABEL, CTA_SECONDARY_LABEL, CTA_SECONDARY_HREF, HOMEPAGE_SERVICE_CLUSTERS, HOMEPAGE_FEATURED_SERVICES, SITE } from "@/lib/site";
 import { DEFAULT_OG_IMAGE } from "@/lib/content-jsonld";
 
 // Homepage metadata (repositioning PR2, August 2026) — rebalanced from the
@@ -204,14 +201,17 @@ export default function HomePage() {
       <section className="border-b border-slate-100 py-16 lg:py-20">
         <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-6 lg:grid-cols-3 lg:gap-14">
           {[
-            ["01", "Led by a chartered practitioner", "Every assessment is carried out personally by Batir Turakulov CMIOSH MIFireE."],
-            ["02", "Reports you can act on", "Plain English, with actions prioritised so you know what to do first."],
-            ["03", "Records kept in one place", "Findings, actions and evidence tracked in our digital compliance platform."],
-          ].map(([n, t, b]) => (
+            ["01", "Led by a chartered practitioner", "Every assessment is carried out personally by Batir Turakulov CMIOSH MIFireE.", "/about", "About Batir"],
+            ["02", "Reports you can act on", "Plain English, with actions prioritised so you know what to do first.", "/case-studies", "See case studies"],
+            ["03", "Records kept in one place", "Findings, actions and evidence tracked in our digital compliance platform.", "/services/compliance-support", "Compliance management"],
+          ].map(([n, t, b, href, link]) => (
             <div key={n}>
-              <p className="text-sm font-bold text-teal-700">{n}</p>
+              <p className="text-sm font-bold text-teal-800">{n}</p>
               <h3 className="mt-2 text-2xl font-bold" style={{ color: "#0c1f3f" }}>{t}</h3>
               <p className="mt-3 text-lg leading-relaxed text-slate-700">{b}</p>
+              <Link href={href} className="mt-3 inline-block text-base font-bold text-teal-800 underline decoration-teal-800/30 underline-offset-4 hover:decoration-teal-800">
+                {link} &rarr;
+              </Link>
             </div>
           ))}
         </div>
@@ -245,231 +245,6 @@ export default function HomePage() {
               </li>
             ))}
           </ul>
-        </div>
-      </section>
-
-      {/* ── WHO WE HELP ── */}
-      <WhoWeHelp />
-
-      {/*
-        ── STATS BAND REMOVED (1 November 2026) ──
-        It carried "10+ years' experience", "500+ assessments & inspections
-        completed", "9 sectors served" and "16 London areas covered". Three
-        of the four had no basis anywhere, and the sixteen-area figure was
-        contradicted by our own coverage data. See the note on STATS in
-        lib/site.ts.
-
-        Nothing invented replaces it. The credentials immediately below are
-        verifiable and do the same job honestly, which is why this band is
-        simply gone rather than refilled.
-      */}
-
-      {/* ── ABOUT THE FOUNDER ── */}
-      <AssessorSection />
-
-      {/* ── RECENT PROJECTS ── */}
-      <RecentProjects />
-
-      {/* ── WHAT CLIENTS RECEIVE ── */}
-      <section className="py-20 border-b border-slate-100 bg-white">
-        <div className="mx-auto max-w-6xl px-5 sm:px-6">
-          <div className="text-center mb-12">
-            <span className="text-xs font-bold uppercase tracking-[0.16em] text-teal-700">What Clients Receive</span>
-            <h2 className="mt-3 text-3xl font-extrabold text-slate-800 sm:text-4xl">
-              Practical Deliverables, Not Just a Report
-            </h2>
-          </div>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {WHAT_CLIENTS_RECEIVE.map((w) => (
-              <div key={w.title} className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
-                <h3 className="text-base font-bold text-slate-800">{w.title}</h3>
-                <p className="mt-2 text-base text-slate-500 leading-relaxed">{w.body}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/*
-        ── LION DIGITAL CROSS-BRAND CARD ──
-        A single small, understated card cross-linking to Lion Digital, our
-        separate sister business (bespoke software / AI automation) —
-        deliberately placed here, below the main Services section (line
-        ~171) and the core service/sector/proof content, rather than
-        anywhere near the top of the page. This keeps Lion RMS's own fire
-        safety and health & safety positioning uncontested for every visitor
-        who doesn't scroll this far, while still giving the link real
-        visibility for those who do — a step up from the footer-only link,
-        without competing with it (that link stays, unchanged, in
-        Footer.tsx). Styled as a plain bordered card, not the navy/teal
-        gradient used for primary Lion RMS CTAs, so it reads as a distinct,
-        related business rather than another Lion RMS service.
-      */}
-      <section className="border-b border-slate-100 bg-white py-14">
-        <div className="mx-auto max-w-4xl px-5 sm:px-6">
-          <div className="flex flex-col items-start justify-between gap-6 rounded-2xl border border-teal-200 border-l-4 border-l-teal-500 bg-teal-50/70 p-8 sm:flex-row sm:items-center">
-            <div>
-              <div className="flex items-center gap-2">
-                <span
-                  className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-teal-100 text-teal-700"
-                  aria-hidden
-                >
-                  {/* Simple chip/circuit icon — signals "digital / AI" without competing
-                     with the emoji icons used for Lion RMS's own services above. */}
-                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <rect x="7" y="7" width="10" height="10" rx="1.5" />
-                    <path d="M9.5 7V4M14.5 7V4M9.5 20v-3M14.5 20v-3M7 9.5H4M7 14.5H4M20 9.5h-3M20 14.5h-3" />
-                  </svg>
-                </span>
-                <p className="text-xs font-bold uppercase tracking-[0.14em] text-teal-700">
-                  Digital compliance &amp; AI solutions
-                </p>
-              </div>
-              <p className="mt-3 max-w-xl text-base leading-relaxed text-slate-600">
-                Looking for more than consultancy? Lion Digital develops bespoke compliance platforms, workflow automation and AI-assisted business tools for organisations looking to improve efficiency and compliance.
-              </p>
-            </div>
-            <a
-              href={LION_DIGITAL_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-700 transition hover:border-teal-200 hover:text-teal-700"
-            >
-              Visit Lion Digital &rarr;
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/*
-        ── LION RMS COMPLIANCE PLATFORM ──
-        Lion RMS's own digital compliance platform for clients — distinct
-        from the Lion Digital cross-link immediately above (a separate
-        sister business selling bespoke software/AI to any organisation).
-        This section is about a capability of Lion RMS itself, so it gets
-        a full section rather than a small card, but stays visually calmer
-        than "What Clients Receive"/"Services" above it (bg-slate-50,
-        checklist rather than icon cards, secondary-styled button) so it
-        reads as an additional capability, not a competing core service.
-        No public platform URL exists yet, so the CTA goes to /contact.
-      */}
-      <section className="py-20 border-b border-slate-100 bg-slate-50">
-        <div className="mx-auto max-w-5xl px-5 sm:px-6">
-          <div className="text-center mb-12">
-            <span className="text-xs font-bold uppercase tracking-[0.16em] text-teal-700">Lion RMS Compliance Platform</span>
-            <h2 className="mt-3 text-3xl font-extrabold text-slate-800 sm:text-4xl">
-              Manage compliance, actions and evidence in one place
-            </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-600">
-              A practical digital platform designed to help organisations manage risk assessments, inspections, actions, training records, compliance documents and reporting from one central system.
-            </p>
-          </div>
-
-          <div className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
-            {[
-              "Risk assessments and action tracking",
-              "Inspections and audits",
-              "Training and competency records",
-              "Compliance documents and evidence",
-              "Outstanding action reminders",
-              "Dashboards and reporting",
-            ].map((feature) => (
-              <div key={feature} className="flex items-center gap-3">
-                <span
-                  className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-teal-100 text-teal-700"
-                  aria-hidden
-                >
-                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                    <polyline points="4 12 9.5 17.5 20 6.5" />
-                  </svg>
-                </span>
-                <p className="text-sm font-medium text-slate-700">{feature}</p>
-              </div>
-            ))}
-          </div>
-
-          {/*
-            AI named once, as an option, in the wording already agreed on the
-            service pages. It must not read as autonomous assessment: the
-            platform calculates from the client's own records and the
-            consultant remains the author of every finding.
-          */}
-          <p className="mx-auto mt-10 max-w-2xl text-center text-sm leading-relaxed text-slate-500">
-            AI-assisted compliance summaries are available as an option alongside these standard
-            functions. The figures come from your own records, and the AI writes only the
-            interpretation that accompanies them. It supports professional judgement rather than
-            replacing it: assessments, findings and recommendations remain the work of our
-            consultant.
-          </p>
-
-          <div className="mt-8 text-center">
-            <Link
-              href="/contact"
-              className="inline-flex items-center whitespace-nowrap rounded-full border border-teal-600 px-7 py-3 text-sm font-semibold text-teal-700 transition hover:bg-teal-50"
-            >
-              {/*
-                "Enquire", not "Explore": the destination is /contact, and a
-                button promising exploration that opens an enquiry form says
-                one thing and does another. It also now matches the
-                "Enquire about our digital platform" button the service pages
-                already carry.
-              */}
-              Enquire about the Lion RMS Platform &rarr;
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* ── HOW IT WORKS ── */}
-      <section className="py-20 bg-slate-50 border-b border-slate-100">
-        <div className="mx-auto max-w-6xl px-5 sm:px-6">
-          <div className="text-center mb-12">
-            <span className="text-xs font-bold uppercase tracking-[0.16em] text-teal-700">Our Process</span>
-            <h2 className="mt-3 text-3xl font-extrabold text-slate-800 sm:text-4xl">How It Works</h2>
-          </div>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {PROCESS_STEPS.map((step) => (
-              <div key={step.n} className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
-                {/*
-                  Decorative step numeral.
-                  ---------------------------------------------------------
-                  axe reported this as a SERIOUS WCAG 2.1 AA colour-contrast
-                  failure: navy #0a1628 at opacity 0.15 blends to #dadcdf on
-                  white, which is 1.37:1 where large bold text needs 3:1.
-
-                  aria-hidden alone does NOT clear it, and that is correct
-                  behaviour on axe's part rather than a bug: a sighted user
-                  still sees the glyph, so axe measures any text it can see
-                  regardless of the accessibility tree. Verified — the flag
-                  persisted with aria-hidden="true" applied.
-
-                  Raising the tint to pass would mean opacity 0.46, three
-                  times its present weight, which would make the numeral
-                  compete with the step title it sits above. That is a design
-                  change, not an accessibility fix.
-
-                  So the numeral moves into CSS, where decoration belongs.
-                  Pseudo-element content is not a DOM text node, so it is not
-                  text in the accessibility sense at all — nothing to expose,
-                  nothing to measure. WCAG 1.4.3 exempts purely decorative
-                  text from contrast, and this qualifies: every card names its
-                  own step in the <h3> below, and the sequence is carried by
-                  the order the cards appear in.
-
-                  Rendered appearance is byte-identical: same glyph, same
-                  colour, same 0.15 opacity, same size, same position.
-                */}
-                <p
-                  className="text-3xl font-black before:content-[attr(data-step)]"
-                  style={{ color: "#0a1628", opacity: 0.15 }}
-                  data-step={step.n}
-                  aria-hidden
-                />
-                <h3 className="mt-2 text-base font-bold text-slate-800">{step.title}</h3>
-                <p className="mt-2 text-sm text-slate-500 leading-relaxed">{step.body}</p>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 

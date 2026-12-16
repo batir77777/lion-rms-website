@@ -5,7 +5,7 @@ import Reveal from "@/components/Reveal";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import ServiceCheckCTA from "@/components/ServiceCheckCTA";
 import ProcessTimeline from "@/components/ProcessTimeline";
-import { SERVICES_IN_DISPLAY_ORDER, CTA_PRIMARY_LABEL, CTA_SECONDARY_LABEL, CTA_SECONDARY_HREF } from "@/lib/site";
+import { SERVICES_IN_DISPLAY_ORDER, WHAT_CLIENTS_RECEIVE, CTA_PRIMARY_LABEL, CTA_SECONDARY_LABEL, CTA_SECONDARY_HREF } from "@/lib/site";
 import { DEFAULT_OG_IMAGE } from "@/lib/content-jsonld";
 
 export const metadata: Metadata = {
@@ -142,6 +142,21 @@ export default function ServicesPage() {
       </section>
 
       {/* Assessment Process — reused, unmodified component */}
+      {/* ── WHAT CLIENTS RECEIVE ── moved from the homepage, 16 December 2026 */}
+      <section className="border-t border-slate-100 bg-white py-20">
+        <div className="mx-auto max-w-6xl px-5 sm:px-6">
+          <h2 className="text-3xl font-extrabold text-navy-900 sm:text-4xl">Practical deliverables, not just a report</h2>
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {WHAT_CLIENTS_RECEIVE.map((w) => (
+              <div key={w.title} className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
+                <h3 className="text-base font-bold text-slate-800">{w.title}</h3>
+                <p className="mt-2 text-base leading-relaxed text-slate-600">{w.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <ProcessTimeline />
     </>
   );
