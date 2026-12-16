@@ -84,7 +84,7 @@ export default function HomePage() {
         />
         <div className="relative mx-auto flex min-h-[560px] w-full max-w-7xl flex-col justify-center px-5 pb-16 pt-32 sm:px-6 lg:min-h-[660px] lg:pb-24 lg:pt-36">
           <div className="max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-[0.16em]" style={{ color: "#5eead4" }}>
+            <p className="text-sm font-bold uppercase tracking-[0.14em]" style={{ color: "#5eead4" }}>
               Safer buildings. Clear, practical advice.
             </p>
             <h1 className="mt-5 text-[clamp(2.1rem,4.6vw,3.7rem)] font-extrabold leading-[1.06] tracking-tight text-white">
