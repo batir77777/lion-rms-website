@@ -317,37 +317,37 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   // visible content is unchanged. All nine hashes are from a real-font Linux CI run.
   "/services/fire-safety": {
     lastModified: "2026-12-16",
-    contentHash: "c4f94873697447d8",
+    contentHash: "f6293928f9947f02",
     source: "a104a4d \u2014 FRA explainer video preview: click-to-play 53-second video with captions, transcript, knowledge check and quote options on the Fire Risk Assessments page",
   },
   "/services/fire-safety-consultancy": {
-    lastModified: "2026-11-01",
-    contentHash: "801d594cefb61123",
-    source: "601ba29 \u2014 the Fire Door Inspections and Compartmentation items replaced by one describing visual observation within a fire risk assessment; both standalone surveys are paused",
+    lastModified: "2026-12-16",
+    contentHash: "dbfc4de4d43d6203",
+    source: "change-record: 2026-12-16 \u2014 new title and description, credentials, how an engagement works, FAQs and resource links on the Fire Safety Consultancy page. The other eight service pages changed hash only: the shared service template gained three empty opt-in slots, with no change a reader can see",
   },
   "/services/fire-engineering": {
     lastModified: "2026-12-16",
-    contentHash: "30e55c425601d61c",
+    contentHash: "3a053c7d776d2c01",
     source: "fec18f5 \u2014 site-wide visual refresh: breadcrumbs, a four-step process section and the closing enquiry band on the category pages",
   },
   "/services/health-safety": {
     lastModified: "2026-12-16",
-    contentHash: "5a544677da370401",
+    contentHash: "96dbb7172462b9cf",
     source: "fec18f5 \u2014 site-wide visual refresh: breadcrumbs, a four-step process section and the closing enquiry band on the category pages",
   },
   "/services/construction-health-safety": {
     lastModified: "2026-12-12",
-    contentHash: "fd2866bbafc97d83",
+    contentHash: "a6194b3b24b96c63",
     source: "490712a \u2014 pointer to the IOSH Managing Safely\u00ae course added",
   },
   "/services/independent-health-safety-audits": {
     lastModified: "2026-10-31",
-    contentHash: "91aae57f4fad6443",
+    contentHash: "0fdcea2eea9ef492",
     source: "08a563d — new page, carved out of construction-health-safety's audits-monitoring section and health-safety's Workplace Inspections and Audits item",
   },
   "/services/manufacturing-industrial-safety": {
     lastModified: "2026-11-01",
-    contentHash: "e815e901d6ed864b",
+    contentHash: "ad1d86a7fec87633",
     source: "cd70ce1 — the platform left the card band for the digital-records block, which now carries a genuine screenshot of the demonstration environment; the band is a clean 3x2 of hazards",
   },
   // PROVISIONAL HASH — computed in a Linux sandbox where Google Fonts is
@@ -384,7 +384,7 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   // dishonesty this registry exists to prevent.
   "/services/health-safety-training": {
     lastModified: "2026-12-12",
-    contentHash: "d4d945de188cd11e",
+    contentHash: "6e234c7bbe9e691d",
     source: "490712a \u2014 IOSH Managing Safely\u00ae pointer added and the scope note now separates it from these sessions",
   },
   "/services/legionella-risk-assessment": {
@@ -394,7 +394,7 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   },
   "/services/compliance-support": {
     lastModified: "2026-07-29",
-    contentHash: "c79a521bd2001ef6",
+    contentHash: "14bf067872e81041",
     source: "2caa255 — service pages link related guides instead of insights",
   },
   "/sectors": {

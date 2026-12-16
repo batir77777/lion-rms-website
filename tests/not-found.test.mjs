@@ -224,18 +224,19 @@ describe("The 404 stays out of the sitemap and out of search", () => {
       "/": ["2026-12-16", "58d4f839cedb1db2"],
       "/about": ["2026-11-01", "d37510e927e331e9"],
       "/services": ["2026-12-16", "e88e88a739c143c6"],
-      "/services/fire-safety": ["2026-12-16", "c4f94873697447d8"],
-      "/services/fire-safety-consultancy": ["2026-11-01", "801d594cefb61123"],
-      "/services/fire-engineering": ["2026-12-16", "30e55c425601d61c"],
-      "/services/health-safety": ["2026-12-16", "5a544677da370401"],
-      "/services/construction-health-safety": ["2026-12-12", "fd2866bbafc97d83"],
-      "/services/independent-health-safety-audits": ["2026-10-31", "91aae57f4fad6443"],
+      "/services/fire-safety": ["2026-12-16", "f6293928f9947f02"],
+      // Date moved 2026-12-16: new title, description, credentials, engagement steps, FAQs and links.
+      "/services/fire-safety-consultancy": ["2026-12-16", "dbfc4de4d43d6203"],
+      "/services/fire-engineering": ["2026-12-16", "3a053c7d776d2c01"],
+      "/services/health-safety": ["2026-12-16", "96dbb7172462b9cf"],
+      "/services/construction-health-safety": ["2026-12-12", "a6194b3b24b96c63"],
+      "/services/independent-health-safety-audits": ["2026-10-31", "0fdcea2eea9ef492"],
       // Date moved 2026-11-01: the warehousing and construction cards gained
       // images in place of plain teal bands. Two new pictures on the page is
       // something a reader notices, which is the test for moving a date.
-      "/services/manufacturing-industrial-safety": ["2026-11-01", "e815e901d6ed864b"],
-      "/services/health-safety-training": ["2026-12-12", "d4d945de188cd11e"],
-      "/services/compliance-support": ["2026-07-29", "c79a521bd2001ef6"],
+      "/services/manufacturing-industrial-safety": ["2026-11-01", "ad1d86a7fec87633"],
+      "/services/health-safety-training": ["2026-12-12", "6e234c7bbe9e691d"],
+      "/services/compliance-support": ["2026-07-29", "14bf067872e81041"],
       "/sectors": ["2026-12-16", "0529214e4721f2a0"],
       "/sectors/residential-blocks-hmos": ["2026-12-15", "3651fb64549b2f31"],
       "/sectors/offices-commercial-workplaces": ["2026-07-29", "7588b001255d8c8d"],
