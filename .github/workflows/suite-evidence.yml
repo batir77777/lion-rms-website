@@ -1,0 +1,33 @@
+# TEMPORARY evidence run. Throwaway ci/ branches only; never merge to main.
+name: Full suite on real-font Linux (temporary)
+on:
+  push:
+    branches: [ci/home7-2026-12-16]
+permissions:
+  contents: read
+jobs:
+  suite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [a, b]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm audit --omit=dev | tail -5 || true
+      - run: npm run build
+      - name: Hash check (exits 1 on drift)
+        run: npm run sitemap:hashes
+      - name: Full test suite
+        run: |
+          set +e
+          npm test > suite.log 2>&1
+          code=$?
+          grep -E "^# (tests|pass|fail|cancelled|skipped)" suite.log
+          grep -E "^\s*not ok" suite.log | head -20
+          exit $code
