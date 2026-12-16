@@ -6,7 +6,7 @@ import BreadcrumbJsonLd, { type Crumb } from "@/components/BreadcrumbJsonLd";
 import KnowledgeCentreNav from "@/components/KnowledgeCentreNav";
 import { buildCollectionPageSchema, DEFAULT_OG_IMAGE } from "@/lib/content-jsonld";
 import { KNOWLEDGE_PATH } from "@/lib/knowledge-sections";
-import { videoGuides, videoGuidePath, VIDEO_GUIDES_PATH } from "@/lib/videos";
+import { videoGuides, videoGuidePath, videoService, VIDEO_GUIDES_PATH } from "@/lib/videos";
 
 const TITLE = "Video guides: fire and health & safety in plain English";
 const DESCRIPTION =
@@ -61,9 +61,9 @@ export default function VideoGuidesPage() {
 
       <section className="bg-white">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-16">
-          <KnowledgeCentreNav current="" />
+          <KnowledgeCentreNav current={VIDEO_GUIDES_PATH} />
 
-          <ul className="grid gap-6 sm:grid-cols-2">
+          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {videos.map((v) => (
               <li key={v.id}>
                 <Link
@@ -84,6 +84,11 @@ export default function VideoGuidesPage() {
                     </span>
                     <span className="mt-2 text-lg font-bold text-navy-900 group-hover:text-teal-700">{v.title}</span>
                     <span className="mt-2 text-sm leading-relaxed text-slate-600">{v.lead}</span>
+                    {videoService(v) && (
+                      <span className="mt-3 text-xs font-semibold text-slate-500">
+                        Service: {videoService(v)?.title}
+                      </span>
+                    )}
                   </span>
                 </Link>
               </li>

@@ -20,6 +20,9 @@
 // live. It is the date the video was first made available on this site.
 // ---------------------------------------------------------------------------
 
+import { VIDEO_GUIDES_PATH } from "@/lib/knowledge-sections";
+import { SERVICE_CATEGORIES } from "@/lib/site";
+
 export interface QuizQuestion {
   question: string;
   options: readonly string[];
@@ -64,7 +67,7 @@ export const FRA_EXPLAINER: ExplainerVideo = {
   lead: "A 53-second overview of the four steps: prepare, inspect, record and review.",
   pageTitle: "What happens during a fire risk assessment? A 53-second video guide",
   pageDescription:
-    "Watch a 53-second plain-English video guide to a fire risk assessment: preparing, inspecting, recording and reviewing. With subtitles, a transcript and a three-question knowledge check.",
+    "Watch a 53-second plain-English guide to a fire risk assessment: prepare, inspect, record, review. With subtitles, a transcript and a short quiz.",
   description:
     "A 53-second plain-English guide to the steps of a fire risk assessment: preparing, inspecting, recording and reviewing. Illustrative AI-generated footage and AI-generated narration. General information for England and Wales.",
   durationSeconds: 53,
@@ -154,13 +157,12 @@ export function getExplainerVideo(key: string | undefined): ExplainerVideo | und
 // the richer video features only for those. The video also stays embedded on
 // the service page it explains; the same video on both is allowed.
 //
-// This is deliberately NOT a seventh entry in KNOWLEDGE_SECTIONS: the six
-// sections drive the hub counts, the "recently updated" panel, the footer, the
-// section navigation and the search index, and all of those are asserted by
-// tests. Video guides are linked from the hub instead.
+// Video guides are a Knowledge Centre destination (section navigation, footer
+// and search) but not one of the six content sections: see
+// lib/knowledge-sections.ts for why.
 // ---------------------------------------------------------------------------
 
-export const VIDEO_GUIDES_PATH = "/knowledge/videos";
+export { VIDEO_GUIDES_PATH };
 
 /** Every video guide, in editorial order. The id doubles as the URL slug. */
 export function videoGuides(): ExplainerVideo[] {
@@ -174,3 +176,49 @@ export function getVideoGuide(slug: string): ExplainerVideo | undefined {
 export function videoGuidePath(video: ExplainerVideo): string {
   return `${VIDEO_GUIDES_PATH}/${video.id}`;
 }
+
+/** Newest first (by upload date, then registry order), for the hub panel. */
+export function latestVideoGuides(limit: number): ExplainerVideo[] {
+  return videoGuides()
+    .map((video, order) => ({ video, order }))
+    .sort((a, b) => (b.video.uploadDate > a.video.uploadDate ? 1 : b.video.uploadDate < a.video.uploadDate ? -1 : a.order - b.order))
+    .slice(0, limit)
+    .map((x) => x.video);
+}
+
+/**
+ * The service a video explains, found from the category that names it in
+ * `video`. Derived rather than stored, so a video and its service page cannot
+ * disagree about the relationship. Undefined for a video no service names.
+ */
+export function videoService(video: ExplainerVideo): { title: string; href: string } | undefined {
+  const key = Object.keys(EXPLAINER_VIDEOS).find((k) => EXPLAINER_VIDEOS[k] === video);
+  const category = SERVICE_CATEGORIES.find((c) => c.video === key);
+  return category ? { title: category.title, href: `/services/${category.slug}` } : undefined;
+}
+
+// ---------------------------------------------------------------------------
+// ADDING THE NEXT VIDEO (the five further service videos follow this).
+//
+//  1. Put the files in /public/videos, named <short-name>-v1-...: the 720p MP4,
+//     the en-GB VTT and SRT captions, a 960x540 WebP poster, a JPG thumbnail
+//     and a 1200x630 OG image. A revised cut gets -v2, never an overwrite
+//     (the files are served with a one-year immutable cache).
+//  2. Add one ExplainerVideo record above and register it in EXPLAINER_VIDEOS.
+//     The registry key is the value the service category will name.
+//  3. In lib/site.ts set `video: "<registry key>"` on the ONE service category
+//     it explains. Nothing else needs wiring: the service-page embed, the
+//     watch page, the index card, the hub panel, the section navigation, the
+//     video sitemap entry, the VideoObject JSON-LD and the search index are all
+//     generated from the registry.
+//  4. Run the build and `npm test`. tests/video-registry.test.mjs checks every
+//     registered video (assets present, captions valid and inside the running
+//     time, transcript and quiz complete, unique id/title/description, a
+//     service that names it, a built watch page, one sitemap entry).
+//  5. The registry-wide hash changes (page-dates) come from a real-font CI run,
+//     as for any page.
+//
+// Publication: a video goes live only when its PR is merged. Set `uploadDate`
+// to the go-live date in that PR; it feeds the sitemap `publication_date` and
+// the VideoObject.
+// ---------------------------------------------------------------------------
