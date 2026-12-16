@@ -20,13 +20,22 @@ import type { ExplainerVideo } from "@/lib/videos";
 export default function VideoSection({
   video,
   quoteHref,
+  showHeading = true,
+  watchHref,
 }: {
   video: ExplainerVideo;
   quoteHref: string;
+  /* False on the video's own page, where the page hero already carries the title and lead. */
+  showHeading?: boolean;
+  /* Set on the service page: a link to the video's own page in the Knowledge Centre. */
+  watchHref?: string;
 }) {
   const headingId = `${video.id}-heading`;
+  /* Without the section heading above them, the blocks below it are h2s, so no level is skipped. */
+  const Heading = showHeading ? "h3" : "h2";
   return (
-    <div id="video" className="mt-14 scroll-mt-28">
+    <div id="video" className={`${showHeading ? "mt-14" : ""} scroll-mt-28`}>
+      {showHeading && (
       <div className="mb-6 max-w-2xl">
         <p className="mb-2 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-teal-700">
           <span className="h-1.5 w-1.5 rounded-full bg-teal-500" aria-hidden />
@@ -37,6 +46,7 @@ export default function VideoSection({
         </h2>
         <p className="mt-3 text-[17px] leading-relaxed text-slate-700">{video.lead}</p>
       </div>
+      )}
 
       <figure className="max-w-4xl">
         <ExplainerPlayer
@@ -87,17 +97,27 @@ export default function VideoSection({
         </div>
       </details>
 
+      {watchHref && (
+        <p className="mt-4 max-w-4xl text-[16px] text-slate-700">
+          This video also has its own page in the Knowledge Centre.{" "}
+          <Link href={watchHref} className="font-semibold text-teal-800 underline decoration-teal-300 underline-offset-4 hover:decoration-teal-800">
+            Open the video guide
+          </Link>
+        </p>
+      )}
+
       <div className="mt-8 max-w-4xl">
         <KnowledgeCheck
           questions={video.quiz}
           quoteHref={quoteHref}
           quoteLabel={CTA_PRIMARY_LABEL}
           enquiryHref="/contact"
+          headingLevel={showHeading ? 3 : 2}
         />
       </div>
 
       <div className="mt-8 max-w-4xl rounded-[18px] border border-teal-100 bg-teal-50/60 p-5 sm:p-7">
-        <h3 className="text-xl font-bold text-navy-900">Talk to us about your premises</h3>
+        <Heading className="text-xl font-bold text-navy-900">Talk to us about your premises</Heading>
         <p className="mt-1.5 max-w-2xl text-[17px] leading-relaxed text-slate-700">
           Tell us about the building and what you need. Every building is different, so the scope depends on the premises.
         </p>

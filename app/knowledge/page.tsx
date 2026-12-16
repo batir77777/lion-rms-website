@@ -15,6 +15,7 @@ import {
   formatUpdateDate,
 } from "@/lib/knowledge";
 import { buildCollectionPageSchema, DEFAULT_OG_IMAGE } from "@/lib/content-jsonld";
+import { VIDEO_GUIDES_PATH, videoGuides } from "@/lib/videos";
 
 const TITLE = "Knowledge Centre: fire and health & safety reference";
 const DESCRIPTION =
@@ -138,6 +139,26 @@ export default function KnowledgePage() {
               </li>
             ))}
           </ul>
+
+          {/* --- Video guides ------------------------------------------- */}
+          <div className="mt-10 rounded-2xl border border-teal-100 bg-teal-50/60 p-6 sm:p-8">
+            <h2 className="text-xl font-bold text-navy-900">Video guides</h2>
+            <p className="mt-2 max-w-3xl text-base leading-relaxed text-slate-700">
+              Short, subtitled explainers, each with a transcript and a quick knowledge check. Start with{" "}
+              <Link
+                href={`${VIDEO_GUIDES_PATH}/${videoGuides()[0].id}`}
+                className="font-semibold text-teal-800 underline decoration-teal-300 underline-offset-4 hover:decoration-teal-800"
+              >
+                what happens during a fire risk assessment
+              </Link>
+              .
+            </p>
+            <p className="mt-4 text-sm">
+              <Link href={VIDEO_GUIDES_PATH} className="font-semibold text-teal-700 hover:underline">
+                All video guides
+              </Link>
+            </p>
+          </div>
 
           {/* --- Recently updated --------------------------------------- */}
           <h2 className="mt-16 text-2xl font-bold text-navy-900">Recently updated</h2>

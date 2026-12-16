@@ -16,7 +16,7 @@ import { SERVICE_CATEGORIES, SERVICES_IN_DISPLAY_ORDER, SITE, SITE_URL, getCateg
 import { getCaseStudiesForService } from "@/lib/case-studies";
 import { getGuidesForService } from "@/lib/guides";
 import { DEFAULT_OG_IMAGE, buildVideoObjectSchema } from "@/lib/content-jsonld";
-import { getExplainerVideo } from "@/lib/videos";
+import { getExplainerVideo, videoGuidePath } from "@/lib/videos";
 
 export function generateStaticParams() {
   return SERVICE_CATEGORIES.map((c) => ({ slug: c.slug }));
@@ -232,7 +232,7 @@ export default async function ServiceDetailPage({
           )}
 
           {/* Opt-in explainer video, quiz and enquiry options. See components/VideoSection.tsx. */}
-          {video && <VideoSection video={video} quoteHref={cat.ctaHref ?? "/contact"} />}
+          {video && <VideoSection video={video} quoteHref={cat.ctaHref ?? "/contact"} watchHref={videoGuidePath(video)} />}
 
           {/*
            * The "also available" pointer (repositioning PR3) — present only
