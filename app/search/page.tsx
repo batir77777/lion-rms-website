@@ -3,6 +3,7 @@ import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import KnowledgeCentreNav from "@/components/KnowledgeCentreNav";
 import SiteSearch from "@/components/SiteSearch";
+import { videoGuides } from "@/lib/videos";
 import {
   KNOWLEDGE_PATH,
   KNOWLEDGE_SECTIONS,
@@ -67,7 +68,7 @@ export const metadata: Metadata = {
 };
 
 export default function SearchPage() {
-  const total = totalKnowledgeItems();
+  const total = totalKnowledgeItems() + videoGuides().length;
 
   return (
     <>
@@ -81,7 +82,7 @@ export default function SearchPage() {
             Search the Knowledge Centre
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-slate-600">
-            Full text of all {total} pages across the six sections — not just titles. Search for a
+            Full text of all {total} pages across the six sections and the video guides — not just titles. Search for a
             phrase as it would appear in a report and you will find the passage that uses it.
           </p>
 
@@ -103,7 +104,7 @@ export default function SearchPage() {
           </p>
 
           <p className="mt-10 text-sm leading-relaxed text-slate-500">
-            Search covers {KNOWLEDGE_SECTIONS.map((s) => s.label.toLowerCase()).join(", ")}. It
+            Search covers {KNOWLEDGE_SECTIONS.map((s) => s.label.toLowerCase()).join(", ")} and video guides. It
             does not cover service or case study pages, which are reached from the main
             navigation.
           </p>

@@ -53,6 +53,17 @@ const OUT_DIR = process.env.SEARCH_INDEX_OUT_DIR ?? "public/pagefind";
 const KNOWLEDGE_SECTIONS = ["guides", "glossary", "standards", "legislation", "news", "downloads"];
 
 /*
+ * Video guides (/knowledge/videos/<slug>) are also searchable. They sit under
+ * the /knowledge hub, so the allow-list works on a prefix: "knowledge/videos"
+ * is in, the hub itself and everything else under /knowledge is not. The
+ * /knowledge/videos index is an aggregation page, like every other section
+ * landing page, and is excluded for the same reason.
+ */
+const VIDEO_SEGMENT = ["knowledge", "videos"];
+const isVideoGuide = (segments) => VIDEO_SEGMENT.every((part, i) => segments[i] === part);
+const isSearchable = (segments) => KNOWLEDGE_SECTIONS.includes(segments[0]) || isVideoGuide(segments);
+
+/*
  * Aggregation routes: section landing pages (/guides, /news) and the news year
  * archives (/news/2026). These are Knowledge Centre pages, but their text is
  * assembled from the summaries of pages that are themselves indexed, so
@@ -61,7 +72,9 @@ const KNOWLEDGE_SECTIONS = ["guides", "glossary", "standards", "legislation", "n
  * /news — two of the three results being lists quoting the first.
  */
 const isAggregation = (segments) =>
-  segments.length <= 1 || (segments[0] === "news" && /^\d{4}$/.test(segments[1]));
+  isVideoGuide(segments)
+    ? segments.length <= VIDEO_SEGMENT.length
+    : segments.length <= 1 || (segments[0] === "news" && /^\d{4}$/.test(segments[1]));
 
 /*
  * The floor is a tripwire, not a target. It sits well below the real page
@@ -119,7 +132,7 @@ for (const file of htmlFiles) {
     return true;
   };
 
-  if (!segments.length || !KNOWLEDGE_SECTIONS.includes(segments[0])) {
+  if (!segments.length || !isSearchable(segments)) {
     reject("outside the Knowledge Centre");
     continue;
   }
@@ -247,7 +260,7 @@ if (withHtmlSuffix.length) {
 
 const leaked = indexedUrls.filter((url) => {
   const segments = url.replace(/^\/|\/$/g, "").split("/");
-  return !KNOWLEDGE_SECTIONS.includes(segments[0]) || isAggregation(segments);
+  return !isSearchable(segments) || isAggregation(segments);
 });
 if (leaked.length) {
   fail(
@@ -258,7 +271,9 @@ if (leaked.length) {
 
 rmSync(STAGE_DIR, { recursive: true, force: true });
 
-const bySection = KNOWLEDGE_SECTIONS.map((s) => `${s} ${staged.filter((u) => u.startsWith(`/${s}/`)).length}`).join(", ");
+const bySection = [...KNOWLEDGE_SECTIONS, VIDEO_SEGMENT.join("/")]
+  .map((s) => `${s === "knowledge/videos" ? "video guides" : s} ${staged.filter((u) => u.startsWith(`/${s}/`)).length}`)
+  .join(", ");
 console.log(
   `Search index: ${indexed} pages indexed (${bySection}), ` +
     `${excluded.length} excluded, ${indexedUrls.length} fragments written.`

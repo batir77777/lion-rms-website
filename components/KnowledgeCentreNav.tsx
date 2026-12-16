@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { VIDEO_GUIDES_PATH } from "@/lib/knowledge-sections";
 
 // Shared secondary navigation for the Knowledge Centre sections
 // (Phase 5A, PR 5).
@@ -38,6 +39,9 @@ export const KNOWLEDGE_SECTIONS: KnowledgeSection[] = [
   { label: "Legislation", href: "/legislation" },
   { label: "News", href: "/news" },
   { label: "Downloads", href: "/downloads" },
+  // Video guides (16 December 2026): one short pill, so the row still wraps at
+  // the same points as before. The footer renders this same list.
+  { label: "Videos", href: VIDEO_GUIDES_PATH },
 ];
 
 export const SEARCH_HREF = "/search";

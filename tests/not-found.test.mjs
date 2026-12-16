@@ -14,7 +14,7 @@
 // index, which is built from the same .next/server/app directory the 404 is
 // emitted into.
 
-import { expectedSitemapCount, expectedItemCount } from "./helpers/expected-counts.mjs";
+import { expectedSitemapCount, expectedIndexedPages } from "./helpers/expected-counts.mjs";
 import { test, describe, before } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -283,14 +283,14 @@ describe("The 404 stays out of the sitemap and out of search", () => {
     assert.ok(dates.size >= 4, "the registry has collapsed to too few distinct dates");
   });
 
-  test("the index holds exactly one page per published content item", () => {
+  test("the index holds exactly one page per published content item and per video guide", () => {
     // The 404 is emitted into the same directory the index is built from, so
     // this is the number that would move if the allow-list ever stopped
     // filtering it. 52 through PR6; +1 for
     // guides/fire-compartmentation-survey-explained; +1 for PR 7's
     // guides/health-and-safety-risk-assessment-explained.
     const fragments = fs.readdirSync(path.join(repoRoot, "public/pagefind/fragment"));
-    const expectedPages = expectedItemCount();
+    const expectedPages = expectedIndexedPages();
     assert.equal(fragments.length, expectedPages, `expected ${expectedPages} indexed pages, found ${fragments.length}`);
   });
 });

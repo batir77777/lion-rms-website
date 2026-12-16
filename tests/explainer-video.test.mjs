@@ -11,6 +11,8 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { KNOWLEDGE_SECTIONS as NAV_SECTIONS } from "@/components/KnowledgeCentreNav";
+import { KNOWLEDGE_SECTION_META, VIDEO_GUIDES_PATH, sectionLabelForPath } from "@/lib/knowledge-sections";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, "..");
@@ -19,6 +21,7 @@ const videosDir = path.join(repoRoot, "public/videos");
 
 const read = (p) => fs.readFileSync(p, "utf8");
 const pageHtml = (slug) => read(path.join(outDir, "services", `${slug}.html`));
+const htmlAt = (route) => read(path.join(outDir, `${route}.html`));
 
 const jsonLdBlocks = (html) =>
   [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map(
@@ -239,11 +242,30 @@ describe("video guides: the video's own page in the Knowledge Centre", () => {
     assert.ok(pageHtml("fire-safety").includes(target), "service page does not link to it");
   });
 
-  test("the six Knowledge Centre sections, the footer and the search index scope are untouched", () => {
-    const nav = read(path.join(repoRoot, "components/KnowledgeCentreNav.tsx"));
-    assert.doesNotMatch(nav, /videos/i);
+  test("the six content sections are unchanged; video guides join the nav, footer and search as a seventh destination", () => {
     const script = read(path.join(repoRoot, "scripts/build-search-index.mjs"));
     assert.match(script, /const KNOWLEDGE_SECTIONS = \["guides", "glossary", "standards", "legislation", "news", "downloads"\]/);
+    assert.equal(KNOWLEDGE_SECTION_META.length, 6, "video guides must not become a seventh content section");
+    // Section navigation: one extra short pill, after the existing entries.
+    const labels = NAV_SECTIONS.map((n) => n.label);
+    assert.deepEqual(labels, ["Overview", "Guides", "Glossary", "Standards", "Legislation", "News", "Downloads", "Videos"]);
+    assert.equal(NAV_SECTIONS.at(-1).href, VIDEO_GUIDES_PATH);
+    for (const route of ["knowledge", "guides", "glossary", "knowledge/videos", "knowledge/videos/what-happens-during-a-fire-risk-assessment"]) {
+      assert.ok(htmlAt(route).includes(`href="${VIDEO_GUIDES_PATH}"`), `${route} lacks the Videos link in the section nav`);
+    }
+    // Footer: the nested Knowledge Centre list is built from the same array.
+    const home = read(path.join(outDir, "index.html"));
+    const footer = home.slice(home.indexOf("<footer"));
+    assert.ok(footer.includes(`href="${VIDEO_GUIDES_PATH}"`), "the footer does not link to the video guides");
+    // The nav marks the video pages as the current section.
+    const watch = htmlAt("knowledge/videos/what-happens-during-a-fire-risk-assessment");
+    assert.match(watch, new RegExp(`href="${VIDEO_GUIDES_PATH}"[^>]*aria-current="page"|aria-current="page"[^>]*href="${VIDEO_GUIDES_PATH}"`));
+  });
+
+  test("search: the watch page is indexed and labelled; the hub and the video index are not", () => {
+    assert.equal(sectionLabelForPath("/knowledge/videos/what-happens-during-a-fire-risk-assessment/"), "Video guides");
+    assert.equal(sectionLabelForPath("/knowledge"), undefined);
+    assert.equal(sectionLabelForPath("/guides/x"), "Guides");
   });
 });
 

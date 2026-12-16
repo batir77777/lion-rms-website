@@ -15,7 +15,7 @@ import {
   formatUpdateDate,
 } from "@/lib/knowledge";
 import { buildCollectionPageSchema, DEFAULT_OG_IMAGE } from "@/lib/content-jsonld";
-import { VIDEO_GUIDES_PATH, videoGuides } from "@/lib/videos";
+import { VIDEO_GUIDES_PATH, latestVideoGuides, videoGuidePath } from "@/lib/videos";
 
 const TITLE = "Knowledge Centre: fire and health & safety reference";
 const DESCRIPTION =
@@ -93,7 +93,7 @@ export default function KnowledgePage() {
           <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
             <h2 className="text-xl font-bold text-navy-900">Search the Knowledge Centre</h2>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">
-              Full-text search across every page in all six sections. Search as a report would
+              Full-text search across every page in all six sections and the video guides. Search as a report would
               phrase it — &ldquo;flat entrance doors&rdquo;, &ldquo;stay put&rdquo;,
               &ldquo;responsible person&rdquo; — and you will find the passage, not just the title.
             </p>
@@ -144,15 +144,21 @@ export default function KnowledgePage() {
           <div className="mt-10 rounded-2xl border border-teal-100 bg-teal-50/60 p-6 sm:p-8">
             <h2 className="text-xl font-bold text-navy-900">Video guides</h2>
             <p className="mt-2 max-w-3xl text-base leading-relaxed text-slate-700">
-              Short, subtitled explainers, each with a transcript and a quick knowledge check. Start with{" "}
-              <Link
-                href={`${VIDEO_GUIDES_PATH}/${videoGuides()[0].id}`}
-                className="font-semibold text-teal-800 underline decoration-teal-300 underline-offset-4 hover:decoration-teal-800"
-              >
-                what happens during a fire risk assessment
-              </Link>
-              .
+              Short, subtitled explainers, each with a transcript and a quick knowledge check.
             </p>
+            <ul className="mt-4 space-y-2">
+              {latestVideoGuides(3).map((v) => (
+                <li key={v.id}>
+                  <Link
+                    href={videoGuidePath(v)}
+                    className="font-semibold text-teal-800 underline decoration-teal-300 underline-offset-4 hover:decoration-teal-800"
+                  >
+                    {v.title}
+                  </Link>
+                  <span className="text-sm text-slate-600"> · {v.durationSeconds} seconds</span>
+                </li>
+              ))}
+            </ul>
             <p className="mt-4 text-sm">
               <Link href={VIDEO_GUIDES_PATH} className="font-semibold text-teal-700 hover:underline">
                 All video guides

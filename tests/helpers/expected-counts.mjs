@@ -40,3 +40,6 @@ export const expectedSitemapCount = () =>
   COLLECTION_INDEX_PAGES +
   archiveYears().length +
   expectedItemCount();
+
+// Pages the search index holds: the content items plus one watch page per video guide.
+export const expectedIndexedPages = () => expectedItemCount() + videoGuides().length;
