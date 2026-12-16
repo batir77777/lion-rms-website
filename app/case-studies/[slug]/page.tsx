@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import PhotoHero from "@/components/PhotoHero";
+import ServiceHero from "@/components/ServiceHero";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import CaseStudyDetail from "@/components/CaseStudyDetail";
 import { CASE_STUDIES, getCaseStudy } from "@/lib/case-studies";
@@ -84,7 +84,13 @@ export default async function CaseStudyPage({
           { name: study.title },
         ]}
       />
-      <PhotoHero eyebrow={study.sectorLabel} title={study.title} body={study.excerpt} />
+      <ServiceHero
+        eyebrow={study.sectorLabel}
+        title={study.title}
+        body={study.excerpt}
+        crumbs={[{ name: "Home", href: "/" }, { name: "Case Studies", href: "/case-studies" }, { name: study.title }]}
+        showCtas={false}
+      />
       <CaseStudyDetail study={study} />
     </>
   );

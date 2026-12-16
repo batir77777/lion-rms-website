@@ -41,8 +41,9 @@ before(() => {
  * second time inside the RSC flight payload as \"className\":\"…\", so a naive
  * substring count returns exactly double and every card looks unlinked — which
  * is how the first version of this file failed. */
-const CARD_MARKER = "rounded-2xl border border-slate-100 bg-white p-8";
-const CARD_TAG = new RegExp(`<(\\w+)\\b([^>]*\\sclass="[^"]*${CARD_MARKER}[^"]*"[^>]*)>`, "g");
+const CARD_MARKER = "overflow-hidden rounded-[18px] border border-slate-200 bg-white shadow-sm";
+const escapeRe = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const CARD_TAG = new RegExp(`<(\\w+)\\b([^>]*\\sclass="[^"]*${escapeRe(CARD_MARKER)}[^"]*"[^>]*)>`, "g");
 const cardTags = (html) =>
   [...html.matchAll(CARD_TAG)].map((m) => ({ tag: m[1], attrs: m[2] }));
 

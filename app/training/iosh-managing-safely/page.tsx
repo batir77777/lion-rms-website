@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import PhotoHero from "@/components/PhotoHero";
+import ServiceHero from "@/components/ServiceHero";
+import EnquiryBand from "@/components/EnquiryBand";
 import Reveal from "@/components/Reveal";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import FaqAccordion from "@/components/FaqAccordion";
@@ -142,33 +143,27 @@ export default function IoshManagingSafelyPage() {
         ]}
       />
 
-      <PhotoHero
+      <ServiceHero
         eyebrow="IOSH course"
         title="IOSH Managing Safely® Training"
         body={[
           "IOSH Managing Safely® is an IOSH course for managers, supervisors and team leaders who need to understand their health and safety responsibilities, in any sector and any size of organisation.",
           "Lion Risk Management Solutions Ltd delivers the course as live tutor-led online training for organisations across the UK. Classroom and in-house corporate training is focused on London and the Home Counties, with other UK locations by individual arrangement.",
         ]}
-      >
-        <div className="flex flex-wrap gap-4">
-          <Link
-            href={ENQUIRY_HREF}
-            className="inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-base font-semibold text-white shadow-lg transition hover:opacity-90"
-            style={{ background: "linear-gradient(135deg,#0c1f3f,#0ea5a0)" }}
-          >
-            Enquire about IOSH Managing Safely® &rarr;
-          </Link>
-          <a
-            href={SITE.phoneHref}
-            className="inline-flex items-center rounded-full border border-slate-200 bg-white px-7 py-3.5 text-base font-semibold text-slate-700 transition hover:border-teal-200 hover:text-teal-700"
-          >
-            Call {SITE.phone}
-          </a>
-        </div>
-      </PhotoHero>
+        image="/img/home/managing-safely-training.jpg"
+        imageAlt="Delegates in a bright meeting room during a presentation"
+        position="50% 40%"
+        crumbs={[
+          { name: "Home", href: "/" },
+          { name: "Training", href: TRAINING_PATH },
+          { name: COURSE.title },
+        ]}
+        primaryHref={ENQUIRY_HREF}
+        primaryLabel="Enquire about IOSH Managing Safely®"
+      />
 
-      <section className="bg-white pb-20">
-        <div className="mx-auto max-w-5xl space-y-16 px-4 sm:px-6">
+      <section className="bg-white py-14 lg:py-20">
+        <div className="mx-auto max-w-7xl space-y-16 px-5 sm:px-6">
           {/* Overview */}
           <div id="overview" className="scroll-mt-28">
             <div className="mb-6 max-w-2xl">
@@ -176,9 +171,9 @@ export default function IoshManagingSafelyPage() {
                 <span className="h-1.5 w-1.5 rounded-full bg-teal-500" aria-hidden />
                 Overview
               </p>
-              <h2 className="text-2xl font-extrabold text-navy-900">About the course</h2>
+              <h2 className="text-2xl font-extrabold text-navy-900 sm:text-3xl">About the course</h2>
             </div>
-            <div className="max-w-3xl space-y-4 text-base leading-relaxed text-slate-600">
+            <div className="max-w-3xl space-y-4 text-[17px] leading-relaxed text-slate-700">
               <p>
                 Managing Safely® is IOSH&apos;s course for people who run teams. It gives managers,
                 supervisors and team leaders a working understanding of the health and safety
@@ -199,17 +194,17 @@ export default function IoshManagingSafelyPage() {
                 <span className="h-1.5 w-1.5 rounded-full bg-teal-500" aria-hidden />
                 Audience
               </p>
-              <h2 className="text-2xl font-extrabold text-navy-900">Who it is for</h2>
-              <p className="mt-3 text-base leading-relaxed text-slate-500">
+              <h2 className="text-2xl font-extrabold text-navy-900 sm:text-3xl">Who it is for</h2>
+              <p className="mt-3 text-[17px] leading-relaxed text-slate-700">
                 IOSH designed Managing Safely® for line managers, team leaders and supervisors.
               </p>
             </div>
             <div className="grid gap-6 sm:grid-cols-3">
               {AUDIENCE.map((a, i) => (
                 <Reveal key={a.name} delay={i * 50}>
-                  <div className="h-full rounded-2xl border border-slate-100 bg-white p-7 shadow-sm transition hover:border-teal-100 hover:shadow-md">
-                    <h3 className="mb-2 text-lg font-bold text-navy-900">{a.name}</h3>
-                    <p className="text-base leading-relaxed text-slate-500">{a.desc}</p>
+                  <div className="h-full rounded-[18px] border border-slate-200 bg-white p-5 shadow-sm sm:p-7 transition hover:border-teal-200 hover:shadow-md">
+                    <h3 className="mb-2 text-xl leading-snug font-bold text-navy-900">{a.name}</h3>
+                    <p className="text-[17px] leading-relaxed text-slate-700">{a.desc}</p>
                   </div>
                 </Reveal>
               ))}
@@ -223,8 +218,8 @@ export default function IoshManagingSafelyPage() {
                 <span className="h-1.5 w-1.5 rounded-full bg-teal-500" aria-hidden />
                 Objectives
               </p>
-              <h2 className="text-2xl font-extrabold text-navy-900">Course objectives and learning outcomes</h2>
-              <p className="mt-3 text-base leading-relaxed text-slate-500">
+              <h2 className="text-2xl font-extrabold text-navy-900 sm:text-3xl">Course objectives and learning outcomes</h2>
+              <p className="mt-3 text-[17px] leading-relaxed text-slate-700">
                 IOSH builds Managing Safely® around six areas. Delegates leave able to approach each of
                 them as part of managing their own team.
               </p>
@@ -233,9 +228,9 @@ export default function IoshManagingSafelyPage() {
               {AREAS.map((a, i) => (
                 <li key={a.name}>
                   <Reveal delay={i * 50}>
-                    <div className="h-full rounded-2xl border border-slate-100 bg-white p-7 shadow-sm transition hover:border-teal-100 hover:shadow-md">
-                      <h3 className="mb-2 text-lg font-bold text-navy-900">{a.name}</h3>
-                      <p className="text-base leading-relaxed text-slate-500">{a.desc}</p>
+                    <div className="h-full rounded-[18px] border border-slate-200 bg-white p-5 shadow-sm sm:p-7 transition hover:border-teal-200 hover:shadow-md">
+                      <h3 className="mb-2 text-xl leading-snug font-bold text-navy-900">{a.name}</h3>
+                      <p className="text-[17px] leading-relaxed text-slate-700">{a.desc}</p>
                     </div>
                   </Reveal>
                 </li>
@@ -250,8 +245,8 @@ export default function IoshManagingSafelyPage() {
                 <span className="h-1.5 w-1.5 rounded-full bg-teal-500" aria-hidden />
                 Content and assessment
               </p>
-              <h2 className="text-2xl font-extrabold text-navy-900">Course content and assessment requirements</h2>
-              <p className="mt-3 text-base leading-relaxed text-slate-500">
+              <h2 className="text-2xl font-extrabold text-navy-900 sm:text-3xl">Course content and assessment requirements</h2>
+              <p className="mt-3 text-[17px] leading-relaxed text-slate-700">
                 The content, assessment and certificate requirements are set by IOSH, not by us.
               </p>
             </div>
@@ -275,9 +270,9 @@ export default function IoshManagingSafelyPage() {
                 },
               ].map((item, i) => (
                 <Reveal key={item.name} delay={i * 50}>
-                  <div className="h-full rounded-2xl border border-slate-100 bg-white p-7 shadow-sm transition hover:border-teal-100 hover:shadow-md">
-                    <h3 className="mb-2 text-lg font-bold text-navy-900">{item.name}</h3>
-                    <p className="text-base leading-relaxed text-slate-500">{item.desc}</p>
+                  <div className="h-full rounded-[18px] border border-slate-200 bg-white p-5 shadow-sm sm:p-7 transition hover:border-teal-200 hover:shadow-md">
+                    <h3 className="mb-2 text-xl leading-snug font-bold text-navy-900">{item.name}</h3>
+                    <p className="text-[17px] leading-relaxed text-slate-700">{item.desc}</p>
                   </div>
                 </Reveal>
               ))}
@@ -291,9 +286,9 @@ export default function IoshManagingSafelyPage() {
                 <span className="h-1.5 w-1.5 rounded-full bg-teal-500" aria-hidden />
                 Organisations
               </p>
-              <h2 className="text-2xl font-extrabold text-navy-900">In-house, corporate and group training</h2>
+              <h2 className="text-2xl font-extrabold text-navy-900 sm:text-3xl">In-house, corporate and group training</h2>
             </div>
-            <div className="max-w-3xl space-y-4 text-base leading-relaxed text-slate-600">
+            <div className="max-w-3xl space-y-4 text-[17px] leading-relaxed text-slate-700">
               <p>
                 If you need to train several managers, supervisors or team leaders, we can discuss an
                 in-house or group course for your organisation, including organisations with more than
@@ -323,7 +318,7 @@ export default function IoshManagingSafelyPage() {
                 <span className="h-1.5 w-1.5 rounded-full bg-teal-500" aria-hidden />
                 Questions
               </p>
-              <h2 className="text-2xl font-extrabold text-navy-900">Common questions</h2>
+              <h2 className="text-2xl font-extrabold text-navy-900 sm:text-3xl">Common questions</h2>
             </div>
             <div className="max-w-3xl">
               <FaqAccordion items={FAQS} />
@@ -354,41 +349,16 @@ export default function IoshManagingSafelyPage() {
               ))}
             </div>
           </div>
-
-          {/* Enquiry CTA */}
-          <Reveal>
-            <div
-              className="rounded-2xl border p-10 text-center"
-              style={{
-                background: "linear-gradient(135deg,#060e1f 0%,#0c1f3f 50%,#082218 100%)",
-                borderColor: "rgba(14,165,160,0.2)",
-              }}
-            >
-              <p className="mb-3 text-xs font-bold uppercase tracking-[0.16em] text-teal-400">Enquiries</p>
-              <h2 className="mb-4 text-2xl font-extrabold text-white">Enquire about IOSH Managing Safely®</h2>
-              <p className="mx-auto mb-7 max-w-xl text-base leading-relaxed text-slate-300">
-                Tell us who needs the course and where they work, and we will come back to you with
-                the options, availability and pricing for your group.
-              </p>
-              <div className="flex flex-wrap justify-center gap-4">
-                <Link
-                  href={ENQUIRY_HREF}
-                  className="inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-base font-semibold text-white shadow-lg transition hover:opacity-90"
-                  style={{ background: "linear-gradient(135deg,#0c1f3f,#0ea5a0)" }}
-                >
-                  Enquire now &rarr;
-                </Link>
-                <a
-                  href={SITE.phoneHref}
-                  className="inline-flex items-center rounded-full border border-white/20 bg-white/10 px-7 py-3.5 text-base font-semibold text-white transition hover:bg-white/15"
-                >
-                  Call {SITE.phone}
-                </a>
-              </div>
-            </div>
-          </Reveal>
         </div>
       </section>
+
+      <EnquiryBand
+        id="enquiry"
+        heading="Enquire about IOSH Managing Safely®"
+        body="Tell us who needs the course and where they work, and we will come back to you with the options, availability and pricing for your group."
+        href={ENQUIRY_HREF}
+        label="Enquire now"
+      />
     </>
   );
 }

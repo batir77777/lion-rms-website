@@ -2,14 +2,16 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import PhotoHero from "@/components/PhotoHero";
+import ServiceHero from "@/components/ServiceHero";
+import EnquiryBand from "@/components/EnquiryBand";
+import ProcessSteps from "@/components/ProcessSteps";
 import Reveal from "@/components/Reveal";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import ServiceCheckCTA from "@/components/ServiceCheckCTA";
 import RelatedContent from "@/components/RelatedContent";
 import RiskCards from "@/components/RiskCards";
 import CredentialsStrip from "@/components/CredentialsStrip";
-import { SERVICE_CATEGORIES, SERVICES_IN_DISPLAY_ORDER, SITE, SITE_URL, getCategory, COVERAGE_COUNTIES, CTA_PRIMARY_LABEL, CTA_SECONDARY_LABEL, CTA_SECONDARY_HREF } from "@/lib/site";
+import { SERVICE_CATEGORIES, SERVICES_IN_DISPLAY_ORDER, SITE, SITE_URL, getCategory, COVERAGE_COUNTIES } from "@/lib/site";
 import { getCaseStudiesForService } from "@/lib/case-studies";
 import { getGuidesForService } from "@/lib/guides";
 import { DEFAULT_OG_IMAGE } from "@/lib/content-jsonld";
@@ -89,12 +91,20 @@ export default async function ServiceDetailPage({
           { name: cat.title },
         ]}
       />
-      <PhotoHero
+      <ServiceHero
         eyebrow={cat.eyebrow}
         title={cat.title}
         body={cat.intro}
         image={cat.heroImage}
         imageAlt={cat.heroImageAlt}
+        position={cat.heroPosition}
+        variant={cat.heroVariant}
+        crumbs={[
+          { name: "Home", href: "/" },
+          { name: "Services", href: "/services" },
+          { name: cat.title },
+        ]}
+        primaryHref={cat.ctaHref ?? "/contact"}
       />
 
       {cat.showCredentials && <CredentialsStrip />}
@@ -113,8 +123,8 @@ export default async function ServiceDetailPage({
           intro={cat.cardsIntro}
         />
       )}
-      <section className="bg-white py-20">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6">
+      <section className="bg-white py-14 lg:py-20">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6">
 
           {/*
            * Two render paths. Most categories carry a flat `items` list and
@@ -137,25 +147,28 @@ export default async function ServiceDetailPage({
                       <span className="h-1.5 w-1.5 rounded-full bg-teal-500" aria-hidden />
                       {section.eyebrow}
                     </p>
-                    <h2 className="text-2xl font-extrabold text-navy-900">{section.title}</h2>
-                    <p className="mt-3 text-base leading-relaxed text-slate-500">{section.intro}</p>
+                    <h2 className="text-2xl font-extrabold text-navy-900 sm:text-3xl">{section.title}</h2>
+                    <p className="mt-3 text-[17px] leading-relaxed text-slate-700">{section.intro}</p>
                   </div>
-                  <div className={section.featured ? "grid gap-6" : "grid gap-6 sm:grid-cols-2"}>
+                  <div className={section.featured ? "grid gap-6" : section.threeUp ? "grid gap-6 sm:grid-cols-2 lg:grid-cols-3" : "grid gap-6 sm:grid-cols-2"}>
                     {section.items.map((item, i) => (
                       <Reveal key={item.name} delay={i * 50}>
                         <div
-                          className={`h-full rounded-2xl border border-slate-100 bg-white shadow-sm transition hover:shadow-md hover:border-teal-100 ${
-                            section.featured ? "p-8" : "p-7"
+                          className={`h-full rounded-[18px] border border-slate-200 bg-white shadow-sm transition hover:shadow-md hover:border-teal-200 ${
+                            section.featured ? "p-6 sm:p-8" : "p-5 sm:p-7"
                           }`}
                         >
-                          <h3 className={section.featured ? "mb-2 text-xl font-bold text-navy-900" : "mb-2 text-lg font-bold text-navy-900"}>
+                          <h3 className={section.featured ? "mb-2 text-xl font-bold text-navy-900" : "mb-2 text-xl font-bold leading-snug text-navy-900"}>
                             {item.name}
                           </h3>
-                          <p className="text-base leading-relaxed text-slate-500">{item.desc}</p>
+                          <p className="text-[17px] leading-relaxed text-slate-700">{item.desc}</p>
                         </div>
                       </Reveal>
                     ))}
                   </div>
+                  {section.note && (
+                    <p className="mt-6 max-w-3xl text-[17px] leading-relaxed text-slate-700">{section.note}</p>
+                  )}
                 </div>
               ))}
             </div>
@@ -183,10 +196,10 @@ export default async function ServiceDetailPage({
                   */}
                   <div
                     {...(item.id ? { id: item.id } : {})}
-                    className={`h-full rounded-2xl border border-slate-100 bg-white p-7 shadow-sm transition hover:shadow-md hover:border-teal-100${item.id ? " scroll-mt-28" : ""}`}
+                    className={`h-full rounded-[18px] border border-slate-200 bg-white p-5 shadow-sm sm:p-7 transition hover:shadow-md hover:border-teal-200${item.id ? " scroll-mt-28" : ""}`}
                   >
-                    <h2 className="mb-2 text-lg font-bold text-navy-900">{item.name}</h2>
-                    <p className="text-base leading-relaxed text-slate-500">{item.desc}</p>
+                    <h2 className="mb-2 text-xl font-bold leading-snug text-navy-900">{item.name}</h2>
+                    <p className="text-[17px] leading-relaxed text-slate-700">{item.desc}</p>
                   </div>
                 </Reveal>
               ))}
@@ -348,45 +361,17 @@ export default async function ServiceDetailPage({
             <ServiceCheckCTA />
           </div>
 
-          {/* Consultation CTA */}
-          <Reveal>
-            <div
-              className="mt-10 rounded-2xl border p-10 text-center"
-              style={{
-                background: "linear-gradient(135deg,#060e1f 0%,#0c1f3f 50%,#082218 100%)",
-                borderColor: "rgba(14,165,160,0.2)",
-              }}
-            >
-              <p className="mb-3 text-xs font-bold uppercase tracking-[0.16em] text-teal-400">
-                Ongoing Compliance Support
-              </p>
-              <h2 className="mb-4 text-2xl font-extrabold text-white">
-                Discuss your {cat.eyebrow.toLowerCase()} requirements
-              </h2>
-              <p className="mx-auto mb-7 max-w-xl text-base text-slate-400 leading-relaxed">
-                Tell us about your premises or project and we&apos;ll recommend a
-                proportionate, compliant way forward — backed by expert consultancy and
-                ongoing compliance support.
-              </p>
-              <div className="flex flex-wrap justify-center gap-4">
-                <Link
-                  href={cat.ctaHref ?? "/contact"}
-                  className="inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-base font-semibold text-white shadow-lg transition hover:opacity-90"
-                  style={{ background: "linear-gradient(135deg,#0c1f3f,#0ea5a0)" }}
-                >
-                  {CTA_PRIMARY_LABEL} &rarr;
-                </Link>
-                <Link
-                  href={CTA_SECONDARY_HREF}
-                  className="inline-flex items-center rounded-full border border-white/20 bg-white/10 px-7 py-3.5 text-base font-semibold text-white transition hover:bg-white/15"
-                >
-                  {CTA_SECONDARY_LABEL}
-                </Link>
-              </div>
-            </div>
-          </Reveal>
         </div>
       </section>
+
+      {cat.showProcess && <ProcessSteps />}
+
+      <EnquiryBand
+        id="enquiry"
+        heading={`Discuss your ${cat.eyebrow.toLowerCase()} requirements`}
+        body="Tell us about your premises or project and we will recommend a proportionate, compliant way forward."
+        href={cat.ctaHref ?? "/contact"}
+      />
     </>
   );
 }

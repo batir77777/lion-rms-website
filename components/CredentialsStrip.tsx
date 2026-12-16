@@ -15,17 +15,17 @@ import { ASSESSOR, MEMBERSHIPS, QUALIFICATIONS } from "@/lib/site";
  */
 export default function CredentialsStrip() {
   return (
-    <section aria-label="Professional credentials" className="border-y border-slate-100 bg-slate-50">
-      <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6">
-        <p className="mb-3 text-xs font-bold uppercase tracking-widest text-slate-500">
+    <section aria-label="Professional credentials" className="bg-slate-100">
+      <div className="mx-auto max-w-7xl px-5 py-4 sm:px-6 sm:py-6">
+        <p className="mb-3 text-sm font-bold uppercase tracking-[0.12em] text-slate-700">
           Led by {ASSESSOR.name}
         </p>
-        <ul className="flex flex-wrap gap-2">
+        <ul className="flex flex-wrap gap-1.5 sm:gap-2">
           {MEMBERSHIPS.map((m) => (
             <li
               key={m.abbr}
               title={m.fullName}
-              className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-bold text-navy-700 shadow-sm"
+              className="rounded-full border border-slate-300 bg-white px-3 py-1 text-sm font-semibold text-navy-900 sm:px-3.5 sm:py-1.5"
             >
               {m.abbr} &mdash; {m.grade}
             </li>
@@ -33,7 +33,7 @@ export default function CredentialsStrip() {
           {QUALIFICATIONS.map((q) => (
             <li
               key={q.name}
-              className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-bold text-navy-700 shadow-sm"
+              className="rounded-full border border-slate-300 bg-white px-3 py-1 text-sm font-semibold text-navy-900 sm:px-3.5 sm:py-1.5"
             >
               {q.name}
             </li>

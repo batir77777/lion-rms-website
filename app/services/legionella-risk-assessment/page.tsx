@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import PhotoHero from "@/components/PhotoHero";
+import ServiceHero from "@/components/ServiceHero";
+import EnquiryBand from "@/components/EnquiryBand";
+import AtAGlance from "@/components/AtAGlance";
 import Reveal from "@/components/Reveal";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import FaqAccordion from "@/components/FaqAccordion";
-import { SITE, SITE_URL, COVERAGE_COUNTIES } from "@/lib/site";
+import { SITE, SITE_URL, COVERAGE_COUNTIES, COVERAGE_LINE } from "@/lib/site";
 import { DEFAULT_OG_IMAGE, buildFaqPageSchema } from "@/lib/content-jsonld";
 
 /*
@@ -183,33 +185,27 @@ export default function LegionellaRiskAssessmentPage() {
         ]}
       />
 
-      <PhotoHero
+      <ServiceHero
         eyebrow="Health & Safety"
         title="Legionella Risk Assessment"
         body={[
           "Legionella risk assessments of domestic hot and cold water systems in residential, commercial and workplace premises, in London and the Home Counties.",
           "We assess and advise; we do not carry out sampling or remedial work.",
         ]}
-      >
-        <div className="flex flex-wrap gap-4">
-          <Link
-            href={ENQUIRY_HREF}
-            className="inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-base font-semibold text-white shadow-lg transition hover:opacity-90"
-            style={{ background: "linear-gradient(135deg,#0c1f3f,#0ea5a0)" }}
-          >
-            Request a Legionella risk assessment &rarr;
-          </Link>
-          <a
-            href={SITE.phoneHref}
-            className="inline-flex items-center rounded-full border border-slate-200 bg-white px-7 py-3.5 text-base font-semibold text-slate-700 transition hover:border-teal-200 hover:text-teal-700"
-          >
-            Call {SITE.phone}
-          </a>
-        </div>
-      </PhotoHero>
+        image="/img/services/hero-legionella.jpg"
+        imageAlt="Dimly lit building plant room with pipework, valves and a large boiler"
+        position="55% 40%"
+        crumbs={[
+          { name: "Home", href: "/" },
+          { name: "Services", href: "/services" },
+          { name: TITLE },
+        ]}
+        primaryHref={ENQUIRY_HREF}
+        primaryLabel="Request a Legionella risk assessment"
+      />
 
-      <section className="bg-white pb-20">
-        <div className="mx-auto max-w-5xl space-y-16 px-4 sm:px-6">
+      <section className="bg-white py-14 lg:py-20">
+        <div className="mx-auto max-w-7xl space-y-16 px-5 sm:px-6">
           {/* What it is */}
           <div id="overview" className="scroll-mt-28">
             <div className="mb-6 max-w-2xl">
@@ -217,9 +213,10 @@ export default function LegionellaRiskAssessmentPage() {
                 <span className="h-1.5 w-1.5 rounded-full bg-teal-500" aria-hidden />
                 Overview
               </p>
-              <h2 className="text-2xl font-extrabold text-navy-900">What a Legionella risk assessment is</h2>
+              <h2 className="text-2xl font-extrabold text-navy-900 sm:text-3xl">What a Legionella risk assessment is</h2>
             </div>
-            <div className="max-w-3xl space-y-4 text-base leading-relaxed text-slate-600">
+            <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_360px]">
+            <div className="max-w-3xl space-y-4 text-[17px] leading-relaxed text-slate-700">
               <p>
                 Legionnaires&apos; disease is a potentially fatal form of pneumonia caused by breathing in
                 small droplets of water that contain legionella bacteria. HSE explains that man-made hot
@@ -232,6 +229,17 @@ export default function LegionellaRiskAssessmentPage() {
                 reliable approach: keep hot water hot, keep cold water cold and keep it moving.
               </p>
             </div>
+            <AtAGlance
+              href={ENQUIRY_HREF}
+              label="Request a Legionella risk assessment"
+              rows={[
+                { label: "Systems covered", value: "Domestic hot and cold water systems in residential, commercial and workplace premises" },
+                { label: "Guidance", value: "HSE Approved Code of Practice L8 and HSG274 Part 2" },
+                { label: "Service", value: "Risk assessment and written advice only" },
+                { label: "Area covered", value: COVERAGE_LINE },
+              ]}
+            />
+            </div>
           </div>
 
           {/* Who */}
@@ -241,17 +249,17 @@ export default function LegionellaRiskAssessmentPage() {
                 <span className="h-1.5 w-1.5 rounded-full bg-teal-500" aria-hidden />
                 Who it is for
               </p>
-              <h2 className="text-2xl font-extrabold text-navy-900">Who needs a Legionella risk assessment</h2>
-              <p className="mt-3 text-base leading-relaxed text-slate-500">
+              <h2 className="text-2xl font-extrabold text-navy-900 sm:text-3xl">Who needs a Legionella risk assessment</h2>
+              <p className="mt-3 text-[17px] leading-relaxed text-slate-700">
                 The duty sits with whoever is responsible for the premises and its water system.
               </p>
             </div>
             <div className="grid gap-6 sm:grid-cols-3">
               {WHO.map((w, i) => (
                 <Reveal key={w.name} delay={i * 50}>
-                  <div className="h-full rounded-2xl border border-slate-100 bg-white p-7 shadow-sm transition hover:border-teal-100 hover:shadow-md">
-                    <h3 className="mb-2 text-lg font-bold text-navy-900">{w.name}</h3>
-                    <p className="text-base leading-relaxed text-slate-500">{w.desc}</p>
+                  <div className="h-full rounded-[18px] border border-slate-200 bg-white p-5 shadow-sm sm:p-7 transition hover:border-teal-200 hover:shadow-md">
+                    <h3 className="mb-2 text-xl font-bold leading-snug text-navy-900">{w.name}</h3>
+                    <p className="text-[17px] leading-relaxed text-slate-700">{w.desc}</p>
                   </div>
                 </Reveal>
               ))}
@@ -265,17 +273,17 @@ export default function LegionellaRiskAssessmentPage() {
                 <span className="h-1.5 w-1.5 rounded-full bg-teal-500" aria-hidden />
                 Scope
               </p>
-              <h2 className="text-2xl font-extrabold text-navy-900">What we assess</h2>
-              <p className="mt-3 text-base leading-relaxed text-slate-500">
+              <h2 className="text-2xl font-extrabold text-navy-900 sm:text-3xl">What we assess</h2>
+              <p className="mt-3 text-[17px] leading-relaxed text-slate-700">
                 Domestic hot and cold water systems in residential, commercial and workplace premises.
               </p>
             </div>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {ASSESS.map((a, i) => (
                 <Reveal key={a.name} delay={i * 50}>
-                  <div className="h-full rounded-2xl border border-slate-100 bg-white p-7 shadow-sm transition hover:border-teal-100 hover:shadow-md">
-                    <h3 className="mb-2 text-lg font-bold text-navy-900">{a.name}</h3>
-                    <p className="text-base leading-relaxed text-slate-500">{a.desc}</p>
+                  <div className="h-full rounded-[18px] border border-slate-200 bg-white p-5 shadow-sm sm:p-7 transition hover:border-teal-200 hover:shadow-md">
+                    <h3 className="mb-2 text-xl font-bold leading-snug text-navy-900">{a.name}</h3>
+                    <p className="text-[17px] leading-relaxed text-slate-700">{a.desc}</p>
                   </div>
                 </Reveal>
               ))}
@@ -289,14 +297,14 @@ export default function LegionellaRiskAssessmentPage() {
                 <span className="h-1.5 w-1.5 rounded-full bg-teal-500" aria-hidden />
                 Outcome
               </p>
-              <h2 className="text-2xl font-extrabold text-navy-900">What you receive</h2>
+              <h2 className="text-2xl font-extrabold text-navy-900 sm:text-3xl">What you receive</h2>
             </div>
             <div className="grid gap-6 sm:grid-cols-3">
               {DELIVERABLE.map((d, i) => (
                 <Reveal key={d.name} delay={i * 50}>
-                  <div className="h-full rounded-2xl border border-slate-100 bg-white p-7 shadow-sm transition hover:border-teal-100 hover:shadow-md">
-                    <h3 className="mb-2 text-lg font-bold text-navy-900">{d.name}</h3>
-                    <p className="text-base leading-relaxed text-slate-500">{d.desc}</p>
+                  <div className="h-full rounded-[18px] border border-slate-200 bg-white p-5 shadow-sm sm:p-7 transition hover:border-teal-200 hover:shadow-md">
+                    <h3 className="mb-2 text-xl font-bold leading-snug text-navy-900">{d.name}</h3>
+                    <p className="text-[17px] leading-relaxed text-slate-700">{d.desc}</p>
                   </div>
                 </Reveal>
               ))}
@@ -310,9 +318,9 @@ export default function LegionellaRiskAssessmentPage() {
                 <span className="h-1.5 w-1.5 rounded-full bg-teal-500" aria-hidden />
                 Guidance and limits
               </p>
-              <h2 className="text-2xl font-extrabold text-navy-900">The guidance we work to, and what we do not do</h2>
+              <h2 className="text-2xl font-extrabold text-navy-900 sm:text-3xl">The guidance we work to, and what we do not do</h2>
             </div>
-            <div className="max-w-3xl space-y-4 text-base leading-relaxed text-slate-600">
+            <div className="max-w-3xl space-y-4 text-[17px] leading-relaxed text-slate-700">
               <p>
                 We assess against the HSE Approved Code of Practice <strong>L8</strong>,{" "}
                 <em>Legionnaires&apos; disease: The control of legionella bacteria in water systems</em>,
@@ -342,7 +350,7 @@ export default function LegionellaRiskAssessmentPage() {
                 <span className="h-1.5 w-1.5 rounded-full bg-teal-500" aria-hidden />
                 Questions
               </p>
-              <h2 className="text-2xl font-extrabold text-navy-900">Common questions</h2>
+              <h2 className="text-2xl font-extrabold text-navy-900 sm:text-3xl">Common questions</h2>
             </div>
             <div className="max-w-3xl">
               <FaqAccordion items={FAQS} />
@@ -365,25 +373,16 @@ export default function LegionellaRiskAssessmentPage() {
               ))}
             </ul>
           </div>
-
-          {/* CTA */}
-          <div className="rounded-2xl bg-navy-900 p-8 sm:p-10">
-            <h2 className="text-2xl font-extrabold text-white">Ask about a Legionella risk assessment</h2>
-            <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-300">
-              Tell us about the property or premises and its water system and we will confirm what the
-              assessment involves. Prices are provided on enquiry.
-            </p>
-            <div className="mt-6">
-              <Link
-                href={ENQUIRY_HREF}
-                className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-base font-semibold text-navy-900 transition hover:opacity-90"
-              >
-                Request a Legionella risk assessment &rarr;
-              </Link>
-            </div>
-          </div>
         </div>
       </section>
+
+      <EnquiryBand
+        id="enquiry"
+        heading="Ask about a Legionella risk assessment"
+        body="Tell us about the property or premises and its water system and we will confirm what the assessment involves. Prices are provided on enquiry."
+        href={ENQUIRY_HREF}
+        label="Request a Legionella risk assessment"
+      />
     </>
   );
 }

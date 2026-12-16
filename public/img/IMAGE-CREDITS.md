@@ -203,3 +203,32 @@ Unsplash Licence, as above. Sourced and inspected 16 December 2026 for the homep
 | `home/construction-safety.jpg` | Concrete building frame against sky | Mathias Reding | [unsplash.com/photos/…H-QInvJtKzw](https://unsplash.com/photos/H-QInvJtKzw) | Concrete frame of a building under construction against a cloudy sky |
 | `home/legionella.jpg` | Chrome tap above a white basin | Sasikan Ulevik | [unsplash.com/photos/…8jQC5RHWuSE](https://unsplash.com/photos/8jQC5RHWuSE) | Chrome tap above a clean white basin |
 | `home/managing-safely-training.jpg` | Delegates around a meeting table | Christina @ wocintechchat.com | [unsplash.com/photos/…Q80LYxv_Tbs](https://unsplash.com/photos/Q80LYxv_Tbs) | Delegates in a bright meeting room during a presentation |
+
+### Service page hero photographs (added 16 December 2026)
+
+All "Free Photo" licence Unsplash images under the Unsplash Licence
+(https://unsplash.com/license), downloaded 16 December 2026 and checked on the
+Unsplash page as free (not Unsplash+). Resized to 1920px wide at about 80% JPEG
+quality. They show generic subjects only: none depicts a Lion RMS project or a
+client's premises, and none may be captioned as one.
+
+| File | Subject | Photographer | Source | Alt text |
+|---|---|---|---|---|
+| `services/hero-fire-risk-assessments.jpg` | Closed fire exit door under an Exit sign and pictogram | Michael Jasmund | [unsplash.com/photos/t-WxNy6CMyU](https://unsplash.com/photos/t-WxNy6CMyU) | Closed fire exit door beneath an illuminated Exit sign and running-man pictogram on a white wall |
+| `services/hero-fire-engineering.jpg` | Steel building frame in low evening sun | "D R" (@dkphotos22) | [unsplash.com/photos/dSRhwPe6v9c](https://unsplash.com/photos/dSRhwPe6v9c) | Steel building frame lit by low evening sun |
+| `services/hero-health-safety.jpg` | Site worker in hard hat and hi-vis jacket | Ana Lucia Videira | [unsplash.com/photos/JjG6_-Fhkd4](https://unsplash.com/photos/JjG6_-Fhkd4) | Site worker in a hard hat and high-visibility jacket reviewing work on a construction site |
+| `services/hero-legionella.jpg` | Building plant room with pipework and boiler | Dave Meckler | [unsplash.com/photos/gJSzKV4zLGA](https://unsplash.com/photos/gJSzKV4zLGA) | Dimly lit building plant room with pipework, valves and a large boiler |
+
+## Sector photographs (added 16 December 2026)
+
+All five are from Unsplash, downloaded as "Free Photo" items under the Unsplash Licence (free to use, no attribution required; credited here for the record). No Unsplash+ (paid) image is used. Each was cropped to 16:10 and resized to 1600 px wide.
+
+| File | Photographer | Unsplash photo ID | Used for |
+| --- | --- | --- | --- |
+| `sectors/education.jpg` | Max von Rahmel (@maxrahmel) | eKrFTQtyy68 | Education sector card and page hero |
+| `sectors/healthcare.jpg` | Tasha Kostyuk (@tashakostyuk) | Pk-KuizxQv8 | Healthcare sector card |
+| `sectors/retail-hospitality.jpg` | Zooey Li (@zooeyli) | lkDZJL5psKU | Retail and hospitality sector card |
+| `sectors/property-management.jpg` | Tony Marinescu (@tonymarinescu) | YdQe_CbB9q8 | Property management sector card |
+| `sectors/mixed-use.jpg` | Samuel Regan-Asante (@reganography) | 3Vkg6s5Gvr4 | Mixed-use sector card |
+
+These are illustrative photographs, not images of Lion RMS projects. Case studies carry no photographs, because the site holds no project photographs with written permission to publish.

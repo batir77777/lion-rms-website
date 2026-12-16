@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import PhotoHero from "@/components/PhotoHero";
-import Reveal from "@/components/Reveal";
+import ServiceHero from "@/components/ServiceHero";
+import EnquiryBand from "@/components/EnquiryBand";
 import CaseStudyCard from "@/components/CaseStudyCard";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import { CASE_STUDIES } from "@/lib/case-studies";
-import { CTA_PRIMARY_LABEL, CTA_SECONDARY_LABEL, CTA_SECONDARY_HREF, SITE_URL } from "@/lib/site";
+import { SITE_URL } from "@/lib/site";
 import { DEFAULT_OG_IMAGE } from "@/lib/content-jsonld";
 
 export const metadata: Metadata = {
@@ -47,15 +46,16 @@ export default function CaseStudiesPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
       />
       <BreadcrumbJsonLd items={[{ name: "Home", path: "/" }, { name: "Case Studies" }]} />
-      <PhotoHero
+      <ServiceHero
         eyebrow="Case Studies"
         title="Trusted by clients across London"
         body="A snapshot of the fire safety, health & safety, and compliance management work we deliver — from individual assessments to full ongoing compliance support."
+        crumbs={[{ name: "Home", href: "/" }, { name: "Case Studies" }]}
       />
-      <section className="bg-white py-20">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="grid gap-7 md:grid-cols-2">
-            {CASE_STUDIES.map((c, i) => (
+      <section className="bg-white py-12 lg:py-20">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6">
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {CASE_STUDIES.map((c) => (
               <CaseStudyCard
                 key={c.slug}
                 href={`/case-studies/${c.slug}`}
@@ -63,7 +63,6 @@ export default function CaseStudiesPage() {
                 title={c.title}
                 body={c.excerpt}
                 tags={c.tags}
-                delay={i * 60}
               />
             ))}
             {/*
@@ -85,40 +84,14 @@ export default function CaseStudiesPage() {
               without somewhere to go.
             */}
           </div>
-
-          <Reveal>
-            <div
-              className="mt-16 rounded-2xl border p-10 text-center"
-              style={{
-                background: "linear-gradient(135deg,#060e1f 0%,#0c1f3f 50%,#082218 100%)",
-                borderColor: "rgba(14,165,160,0.2)",
-              }}
-            >
-              <h2 className="mb-4 text-2xl font-extrabold text-white">
-                Ready to manage your compliance better?
-              </h2>
-              <p className="mx-auto mb-7 max-w-xl text-base text-slate-400 leading-relaxed">
-                Get in touch to discuss how we can support compliance across your portfolio.
-              </p>
-              <div className="flex flex-wrap justify-center gap-4">
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-base font-semibold text-white shadow-lg transition hover:opacity-90"
-                  style={{ background: "linear-gradient(135deg,#0c1f3f,#0ea5a0)" }}
-                >
-                  {CTA_PRIMARY_LABEL} &rarr;
-                </Link>
-                <Link
-                  href={CTA_SECONDARY_HREF}
-                  className="inline-flex items-center rounded-full border border-white/20 bg-white/10 px-7 py-3.5 text-base font-semibold text-white transition hover:bg-white/15"
-                >
-                  {CTA_SECONDARY_LABEL}
-                </Link>
-              </div>
-            </div>
-          </Reveal>
         </div>
       </section>
+
+      <EnquiryBand
+        id="enquiry"
+        heading="Ready to manage your compliance better?"
+        body="Get in touch to discuss how we can support compliance across your portfolio."
+      />
     </>
   );
 }

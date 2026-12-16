@@ -93,6 +93,8 @@ export const NAV = [
 export const COVERAGE_FULL =
   "London and the Home Counties, with wider UK coverage available by arrangement.";
 export const COVERAGE_SHORT = "London & Home Counties";
+// The coverage wording used on the approved homepage and the page enquiry bands.
+export const COVERAGE_LINE = "London, the Home Counties, and the wider UK by arrangement";
 export const COVERAGE_COUNTIES = [
   "Hertfordshire",
   "Essex",
@@ -188,6 +190,10 @@ export interface ServiceSection {
   intro: string;
   items: ServiceItem[];
   featured?: boolean;
+  /** Lay the items out three across from the large breakpoint. */
+  threeUp?: boolean;
+  /** A closing sentence under the items, for text that must stay with them. */
+  note?: string;
 }
 
 /**
@@ -368,6 +374,10 @@ export interface ServiceCategory {
    */
   heroImage?: string;
   heroImageAlt?: string;
+  /** CSS object-position for the hero photograph, e.g. "50% 38%". */
+  heroPosition?: string;
+  /** "split" for a bright photograph; defaults to "overlay". See components/ServiceHero.tsx. */
+  heroVariant?: "overlay" | "split";
   /** Opt-in. See RiskCard. Absent elsewhere, so no other page changes. */
   riskCards?: RiskCard[];
   /**
@@ -404,6 +414,8 @@ export interface ServiceCategory {
    * never show a credential the rest of the site does not.
    */
   showCredentials?: boolean;
+  /** Opt-in. Renders the four-step process (components/ProcessSteps.tsx). */
+  showProcess?: boolean;
 }
 
 export const SERVICE_CATEGORIES: ServiceCategory[] = [
@@ -420,6 +432,11 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     metaTitle: "Fire Risk Assessments in London",
     metaDescription: "Fire risk assessments for residential, commercial and complex premises in London and the Home Counties, by a Chartered Member of IOSH. Request a quote.",
     showCredentials: true,
+    showProcess: true,
+    heroImage: "/img/services/hero-fire-risk-assessments.jpg",
+    heroImageAlt: "Closed fire exit door beneath an illuminated Exit sign and running-man pictogram on a white wall",
+    heroPosition: "50% 50%",
+    heroVariant: "split",
     ctaHref: "/contact?service=fire-risk-assessment",
     short: "Fire risk assessments informed by recognised guidance, including PAS 79 where appropriate, for residential, commercial and complex premises.",
     // First two sentences carried over unchanged from the About page wording
@@ -434,10 +451,17 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
         eyebrow: "Primary service — buildings in use",
         title: "Fire Risk Assessments",
         intro: "Thorough, prioritised fire risk assessments for residential, commercial and complex premises.",
-        featured: true,
+        threeUp: true,
+        // 16 December 2026, director-approved: the single long card became three
+        // short ones, one per clause of the original sentence. Nothing was
+        // dropped. The guidance and legislation clause moved, word for word,
+        // into `note` so it still sits with the cards.
         items: [
-          { name: "Fire Risk Assessments", desc: "Thorough assessments that identify fire hazards, evaluate risk to occupants, and provide clear, prioritised recommendations informed by relevant recognised guidance, including PAS 79 where appropriate, and the applicable fire safety legislation for the premises and jurisdiction." },
+          { name: "Hazards identified", desc: "Thorough assessments that identify fire hazards." },
+          { name: "Risk to occupants evaluated", desc: "The risk to occupants is evaluated for the premises." },
+          { name: "Clear, prioritised recommendations", desc: "Clear recommendations, in priority order." },
         ],
+        note: "Assessments are informed by relevant recognised guidance, including PAS 79 where appropriate, and the applicable fire safety legislation for the premises and jurisdiction.",
       },
     ],
     // Repositioning PR3: the anchor Fire Safety Consultancy used to occupy
@@ -472,6 +496,10 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     metaTitle: "Fire Engineering and Fire Strategies",
     metaDescription: "Fire engineering consultancy and fire strategies for new build, refurbishment and change-of-use projects. Member of the IFE. Request a quote.",
     showCredentials: true,
+    showProcess: true,
+    heroImage: "/img/services/hero-fire-engineering.jpg",
+    heroImageAlt: "Steel building frame lit by low evening sun",
+    heroPosition: "50% 40%",
     ctaHref: "/contact?service=fire-strategy",
     short: "Applied fire engineering — means of escape, passive and active fire protection, compartmentation strategy, fire safety design review and fire strategies for new build, refurbishment and change-of-use projects.",
     intro: "Fire engineering led, from design-stage advice through to buildings in use. We help project teams and duty holders meet their obligations under the Building Regulations and the Regulatory Reform (Fire Safety) Order 2005, with clear, proportionate fire engineering advice for new build, refurbishment, and change-of-use projects.",
@@ -542,6 +570,10 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     metaTitle: "Health & Safety Consultancy & Legionella Assessments",
     metaDescription: "Health and safety risk assessments, audits, policies and Legionella risk assessments for businesses, landlords and contractors. Chartered Member of IOSH.",
     showCredentials: true,
+    showProcess: true,
+    heroImage: "/img/services/hero-health-safety.jpg",
+    heroImageAlt: "Site worker in a hard hat and high-visibility jacket reviewing work on a construction site",
+    heroPosition: "60% 30%",
     // Repositioning PR5: "RAMS" dropped from this summary sentence now that
     // RAMS and Construction Phase Plans has its own page — see `pointer`
     // below. The rest of this sentence is unchanged.
@@ -1541,6 +1573,23 @@ const SERVICE_DISPLAY_ORDER = [
  * from /services silently, which is exactly the kind of omission that left
  * Independent Audits and Manufacturing out of the footer for weeks.
  */
+/**
+ * Photograph for each service's card on the /services index (design refresh,
+ * 16 December 2026). Local files only. Keyed by category slug; a category with
+ * no entry renders a text-only card.
+ */
+export const SERVICE_CARD_IMAGES: Record<string, { src: string; alt: string; position?: string }> = {
+  "fire-safety": { src: "/img/home/fire-risk-assessments.jpg", alt: "Fire risk assessor checking a fire door in a residential corridor", position: "50% 28%" },
+  "fire-engineering": { src: "/img/home/fire-engineering.jpg", alt: "Fire engineer reviewing building plans on a tablet" },
+  "fire-safety-consultancy": { src: "/img/services/fire-1.jpg", alt: "Consultant inspecting a fire door closer in a commercial corridor" },
+  "health-safety": { src: "/img/home/health-safety.jpg", alt: "Bright open-plan office with desks, plants and large windows" },
+  "construction-health-safety": { src: "/img/home/construction-safety.jpg", alt: "Concrete frame of a building under construction", position: "50% 35%" },
+  "independent-health-safety-audits": { src: "/img/services/hs-3.jpg", alt: "Consultant in a hard hat and high-visibility vest reviewing a site on a tablet" },
+  "manufacturing-industrial-safety": { src: "/img/industrial/hero-production-floor.jpg", alt: "Automated production line with orange robotic arms" },
+  "health-safety-training": { src: "/img/home/managing-safely-training.jpg", alt: "Delegates in a bright meeting room during a presentation" },
+  "compliance-support": { src: "/img/services/hs-4.jpg", alt: "Desk with compliance folders and a monitor in a quiet office" },
+};
+
 export const SERVICES_IN_DISPLAY_ORDER: ServiceCategory[] = (() => {
   const bySlug = new Map(SERVICE_CATEGORIES.map((c) => [c.slug, c]));
   const ordered = SERVICE_DISPLAY_ORDER.map((slug) => {
@@ -1897,12 +1946,19 @@ export interface Sector {
   relatedServices?: string[]; // slugs into SERVICE_CATEGORIES
   /** Extra "Relevant services" links to standalone service pages that are not SERVICE_CATEGORIES entries. */
   relatedLinks?: { label: string; href: string }[];
+  /** Photograph for the sectors index card and the sector page hero (design refresh, 16 December 2026). */
+  image?: string;
+  imageAlt?: string;
+  imagePosition?: string;
   hasPage: boolean;
 }
 
 export const SECTORS: Sector[] = [
   {
     slug: "residential-blocks-hmos",
+    image: "/img/home/hero-london-mansion-block.jpg",
+    imageAlt: "Red-brick London mansion block against a clear blue sky",
+    imagePosition: "50% 40%",
     title: "Residential Blocks & HMOs",
     metaDescription: "Fire risk assessments and compliance support for residential blocks, flats and HMOs, with clear, prioritised action plans for landlords and managing agents.",
     summary: "Fire risk assessments and ongoing compliance support for residential blocks, purpose-built flats, and HMOs.",
@@ -1919,6 +1975,9 @@ export const SECTORS: Sector[] = [
   },
   {
     slug: "offices-commercial-workplaces",
+    image: "/img/home/health-safety.jpg",
+    imageAlt: "Bright open-plan office with desks, plants and large windows",
+    imagePosition: "50% 50%",
     title: "Offices & Commercial Workplaces",
     metaDescription: "Practical fire safety and health & safety support for offices and commercial workplaces: fire precautions, evacuation planning and risk assessment.",
     summary: "Practical fire safety and health & safety support for offices and commercial workplaces.",
@@ -1934,6 +1993,9 @@ export const SECTORS: Sector[] = [
   },
   {
     slug: "education",
+    image: "/img/sectors/education.jpg",
+    imageAlt: "Long school corridor with a wooden floor, tall windows and double doors at the far end",
+    imagePosition: "50% 55%",
     title: "Education",
     metaTitle: "Fire and Health & Safety for Schools and Colleges",
     metaDescription: "Fire risk assessments and health & safety support for schools and colleges, carried out with site awareness and clear, prioritised recommendations.",
@@ -1949,24 +2011,36 @@ export const SECTORS: Sector[] = [
   },
   {
     slug: "property-management",
+    image: "/img/sectors/property-management.jpg",
+    imageAlt: "Long residential estate in London with rows of balconied flats and mature trees",
+    imagePosition: "50% 50%",
     title: "Property Management",
     summary: "Portfolio-wide fire risk assessments and compliance management for managing agents.",
     hasPage: false,
   },
   {
     slug: "construction-developers",
+    image: "/img/home/construction-safety.jpg",
+    imageAlt: "Concrete frame of a building under construction against a cloudy sky",
+    imagePosition: "50% 50%",
     title: "Construction & Developers",
     summary: "Fire strategies, RAMS, and construction phase plans for new developments and change-of-use projects.",
     hasPage: false,
   },
   {
     slug: "retail-hospitality",
+    image: "/img/sectors/retail-hospitality.jpg",
+    imageAlt: "Bright retail store with white display units, shelving and a pale timber floor",
+    imagePosition: "50% 50%",
     title: "Retail & Hospitality",
     summary: "Fire safety and health & safety support for retail units, restaurants, and hospitality venues.",
     hasPage: false,
   },
   {
     slug: "healthcare",
+    image: "/img/sectors/healthcare.jpg",
+    imageAlt: "Clean, bright healthcare corridor with waiting chairs and consulting room doors",
+    imagePosition: "50% 50%",
     title: "Healthcare",
     summary: "Fire risk assessment and health & safety support for healthcare and care settings.",
     hasPage: false,
@@ -1982,6 +2056,9 @@ export const SECTORS: Sector[] = [
     // Keep that split: a sector page that starts listing services duplicates
     // the service page and the two drift apart.
     slug: "industrial-warehousing",
+    image: "/img/industrial/hero-production-floor.jpg",
+    imageAlt: "Automated production line with orange robotic arms in a factory",
+    imagePosition: "50% 50%",
     title: "Manufacturing, Industrial & Warehousing",
     metaDescription: "Health and safety and fire risk support for manufacturers, workshops, warehousing and logistics operators, and industrial estate landlords and agents.",
     summary: "Health and safety support for manufacturing plants, production facilities, workshops, warehouses and logistics sites.",
@@ -2004,6 +2081,9 @@ export const SECTORS: Sector[] = [
   },
   {
     slug: "mixed-use-developments",
+    image: "/img/sectors/mixed-use.jpg",
+    imageAlt: "Residential tower block with balconies seen against a blue sky above older brick buildings",
+    imagePosition: "50% 40%",
     title: "Mixed-Use & Change of Use Developments",
     summary: "Fire strategies and compliance support for mixed-use schemes and change-of-use developments.",
     hasPage: false,

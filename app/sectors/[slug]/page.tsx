@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import PhotoHero from "@/components/PhotoHero";
-import Reveal from "@/components/Reveal";
+import ServiceHero from "@/components/ServiceHero";
+import EnquiryBand from "@/components/EnquiryBand";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import ServiceCheckCTA from "@/components/ServiceCheckCTA";
-import ProcessTimeline from "@/components/ProcessTimeline";
+import ProcessSteps from "@/components/ProcessSteps";
 import RelatedContent from "@/components/RelatedContent";
 import {
   SECTORS,
@@ -14,9 +14,6 @@ import {
   getSector,
   getCategory,
   COVERAGE_COUNTIES,
-  CTA_PRIMARY_LABEL,
-  CTA_SECONDARY_LABEL,
-  CTA_SECONDARY_HREF,
 } from "@/lib/site";
 import { getCaseStudiesForSector } from "@/lib/case-studies";
 import { getGuidesForSector } from "@/lib/guides";
@@ -108,27 +105,35 @@ export default async function SectorDetailPage({
           { name: sector.title },
         ]}
       />
-      <PhotoHero eyebrow={sector.title} title={sector.title} body={sector.body ?? sector.summary} />
+      <ServiceHero
+        eyebrow="Sector"
+        title={sector.title}
+        body={sector.body ?? sector.summary}
+        image={sector.image}
+        imageAlt={sector.imageAlt}
+        position={sector.imagePosition}
+        variant="overlay"
+        crumbs={[{ name: "Home", href: "/" }, { name: "Sectors", href: "/sectors" }, { name: sector.title }]}
+      />
 
-      <section className="bg-white py-20">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6">
+      <section className="bg-white py-12 lg:py-20">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6">
 
           {/* Key considerations */}
           {sector.considerations && sector.considerations.length > 0 && (
             <>
-              <Reveal>
-                <h2 className="mb-6 text-xl font-bold text-navy-900">Key considerations</h2>
-              </Reveal>
-              <div className="grid gap-5 sm:grid-cols-2">
+              <h2 className="mb-6 text-2xl font-bold text-navy-900">Key considerations</h2>
+              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 {sector.considerations.map((c, i) => (
-                  <Reveal key={c} delay={i * 50}>
-                    <div className="flex h-full items-start gap-3 rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
-                      <span className="mt-0.5 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-teal-50 text-xs font-bold text-teal-700">
-                        {i + 1}
-                      </span>
-                      <p className="text-sm leading-relaxed text-slate-600">{c}</p>
-                    </div>
-                  </Reveal>
+                  <div
+                    key={c}
+                    className="flex h-full items-start gap-3 rounded-[18px] border border-slate-200 bg-white p-5 shadow-sm sm:p-6"
+                  >
+                    <span className="mt-0.5 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-teal-50 text-sm font-bold text-teal-800">
+                      {i + 1}
+                    </span>
+                    <p className="text-[17px] leading-relaxed text-slate-700">{c}</p>
+                  </div>
                 ))}
               </div>
             </>
@@ -137,12 +142,12 @@ export default async function SectorDetailPage({
           {/* Related services */}
           {relatedChips.length > 0 && (
             <div className="mt-12 flex flex-wrap items-center gap-4 border-t border-slate-100 pt-8">
-              <p className="text-sm font-medium text-slate-500">Relevant services:</p>
+              <p className="text-sm font-semibold text-slate-700">Relevant services:</p>
               {relatedChips.map((c) => (
                 <Link
                   key={c.key}
                   href={c.href}
-                  className="rounded-full border border-teal-100 bg-teal-50 px-4 py-1.5 text-sm font-semibold text-teal-700 transition hover:bg-teal-100"
+                  className="rounded-full border border-teal-200 bg-teal-50 px-4 py-1.5 text-sm font-semibold text-teal-800 transition hover:bg-teal-100"
                 >
                   {c.label}
                 </Link>
@@ -167,49 +172,16 @@ export default async function SectorDetailPage({
           <div className="mt-12">
             <ServiceCheckCTA />
           </div>
-
-          {/* Consultation CTA */}
-          <Reveal>
-            <div
-              className="mt-10 rounded-2xl border p-10 text-center"
-              style={{
-                background: "linear-gradient(135deg,#060e1f 0%,#0c1f3f 50%,#082218 100%)",
-                borderColor: "rgba(14,165,160,0.2)",
-              }}
-            >
-              <p className="mb-3 text-xs font-bold uppercase tracking-[0.16em] text-teal-400">
-                Ongoing Compliance Support
-              </p>
-              <h2 className="mb-4 text-2xl font-extrabold text-white">
-                Discuss your {sector.title.toLowerCase()} requirements
-              </h2>
-              <p className="mx-auto mb-7 max-w-xl text-base text-slate-400 leading-relaxed">
-                Tell us about your premises or project and we&apos;ll recommend a
-                proportionate, compliant way forward — backed by expert consultancy and
-                ongoing compliance support.
-              </p>
-              <div className="flex flex-wrap justify-center gap-4">
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-base font-semibold text-white shadow-lg transition hover:opacity-90"
-                  style={{ background: "linear-gradient(135deg,#0c1f3f,#0ea5a0)" }}
-                >
-                  {CTA_PRIMARY_LABEL} &rarr;
-                </Link>
-                <Link
-                  href={CTA_SECONDARY_HREF}
-                  className="inline-flex items-center rounded-full border border-white/20 bg-white/10 px-7 py-3.5 text-base font-semibold text-white transition hover:bg-white/15"
-                >
-                  {CTA_SECONDARY_LABEL}
-                </Link>
-              </div>
-            </div>
-          </Reveal>
         </div>
       </section>
 
-      {/* Assessment Process — reused, unmodified component */}
-      <ProcessTimeline />
+      <ProcessSteps />
+
+      <EnquiryBand
+        id="enquiry"
+        heading={`Discuss your ${sector.title.toLowerCase()} requirements`}
+        body="Tell us about your premises or project and we will recommend a proportionate, compliant way forward."
+      />
     </>
   );
 }

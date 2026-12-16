@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import PhotoHero from "@/components/PhotoHero";
+import ServiceHero from "@/components/ServiceHero";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import KnowledgeCentreNav from "@/components/KnowledgeCentreNav";
@@ -86,7 +86,8 @@ export default function LegislationPage() {
       />
       <BreadcrumbJsonLd items={LEGISLATION_INDEX_CRUMBS} />
 
-      <PhotoHero
+      <ServiceHero
+        crumbs={[{ name: "Home", href: "/" }, { name: "Knowledge Centre", href: "/knowledge" }, { name: "Legislation" }]} showCtas={false}
         eyebrow="Knowledge Centre"
         title="Legislation"
         body="The Acts and regulations UK fire safety and health &amp; safety duties actually come from — what each requires, where it applies, and where it currently stands."

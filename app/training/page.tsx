@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import PhotoHero from "@/components/PhotoHero";
+import ServiceHero from "@/components/ServiceHero";
+import EnquiryBand from "@/components/EnquiryBand";
 import Reveal from "@/components/Reveal";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import { DEFAULT_OG_IMAGE } from "@/lib/content-jsonld";
@@ -22,14 +23,15 @@ export default function TrainingIndexPage() {
   return (
     <>
       <BreadcrumbJsonLd items={[{ name: "Home", path: "/" }, { name: "Training" }]} />
-      <PhotoHero
+      <ServiceHero
+        crumbs={[{ name: "Home", href: "/" }, { name: "Training" }]} showCtas={false}
         eyebrow="Training"
         title="Health & safety training"
         body="Courses set by IOSH, and practical sessions built around your own workplace. The two are kept separate so you always know which you are booking."
       />
 
-      <section className="bg-white pb-20">
-        <div className="mx-auto max-w-5xl space-y-14 px-4 sm:px-6">
+      <section className="bg-white py-12 lg:py-20">
+        <div className="mx-auto max-w-7xl space-y-12 px-5 sm:px-6">
           {/*
            * One card per entry in TRAINING_COURSES. A new course appears here,
            * in the sitemap, on the homepage and in the header menu by being
@@ -48,11 +50,11 @@ export default function TrainingIndexPage() {
                 <Reveal key={c.slug} delay={i * 50}>
                   <Link
                     href={trainingCoursePath(c.slug)}
-                    className="block h-full rounded-2xl border border-slate-100 bg-white p-7 shadow-sm transition hover:border-teal-100 hover:shadow-md"
+                    className="block h-full rounded-[18px] border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-teal-200 hover:shadow-lg sm:p-7"
                   >
                     <p className="mb-2 text-xs font-bold uppercase tracking-[0.14em] text-teal-700">{c.setBy}</p>
-                    <h3 className="mb-2 text-lg font-bold text-navy-900">{c.title}</h3>
-                    <p className="text-base leading-relaxed text-slate-500">{c.summary}</p>
+                    <h3 className="mb-2 text-xl font-bold text-navy-900">{c.title}</h3>
+                    <p className="text-[17px] leading-relaxed text-slate-700">{c.summary}</p>
                     <span className="mt-4 inline-block text-sm font-semibold text-teal-700">View the course &rarr;</span>
                   </Link>
                 </Reveal>
@@ -69,8 +71,8 @@ export default function TrainingIndexPage() {
               <h2 className="text-2xl font-extrabold text-navy-900">Practical sessions for your own people</h2>
             </div>
             <Reveal>
-              <div className="flex flex-col items-start gap-4 rounded-2xl border border-teal-100 bg-teal-50/60 p-7 sm:flex-row sm:items-center sm:justify-between">
-                <p className="max-w-xl text-base leading-relaxed text-slate-600">
+              <div className="flex flex-col items-start gap-4 rounded-[18px] border border-teal-200 bg-teal-50/60 p-5 sm:p-7 sm:flex-row sm:items-center sm:justify-between">
+                <p className="max-w-xl text-[17px] leading-relaxed text-slate-700">
                   Fire marshal, manual handling, working at height awareness, COSHH awareness, site
                   inductions and toolbox talks, built around the hazards in your own workplace. These are
                   not IOSH courses.
@@ -86,6 +88,14 @@ export default function TrainingIndexPage() {
           </div>
         </div>
       </section>
+
+      <EnquiryBand
+        id="enquiry"
+        heading="Enquire about training"
+        body="Tell us what your team needs and we will confirm what we can offer and how it would be delivered."
+        href="/contact?service=training"
+        label="Enquire about training"
+      />
     </>
   );
 }
