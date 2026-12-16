@@ -288,8 +288,8 @@ export interface PageDate {
 export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   "/": {
     lastModified: "2026-12-16",
-    contentHash: "ae862d7f7997f716",
-    source: "f2fb4ec \u2014 homepage redesign: architectural hero, six photographic service cards, closing contact details",
+    contentHash: "ff987be99fd29687",
+    source: "14304a2 \u2014 homepage redesign: architectural hero, six photographic service cards, closing contact details",
   },
   "/about": {
     lastModified: "2026-11-01",
