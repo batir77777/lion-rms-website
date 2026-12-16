@@ -43,6 +43,16 @@ const FRA: NextStep = {
   cta: "Fire risk assessments",
 };
 
+// Added 16 December 2026: the fire-record downloads now also point to the
+// Fire Safety Consultancy page, which describes the advice that follows an
+// assessment. The wording restates that page and nothing more.
+const CONSULT: NextStep = {
+  title: "Questions about your duties or the actions?",
+  text: "Advice for landlords, duty holders and Responsible Persons on fire safety management, with training for staff and fire marshals.",
+  href: "/services/fire-safety-consultancy",
+  cta: "Fire safety consultancy",
+};
+
 const CHECK: NextStep = {
   title: "Not sure where you stand?",
   text: "Ten yes/no questions on your fire safety and health & safety duties, with a red/amber/green result. Free, no sign-up.",
@@ -54,35 +64,35 @@ export const DOWNLOAD_NEXT_STEPS: Record<string, DownloadNextSteps> = {
   "weekly-fire-alarm-test-record": {
     heading: "A record shows the test happened. It does not show the system is right.",
     lead: "If a fault, a recurring false alarm or a change to the building has made you doubt the arrangements, a competent assessor can look at the whole picture.",
-    steps: [FRA, CHECK],
+    steps: [FRA, CONSULT, CHECK],
     enquiryService: "fire-risk-assessment",
     enquiryLabel: "Enquire about a fire risk assessment",
   },
   "fire-drill-record": {
     heading: "A drill record shows people got out. It does not show the plan is right.",
     lead: "Drills test the procedure; the fire risk assessment is where the procedure, the people at risk and the building are judged together.",
-    steps: [FRA, CHECK],
+    steps: [FRA, CONSULT, CHECK],
     enquiryService: "fire-risk-assessment",
     enquiryLabel: "Enquire about a fire risk assessment",
   },
   "monthly-emergency-lighting-test-record": {
     heading: "A test record shows the lights came on. It does not show the coverage is right.",
     lead: "Whether the escape routes are adequately lit is a judgement made in the fire risk assessment, not by the test log.",
-    steps: [FRA, CHECK],
+    steps: [FRA, CONSULT, CHECK],
     enquiryService: "fire-risk-assessment",
     enquiryLabel: "Enquire about a fire risk assessment",
   },
   "fire-safety-logbook-maintenance-tracker": {
     heading: "A logbook keeps the evidence together. The assessment decides what it should contain.",
     lead: "If the logbook is up to date but the fire risk assessment is not, the records are answering the wrong question.",
-    steps: [FRA, CHECK],
+    steps: [FRA, CONSULT, CHECK],
     enquiryService: "fire-risk-assessment",
     enquiryLabel: "Enquire about a fire risk assessment",
   },
   "fire-safety-checklist": {
     heading: "A checklist finds the obvious. An assessment finds what a checklist cannot.",
     lead: "A checklist is a useful start. If the premises, the people using them or the use of the building have changed, the assessment needs to follow.",
-    steps: [FRA, CHECK],
+    steps: [FRA, CONSULT, CHECK],
     enquiryService: "fire-risk-assessment",
     enquiryLabel: "Enquire about a fire risk assessment",
   },

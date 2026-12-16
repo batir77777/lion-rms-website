@@ -15,7 +15,7 @@ import CredentialsStrip from "@/components/CredentialsStrip";
 import { SERVICE_CATEGORIES, SERVICES_IN_DISPLAY_ORDER, SITE, SITE_URL, getCategory, COVERAGE_COUNTIES } from "@/lib/site";
 import { getCaseStudiesForService } from "@/lib/case-studies";
 import { getGuidesForService } from "@/lib/guides";
-import { DEFAULT_OG_IMAGE, buildVideoObjectSchema } from "@/lib/content-jsonld";
+import { DEFAULT_OG_IMAGE, buildVideoObjectSchema, buildFaqPageSchema } from "@/lib/content-jsonld";
 import { getExplainerVideo, videoGuidePath } from "@/lib/videos";
 
 export function generateStaticParams() {
@@ -97,6 +97,12 @@ export default async function ServiceDetailPage({
           { name: cat.title },
         ]}
       />
+      {cat.faqs && cat.faqs.length > 0 && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(buildFaqPageSchema(cat.faqs)) }}
+        />
+      )}
       {video && (
         <script
           type="application/ld+json"
@@ -231,6 +237,33 @@ export default async function ServiceDetailPage({
             </div>
           )}
 
+          {/* Opt-in "how an engagement works" block. Only a category that declares `approach` renders it. */}
+          {cat.approach && (
+            <section className="mt-16 border-t border-slate-100 pt-12" aria-labelledby="approach-heading">
+              <h2 id="approach-heading" className="text-2xl font-extrabold text-navy-900 sm:text-3xl">
+                {cat.approach.heading}
+              </h2>
+              <p className="mt-3 max-w-3xl text-[17px] leading-relaxed text-slate-700">{cat.approach.intro}</p>
+              <ol className="mt-8 grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
+                {cat.approach.steps.map((step, i) => (
+                  <li key={step.title}>
+                    <span className="font-display text-base font-bold text-teal-800">{String(i + 1).padStart(2, "0")}</span>
+                    <h3 className="mt-2 font-display text-xl font-bold text-navy-900">{step.title}</h3>
+                    <p className="mt-2 text-[17px] leading-relaxed text-slate-700">{step.body}</p>
+                  </li>
+                ))}
+              </ol>
+              <p className="mt-8">
+                <Link
+                  href={cat.approach.enquiryHref}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-teal-700 px-6 py-3 text-sm font-semibold text-white transition hover:bg-teal-800"
+                >
+                  {cat.approach.enquiryLabel} &rarr;
+                </Link>
+              </p>
+            </section>
+          )}
+
           {/* Opt-in explainer video, quiz and enquiry options. See components/VideoSection.tsx. */}
           {video && <VideoSection video={video} quoteHref={cat.ctaHref ?? "/contact"} watchHref={videoGuidePath(video)} />}
 
@@ -352,6 +385,25 @@ export default async function ServiceDetailPage({
             )
           )}
 
+          {/* Opt-in FAQs: plain <details>, no script. The same array feeds the FAQPage JSON-LD above. */}
+          {cat.faqs && cat.faqs.length > 0 && (
+            <section className="mt-16 border-t border-slate-100 pt-12" aria-labelledby="service-faq-heading">
+              <h2 id="service-faq-heading" className="text-2xl font-extrabold text-navy-900 sm:text-3xl">
+                Frequently asked questions
+              </h2>
+              <div className="mt-6 max-w-3xl divide-y divide-slate-200 border-y border-slate-200">
+                {cat.faqs.map((f) => (
+                  <details key={f.q} className="group py-4">
+                    <summary className="cursor-pointer list-none text-[17px] font-semibold text-navy-900 marker:content-none">
+                      {f.q}
+                    </summary>
+                    <p className="mt-3 text-[17px] leading-relaxed text-slate-700">{f.a}</p>
+                  </details>
+                ))}
+              </div>
+            </section>
+          )}
+
           {/* Other services */}
           <div className="mt-12 flex flex-wrap items-center gap-4 border-t border-slate-100 pt-8">
             {/*
@@ -381,6 +433,7 @@ export default async function ServiceDetailPage({
                 heading: "Related guides",
                 items: relatedGuides.map((g) => ({ label: g.title, href: `/guides/${g.slug}` })),
               },
+              ...(cat.resourceGroups ?? []),
             ]}
           />
 

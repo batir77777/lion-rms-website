@@ -339,6 +339,23 @@ export interface RiskCard {
  *    carries no photograph precisely so it cannot imply a session we ran.
  */
 
+export interface ServiceApproach {
+  heading: string;
+  intro: string;
+  steps: { title: string; body: string }[];
+  /** Label and href for the enquiry link shown beneath the steps. */
+  enquiryLabel: string;
+  enquiryHref: string;
+}
+export interface ServiceFaq {
+  q: string;
+  a: string;
+}
+export interface ServiceResourceGroup {
+  heading: string;
+  items: { label: string; href: string }[];
+}
+
 export interface ServiceCategory {
   slug: string;
   image: string;
@@ -386,6 +403,23 @@ export interface ServiceCategory {
    * category, so no other service page changes.
    */
   video?: string;
+  /**
+   * Opt-in "how an engagement works" block: a short ordered list of what the
+   * client can expect, from first enquiry to follow-up. Rendered after the
+   * service items. Absent on every other category, so no other service page
+   * changes. Copy rules: no price, turnaround, accreditation or guarantee.
+   */
+  approach?: ServiceApproach;
+  /**
+   * Opt-in frequently asked questions, rendered as plain <details> elements
+   * (no script) with matching FAQPage JSON-LD. Absent elsewhere.
+   */
+  faqs?: ServiceFaq[];
+  /**
+   * Opt-in extra link groups for the related-content block (standards,
+   * legislation, templates, sectors). Every href must be a built route.
+   */
+  resourceGroups?: ServiceResourceGroup[];
   /**
    * Heading and standfirst for the `riskCards` band. Explicit per category,
    * because the band means different things on different pages — hazards we
@@ -541,7 +575,13 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     // includes visual observation of fire doors and compartmentation, which
     // is how the page now describes it. Do not reinstate either as a
     // standalone offer without Batir saying so.
-    metaDescription: "Fire safety advice for landlords, duty holders and Responsible Persons: fire risk assessments, training and day-to-day guidance. Request a quote.",
+    // 16 December 2026 (SEO phase 1): the title and description now say who the
+    // service is for and where, in words people search. The description names
+    // the assessor's membership (a fact already shown on the page) and nothing
+    // the site cannot support — no scheme, no response time, no guarantee.
+    metaTitle: "Fire Safety Consultancy London and Home Counties",
+    metaDescription: "Fire safety consultant in London and the Home Counties: PAS 79 fire risk assessments, training and advice for landlords, duty holders and Responsible Persons.",
+    showCredentials: true,
     short: "Fire safety advice and support for buildings already in use — fire risk assessments, training, and day-to-day guidance for landlords, duty holders and Responsible Persons.",
     // Reused verbatim from the sentence that used to introduce this content on
     // /services/fire-safety (repositioning PR1), minus its leading "Alongside
@@ -566,6 +606,48 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
       { name: "Fire Doors and Compartmentation Within an Assessment", desc: "A fire risk assessment includes visual observation of fire doors and the compartmentation we can see — doors, their condition and obvious defects, and visible breaches in walls and ceilings where they are accessible. We report what we observe and say where a specialist inspection or intrusive investigation is needed. We do not currently offer dedicated fire door or compartmentation surveys, and we do not verify or certify either." },
       { name: "Fire Safety Training", desc: "Practical training for staff, managers, and fire marshals covering prevention, evacuation, equipment use, and legal responsibilities — delivered on-site." },
       { name: "Advice for Landlords, Duty Holders & Responsible Persons", desc: "Straightforward guidance on your legal duties so you can make informed, compliant decisions about your premises." },
+    ],
+    // Added 16 December 2026 (SEO phase 1). Every statement below is a
+    // description of how the work is done, not a promise of outcome. Keep it
+    // that way: no price, turnaround, scheme or accreditation, no "compliance
+    // confirmed", and nothing about the paused standalone services.
+    approach: {
+      heading: "How a fire safety consultancy engagement works",
+      intro: "Most clients start with a fire risk assessment and then ask for help acting on it. The steps below are the same whether the building is a block of flats, an office or a school.",
+      steps: [
+        { title: "Tell us about the building", body: "Use, size, age, occupants, any existing assessment and what prompted the enquiry (a new tenancy, an insurer's question, a change of use or a notice). A short message is enough to start." },
+        { title: "Scope and agree the work", body: "We agree in writing what will be assessed, which parts of the building we can reach, and what the assessment will and will not cover, so there are no surprises afterwards." },
+        { title: "Visit and assess", body: "A named assessor visits, observes the premises and speaks to the people who manage them, following the PAS 79 method. We record what we see and what we could not see." },
+        { title: "Receive a clear report", body: "A written report with findings in plain English and actions ranked by priority, so the Responsible Person knows what to do first and why." },
+        { title: "Follow-up advice and training", body: "Questions on the actions, staff and fire marshal training, and review when the building, its use or its occupants change." },
+      ],
+      enquiryLabel: "Describe your building and request a quote",
+      enquiryHref: "/contact?service=fire-risk-assessment&utm_source=service-page&utm_medium=site&utm_campaign=fire-safety-consultancy",
+    },
+    faqs: [
+      { q: "What does a fire safety consultant do?", a: "A fire safety consultant helps the person responsible for a building understand and meet their duties under fire safety law. In practice that means carrying out or reviewing fire risk assessments, explaining the findings, advising on what to do first, and training the people who manage the building." },
+      { q: "Do I need a fire safety consultant or a fire risk assessment?", a: "If you need to know what is wrong and what to do about it, a fire risk assessment is usually the starting point, and the consultancy is the advice that goes with it. If you already have an assessment and need help acting on it, or have a specific question about duties, advice on its own may be enough. Tell us which applies and we will say plainly if you need something different." },
+      { q: "Who is responsible for fire safety in a building?", a: "Under the Regulatory Reform (Fire Safety) Order 2005 it is the Responsible Person: usually the employer, owner, landlord or managing agent who has control of the premises. The duty cannot be handed to a consultant, but a competent adviser can help you discharge it. Our guide to the Responsible Person explains who this is in common situations." },
+      { q: "Do you cover areas outside London?", a: "We cover London, the Home Counties, and the wider UK by arrangement. If your premises are further afield, send the details and we will tell you whether we can help." },
+      { q: "Do you offer fire door or compartmentation surveys?", a: "Not as separate services at present. A fire risk assessment includes visual observation of fire doors and the compartmentation that can be seen, and we say in the report where a specialist inspection is needed." },
+    ],
+    resourceGroups: [
+      { heading: "Guides and standards", items: [
+        { label: "Fire risk assessments explained", href: "/guides/fire-risk-assessments-explained" },
+        { label: "PAS 79 methodology explained", href: "/guides/pas-79-methodology-explained" },
+        { label: "Responsible Person duties", href: "/guides/fire-safety-responsibilities-responsible-person" },
+        { label: "PAS 79-1: fire risk assessment, non-housing", href: "/standards/pas-79-1-fire-risk-assessment-non-housing" },
+        { label: "BS 5839-1: fire detection and alarm systems", href: "/standards/bs-5839-1-fire-detection-alarm-systems" },
+      ]},
+      { heading: "Free templates", items: [
+        { label: "Fire safety checklist for landlords and Responsible Persons", href: "/downloads/fire-safety-checklist" },
+        { label: "Fire safety logbook and maintenance tracker", href: "/downloads/fire-safety-logbook-maintenance-tracker" },
+      ]},
+      { heading: "Sectors", items: [
+        { label: "Residential blocks and HMOs", href: "/sectors/residential-blocks-hmos" },
+        { label: "Offices and commercial workplaces", href: "/sectors/offices-commercial-workplaces" },
+        { label: "Education", href: "/sectors/education" },
+      ]},
     ],
   },
   {
