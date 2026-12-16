@@ -164,6 +164,17 @@ const CONTENT_CHANGED_SINCE_PR10 = new Set([
   "downloads/workplace-health-safety-inspection-checklist → DigitalDocument",
 ]);
 
+// Schemas ADDED to an existing route since PR 10 (16 December 2026). The
+// /services/fire-safety page carries the first explainer video, so it emits one
+// extra VideoObject block (built by buildVideoObjectSchema from lib/videos.ts)
+// after its existing Service and BreadcrumbList blocks. Those two are still
+// compared against the snapshot below, unchanged. The VideoObject is excluded
+// from the snapshot comparison because it has no snapshot to compare with, and
+// the video's own suite (tests/explainer-video.test.mjs) asserts its content.
+const SCHEMAS_ADDED_SINCE_PR10 = { "services/fire-safety": ["VideoObject"] };
+const withoutAdded = (route, objs) =>
+  objs.filter((o) => !(SCHEMAS_ADDED_SINCE_PR10[route] ?? []).includes(o["@type"]));
+
 // The site-wide ProfessionalService object (components/StructuredData.tsx) has
 // been revised since PR 10 by the repositioning and SEO work (for example the
 // 1 November 2026 removal of paused services and the unconfirmed CSCS claim).
@@ -208,18 +219,28 @@ describe("Emitted JSON-LD is unchanged by the migration", () => {
   test("every pre-existing route emits the same number of objects, in the same order", () => {
     for (const route of Object.keys(fixture)) {
       assert.deepEqual(
-        emitted[route].map((o) => o["@type"]),
+        withoutAdded(route, emitted[route]).map((o) => o["@type"]),
         fixture[route].map((f) => f.type),
         `${route} emits a different set or order of schemas`
       );
     }
   });
 
+  test("every schema documented as added since PR 10 is actually emitted, once", () => {
+    for (const [route, types] of Object.entries(SCHEMAS_ADDED_SINCE_PR10)) {
+      for (const type of types) {
+        const n = emitted[route].filter((o) => o["@type"] === type).length;
+        assert.equal(n, 1, `${route} should emit exactly one ${type}`);
+      }
+    }
+  });
+
   test("only the documented routes changed since PR 10; everything else is byte-identical", () => {
     const changed = [];
     for (const [route, expected] of Object.entries(fixture)) {
+      const current = withoutAdded(route, emitted[route]);
       expected.forEach((f, i) => {
-        const actual = digest(emitted[route][i]);
+        const actual = digest(current[i]);
         if (actual !== f.hash) changed.push(`${route} → ${f.type}`);
       });
     }

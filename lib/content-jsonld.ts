@@ -641,3 +641,40 @@ export function buildFaqPageSchema(faqs: readonly { q: string; a: string }[]) {
     })),
   };
 }
+
+// ---------------------------------------------------------------------------
+// VideoObject for the educational explainer videos (lib/videos.ts).
+//
+// Emitted as its own block on the page that carries the video, alongside the
+// page's Service and BreadcrumbList schemas. Every property comes from the same
+// registry record that renders the player and the sitemap entry.
+// ---------------------------------------------------------------------------
+export interface VideoObjectInput {
+  name: string;
+  description: string;
+  /** Site-relative paths, made absolute here. */
+  thumbnailPaths: readonly string[];
+  contentPath: string;
+  /** ISO 8601 date or date-time. */
+  uploadDate: string;
+  durationSeconds: number;
+  transcript: readonly string[];
+  inLanguage?: string;
+}
+
+export function buildVideoObjectSchema(input: VideoObjectInput) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name: input.name,
+    description: input.description,
+    thumbnailUrl: input.thumbnailPaths.map((p) => `${SITE_URL}${p}`),
+    uploadDate: input.uploadDate,
+    duration: `PT${Math.round(input.durationSeconds)}S`,
+    contentUrl: `${SITE_URL}${input.contentPath}`,
+    inLanguage: input.inLanguage ?? "en-GB",
+    transcript: input.transcript.join(" "),
+    isAccessibleForFree: true,
+    publisher,
+  };
+}

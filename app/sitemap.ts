@@ -29,6 +29,7 @@ import {
 import { KNOWLEDGE_PATH } from "@/lib/knowledge";
 import { authoredPageDate } from "@/lib/page-dates";
 import { TRAINING_PATH, TRAINING_COURSES, trainingCoursePath } from "@/lib/training";
+import { getExplainerVideo } from "@/lib/videos";
 
 // ---------------------------------------------------------------------------
 // The sitemap (Phase 5A, PR 10 — sitemap truthfulness).
@@ -108,12 +109,40 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...CASE_STUDIES.map((c) => `/case-studies/${c.slug}`),
   ];
 
-  const authoredEntries: MetadataRoute.Sitemap = authoredRoutes.map((route) => ({
-    url: `${base}${route}`,
-    lastModified: authoredPageDate(route === "" ? "/" : route),
-    changeFrequency: "monthly" as const,
-    priority: route === "" ? 1 : 0.7,
-  }));
+  // Video sitemap entries (Google's video extension, supported natively by
+  // Next.js). A page appears here only if its service category names a video,
+  // and the entry is built from the same registry record that renders the
+  // player and the VideoObject JSON-LD, so the three cannot disagree.
+  const videoByRoute = new Map<string, NonNullable<ReturnType<typeof getExplainerVideo>>>();
+  for (const c of SERVICE_CATEGORIES) {
+    const v = getExplainerVideo(c.video);
+    if (v) videoByRoute.set(`/services/${c.slug}`, v);
+  }
+
+  const authoredEntries: MetadataRoute.Sitemap = authoredRoutes.map((route) => {
+    const v = videoByRoute.get(route);
+    return {
+      url: `${base}${route}`,
+      lastModified: authoredPageDate(route === "" ? "/" : route),
+      changeFrequency: "monthly" as const,
+      priority: route === "" ? 1 : 0.7,
+      ...(v
+        ? {
+            videos: [
+              {
+                title: v.title,
+                thumbnail_loc: `${base}${v.thumbnail}`,
+                description: v.description,
+                content_loc: `${base}${v.mp4}`,
+                duration: v.durationSeconds,
+                publication_date: v.uploadDate,
+                family_friendly: "yes" as const,
+              },
+            ],
+          }
+        : {}),
+    };
+  });
 
   // --- Knowledge Centre hub ---------------------------------------------
   //
