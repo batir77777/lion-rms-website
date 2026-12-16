@@ -169,7 +169,7 @@ export default function HomePage() {
               Health &amp; Safety, Construction and Fire Safety Consultancy
             </h2>
             <p className="mt-4 text-lg text-slate-500 max-w-2xl mx-auto">
-              Nine services across workplace and construction health &amp; safety, specialist fire
+              Ten services across workplace and construction health &amp; safety, specialist fire
               safety, training and ongoing compliance — each with a page setting out exactly what is
               and is not included.
             </p>

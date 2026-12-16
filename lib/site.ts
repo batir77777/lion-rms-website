@@ -556,7 +556,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
       // out by us, or any remedial or water treatment work — those are not
       // services we provide. Do not add accreditation or scheme-membership
       // wording here without the director's confirmation.
-      { name: "Legionella Risk Assessments", desc: "Legionella risk assessments of the water systems in commercial, residential and workplace premises, with clear, prioritised recommendations in line with HSE guidance (the Approved Code of Practice L8 and HSG274). We assess and advise on the control measures you need; we do not carry out flushing, disinfection or other remedial work." },
+      { name: "Legionella Risk Assessments", desc: "Legionella risk assessments of domestic hot and cold water systems in residential, commercial and workplace premises, with clear, prioritised recommendations in line with HSE guidance (the Approved Code of Practice L8 and HSG274). We assess and advise on the control measures you need; we do not carry out flushing, disinfection or other remedial work." },
       { name: "Policies and Procedures", desc: "Health and safety policies and documented procedures written in plain English and fit for your organisation." },
       { name: "Training and Compliance Services", desc: "Training and day-to-day guidance to keep your team informed and your obligations met." },
     ],
@@ -603,6 +603,14 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
         body: "IOSH Managing Safely® for managers, supervisors and team leaders, with in-house and group courses available on enquiry.",
         href: "/training/iosh-managing-safely",
         linkLabel: "View IOSH Managing Safely® training",
+      },
+      {
+        id: "legionella-risk-assessment",
+        eyebrow: "Also Available",
+        title: "Legionella Risk Assessment",
+        body: "Legionella risk assessments of domestic hot and cold water systems in residential, commercial and workplace premises, to HSE L8 and HSG274. Assessment and advice only.",
+        href: "/services/legionella-risk-assessment",
+        linkLabel: "View Legionella Risk Assessment",
       },
     ],
   },
@@ -1583,6 +1591,7 @@ export const SERVICE_MENU: ServiceMenuGroup[] = (() => {
         entry("manufacturing-industrial-safety"),
         entry("health-safety-training"),
         { label: "IOSH Managing Safely® training", href: "/training/iosh-managing-safely" },
+        { label: "Legionella Risk Assessment", href: "/services/legionella-risk-assessment" },
         entry("compliance-support"),
       ].filter(keep),
     },
@@ -1648,6 +1657,7 @@ export const FOOTER_SERVICE_LINKS: { label: string; href: string }[] = (() => {
     manufacturing && { label: manufacturing.title, href: `/services/${manufacturing.slug}` },
     training && { label: training.title, href: `/services/${training.slug}` },
     { label: "IOSH Managing Safely® training", href: "/training/iosh-managing-safely" },
+    { label: "Legionella Risk Assessment", href: "/services/legionella-risk-assessment" },
     fra && { label: fra.title, href: `/services/fire-safety#${fra.id}` },
     fsc && { label: fsc.title, href: `/services/${fsc.slug}` },
     fireEngineering && { label: fireEngineering.title, href: `/services/${fireEngineering.slug}` },
@@ -1757,6 +1767,12 @@ export const HOMEPAGE_SERVICE_CLUSTERS: HomepageServiceCluster[] = (() => {
     },
     audits && { icon: "🔍", title: audits.title, desc: audits.short, href: `/services/${audits.slug}` },
     manufacturing && { icon: "🏭", title: manufacturing.title, desc: manufacturing.short, href: `/services/${manufacturing.slug}` },
+    // Added 15 December 2026 on the director's instruction. Text only, like the
+    // IOSH card below: the service is described, and nothing is said about
+    // anyone's qualifications, certificates, refresher training or expiry
+    // dates. Assessment and advice only. Merge only once insurance cover is
+    // confirmed (see PR #86 and app/services/legionella-risk-assessment).
+    { icon: "💧", title: "Legionella Risk Assessment", desc: "Legionella risk assessments of domestic hot and cold water systems in residential, commercial and workplace premises, to HSE L8 and HSG274. Assessment and advice only.", href: "/services/legionella-risk-assessment" },
   ];
 
   const fireCards: (HomepageServiceCard | false | undefined)[] = [
@@ -1797,6 +1813,8 @@ export interface Sector {
   metaDescription?: string;
   considerations?: string[];
   relatedServices?: string[]; // slugs into SERVICE_CATEGORIES
+  /** Extra "Relevant services" links to standalone service pages that are not SERVICE_CATEGORIES entries. */
+  relatedLinks?: { label: string; href: string }[];
   hasPage: boolean;
 }
 
@@ -1814,6 +1832,7 @@ export const SECTORS: Sector[] = [
       "External wall and compartmentation considerations where relevant",
     ],
     relatedServices: ["fire-safety"],
+    relatedLinks: [{ label: "Legionella Risk Assessment", href: "/services/legionella-risk-assessment" }],
     hasPage: true,
   },
   {
