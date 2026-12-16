@@ -309,7 +309,7 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   "/services/fire-safety": {
     lastModified: "2026-12-16",
     contentHash: "28026409a0a79ae6",
-    source: "FRA explainer video preview \u2014 click-to-play 53-second video with captions, transcript, knowledge check and quote options on the Fire Risk Assessments page",
+    source: "a104a4d \u2014 FRA explainer video preview: click-to-play 53-second video with captions, transcript, knowledge check and quote options on the Fire Risk Assessments page",
   },
   "/services/fire-safety-consultancy": {
     lastModified: "2026-11-01",
