@@ -1799,6 +1799,88 @@ export const HOMEPAGE_SERVICE_CLUSTERS: HomepageServiceCluster[] = (() => {
   ];
 })();
 
+/*
+ * The six headline services on the homepage (homepage redesign, 16 December
+ * 2026, director-approved preview). These are the photographic cards; the
+ * ten-card HOMEPAGE_SERVICE_CLUSTERS above stays the source of truth for every
+ * service page, and any service not featured here is still linked from a plain
+ * "More services" row, so no service page loses its homepage link.
+ *
+ * Wording rules carried over: Legionella is "risk assessment and advice" with
+ * the agreed scope sentence and no qualification, certificate, insurance or
+ * remedial-work wording; IOSH Managing Safely is text-only, with no logo or
+ * approval number (those appear on the course page alone).
+ *
+ * Images are free-licence Unsplash photographs, stored locally, with a row
+ * each in public/img/IMAGE-CREDITS.md. None is AI-generated.
+ */
+export interface HomepageFeaturedService {
+  label: string;
+  title: string;
+  desc: string;
+  href: string;
+  image: string;
+  alt: string;
+  position: string;
+}
+
+export const HOMEPAGE_FEATURED_SERVICES: HomepageFeaturedService[] = [
+  {
+    label: "Fire",
+    title: "Fire Risk Assessments",
+    desc: "Suitable and sufficient assessments for residential, commercial and complex premises.",
+    href: "/services/fire-safety#fire-risk-assessments",
+    image: "/img/home/fire-risk-assessments.jpg",
+    alt: "Red-brick residential block with balconies beside a landscaped walkway",
+    position: "50% 40%",
+  },
+  {
+    label: "Fire",
+    title: "Fire Engineering and Fire Strategies",
+    desc: "Fire strategies and design advice for new build, refurbishment and change of use.",
+    href: "/services/fire-engineering",
+    image: "/img/home/fire-engineering.jpg",
+    alt: "Diamond steel-and-glass facade of a London tower",
+    position: "50% 50%",
+  },
+  {
+    label: "Health and Safety",
+    title: "Health and Safety Consultancy",
+    desc: "Risk assessments, audits and policies for businesses, landlords and contractors.",
+    href: "/services/health-safety",
+    image: "/img/home/health-safety.jpg",
+    alt: "Bright open-plan office with plants and daylight",
+    position: "50% 50%",
+  },
+  {
+    label: "Health and Safety",
+    title: "Construction and Industrial Safety",
+    desc: "Independent site inspections and audits for construction, factories and warehouses.",
+    href: "/services/construction-health-safety",
+    image: "/img/home/construction-safety.jpg",
+    alt: "Concrete frame of a building under construction against a cloudy sky",
+    position: "50% 35%",
+  },
+  {
+    label: "Health and Safety",
+    title: "Legionella Risk Assessments",
+    desc: "Domestic hot and cold water systems in residential, commercial and workplace premises.",
+    href: "/services/legionella-risk-assessment",
+    image: "/img/home/legionella.jpg",
+    alt: "Chrome tap above a clean white basin",
+    position: "50% 50%",
+  },
+  {
+    label: "Training",
+    title: "IOSH Managing Safely\u00ae Training",
+    desc: "For managers and supervisors, with in-house and group courses available on enquiry.",
+    href: "/training/iosh-managing-safely",
+    image: "/img/home/managing-safely-training.jpg",
+    alt: "Delegates in a bright meeting room during a presentation",
+    position: "50% 50%",
+  },
+];
+
 // The nine approved sectors (Phase 4B PR 1). Three have dedicated pages
 // (`hasPage: true`); the remaining six are represented on the homepage and
 // the /sectors index without a dedicated page yet — deferred to a later PR.

@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import AssessorSection from "@/components/AssessorSection";
 import ComplianceCheckBand from "@/components/ComplianceCheckBand";
 import RecentProjects from "@/components/RecentProjects";
 import WhoWeHelp from "@/components/WhoWeHelp";
-import { SECTORS, WHAT_CLIENTS_RECEIVE, PROCESS_STEPS, COVERAGE_SHORT, CTA_PRIMARY_LABEL, CTA_SECONDARY_LABEL, CTA_SECONDARY_HREF, HOMEPAGE_SERVICE_CLUSTERS, LION_DIGITAL_URL } from "@/lib/site";
+import { SECTORS, WHAT_CLIENTS_RECEIVE, PROCESS_STEPS, COVERAGE_SHORT, CTA_PRIMARY_LABEL, CTA_SECONDARY_LABEL, CTA_SECONDARY_HREF, HOMEPAGE_SERVICE_CLUSTERS, HOMEPAGE_FEATURED_SERVICES, SITE, LION_DIGITAL_URL } from "@/lib/site";
 import { DEFAULT_OG_IMAGE } from "@/lib/content-jsonld";
 
 // Homepage metadata (repositioning PR2, August 2026) — rebalanced from the
@@ -50,161 +51,163 @@ export const metadata: Metadata = {
   },
 };
 
+// Every service card that is not one of the six featured above keeps a text
+// link, so no service page loses its homepage link.
+const FEATURED_HREFS = new Set(HOMEPAGE_FEATURED_SERVICES.map((f) => f.href));
+const MORE_SERVICES = HOMEPAGE_SERVICE_CLUSTERS.flatMap((c) => c.cards).filter(
+  (c) => !FEATURED_HREFS.has(c.href) && c.href !== "/services/legionella-risk-assessment",
+);
+
 export default function HomePage() {
   return (
     <div className="bg-white text-slate-800">
 
       {/*
-        ── HERO ──
-        Rebuilt 1 November 2026 for a corporate consultancy read. What went:
-        two radial glow blobs, a grid overlay, the gradient-filled half of
-        the H1, and the three pillar cards in the right-hand column. The
-        cards were where the hero said the most and evidenced the least —
-        and the fire card's scope sentence advertised dedicated fire door
-        inspections and compartmentation surveys, both of which are paused.
-
-        What stays: a single navy band, one column, the headline, one
-        paragraph, two calls to action, and the credential line. Nothing in
-        this hero is a claim we cannot stand behind.
+        ── HERO ── Redesigned 16 December 2026 (director-approved preview:
+        Concept A photography with Concept B typography). The H1 text is
+        unchanged on purpose, because it carries the page's strongest terms;
+        only the presentation moved. Coverage wording follows the standing
+        rule in lib/site.ts. The hero photograph is a free-licence Unsplash
+        image recorded in public/img/IMAGE-CREDITS.md.
       */}
-      <section className="relative isolate" style={{ background: "#0a1628" }}>
-        <div className="relative mx-auto w-full max-w-7xl px-5 pb-20 pt-32 sm:px-6 lg:pb-28 lg:pt-36">
-          <div className="max-w-3xl">
-
-            <div>
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.14em] text-white/80">
-                Lion Risk Management Solutions Limited
-                <span className="text-white/35" aria-hidden>
-                  &bull;
-                </span>
-                <span style={{ color: "#5be3c0" }}>{COVERAGE_SHORT}</span>
-              </span>
-
-              <h1 className="mt-7 text-[clamp(2.2rem,4.8vw,3.9rem)] font-extrabold leading-[1.08] tracking-tight text-white">
-                Health &amp; Safety, Construction Safety and Fire Risk Assessments
-              </h1>
-
-              {/*
-                Coverage wording follows the standing rule in lib/site.ts:
-                "London, the Home Counties, and the wider UK by arrangement"
-                — never an unrestricted UK-wide claim. The old hero said
-                "across London and the UK", which was the one place on the
-                site that broke it.
-              */}
-              <p className="mt-6 max-w-2xl text-lg leading-relaxed" style={{ color: "rgba(186,230,253,0.82)" }}>
-                Independent professional advice for organisations that have to demonstrate
-                compliance, not just claim it. Site inspections, risk assessments and independent
-                audits across workplace, construction and industrial premises, alongside fire risk
-                assessments and fire strategies — carried out and reported by a chartered
-                practitioner, with prioritised recommendations, corrective actions tracked to
-                closure and ongoing support between visits. London, the Home Counties, and the
-                wider UK by arrangement.
-              </p>
-
-              <div className="mt-9 flex flex-wrap gap-4">
-                <Link
-                  href="/services"
-                  className="inline-flex items-center rounded-full bg-white px-8 py-4 text-base font-bold transition hover:bg-slate-100"
-                  style={{ color: "#0a1628" }}
-                >
-                  View Services &rarr;
-                </Link>
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/25 px-8 py-4 text-base font-semibold text-white transition hover:bg-white/10"
-                >
-                  {CTA_PRIMARY_LABEL}
-                </Link>
-              </div>
-
-              <p className="mt-8 max-w-2xl text-sm leading-relaxed" style={{ color: "rgba(186,230,253,0.55)" }}>
-                Led by Batir Turakulov, Chartered Health &amp; Safety Professional (CMIOSH) and
-                Member of the Institution of Fire Engineers (MIFireE), holding a Level 6 Diploma in
-                Applied Health and Safety, a Level 4 Diploma in Fire Risk Assessment and a Level 5
-                Diploma in Fire Engineering Design.
-              </p>
-
+      <section className="relative isolate overflow-hidden" style={{ background: "#0c1f3f" }}>
+        <Image
+          src="/img/home/hero-london-mansion-block.jpg"
+          alt="Red-brick London mansion block rising against a deep blue sky"
+          fill
+          priority
+          sizes="100vw"
+          className="-z-10 object-cover"
+          style={{ objectPosition: "50% 38%" }}
+        />
+        <div
+          className="absolute inset-0 -z-10"
+          style={{ background: "linear-gradient(90deg, rgba(12,31,63,0.94) 0%, rgba(12,31,63,0.78) 40%, rgba(12,31,63,0.18) 80%)" }}
+          aria-hidden
+        />
+        <div className="relative mx-auto flex min-h-[560px] w-full max-w-7xl flex-col justify-center px-5 pb-16 pt-32 sm:px-6 lg:min-h-[660px] lg:pb-24 lg:pt-36">
+          <div className="max-w-2xl">
+            <p className="text-xs font-bold uppercase tracking-[0.16em]" style={{ color: "#5eead4" }}>
+              Safer buildings. Clear, practical advice.
+            </p>
+            <h1 className="mt-5 text-[clamp(2.1rem,4.6vw,3.7rem)] font-extrabold leading-[1.06] tracking-tight text-white">
+              Health &amp; Safety, Construction Safety and Fire Risk Assessments
+            </h1>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/90">
+              Independent consultancy for landlords, employers and project teams. London, the Home
+              Counties, and the wider UK by arrangement.
+            </p>
+            <div className="mt-9 flex flex-wrap gap-4">
+              <Link
+                href="/contact"
+                className="inline-flex min-h-12 items-center rounded-full px-8 py-3.5 text-base font-bold transition hover:brightness-110"
+                style={{ background: "#14b8a6", color: "#0c1f3f" }}
+              >
+                {CTA_PRIMARY_LABEL}
+              </Link>
+              <Link
+                href="/services"
+                className="inline-flex min-h-12 items-center rounded-full border border-white/60 px-8 py-3.5 text-base font-semibold text-white transition hover:bg-white/10"
+              >
+                View services
+              </Link>
+              <a
+                href={SITE.phoneHref}
+                className="inline-flex min-h-12 items-center px-2 py-3.5 text-base font-semibold text-white underline decoration-white/40 underline-offset-4"
+              >
+                {SITE.phone}
+              </a>
             </div>
           </div>
         </div>
+      </section>
+
+      {/* ── CREDENTIALS STRIP ── verified credentials only (see CREDENTIALS in lib/site.ts). */}
+      <section className="bg-slate-100">
+        <ul className="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-5 text-sm font-semibold sm:px-6 lg:flex-row lg:justify-between lg:gap-6" style={{ color: "#1e3a5f" }}>
+          <li>Chartered Member of IOSH (CMIOSH)</li>
+          <li>Member, Institution of Fire Engineers (MIFireE)</li>
+          <li>Level 4 Diploma in Fire Risk Assessment</li>
+          <li>Level 5 Diploma in Fire Engineering Design</li>
+        </ul>
       </section>
 
       {/* ── COMPLIANCE CHECK PROMO ── */}
       <ComplianceCheckBand />
 
       {/*
-        ── INTRODUCTORY / INDEPENDENT-ADVISER STATEMENT ──
-        Shortened (homepage readability pass) from the original POSITIONING
-        constant in lib/site.ts, which repeated the hero's "one consultancy,
-        two disciplines" framing almost verbatim, right above a heading
-        ("Two Disciplines, Five Services") that says the same thing again.
-        This version keeps only what isn't said elsewhere on the page —
-        compliance as cross-cutting support, and the coverage area — and
-        drops the restated discipline split. lib/site.ts's POSITIONING
-        constant is left as-is (used only in comments now); update this
-        string by hand if the underlying positioning changes.
+        ── SERVICES ── Six photographic headline cards (HOMEPAGE_FEATURED_SERVICES),
+        then a plain row linking every other service from HOMEPAGE_SERVICE_CLUSTERS,
+        so no service page loses its homepage link. Redesigned 16 December 2026.
       */}
-      <div className="bg-slate-50 border-b border-slate-100 py-4 text-center">
-        <p className="mx-auto max-w-3xl px-5 text-sm text-slate-500 sm:px-6">
-          Independent advice on health &amp; safety, construction safety, fire risk assessments, fire engineering and ongoing compliance — working across London, the Home Counties, and the wider UK by arrangement.
-        </p>
-      </div>
-
-      {/*
-        ── SERVICES ──
-        Repositioning PR2. Cards are grouped into the two approved discipline
-        clusters (HOMEPAGE_SERVICE_CLUSTERS, lib/site.ts) rather than one flat
-        row, and sourced from SERVICE_CATEGORIES instead of the hand-typed
-        array this section used to keep locally — that array had already
-        drifted (it was missing Compliance Management's own card). Compliance
-        Management is not a card here by design; it's named in the shortened
-        introductory statement above as cross-cutting support rather than
-        promoted to a sixth headline service.
-      */}
-      <section className="py-20 border-b border-slate-100">
-        <div className="mx-auto max-w-6xl px-5 sm:px-6">
-          <div className="text-center mb-12">
-            <span className="text-xs font-bold uppercase tracking-[0.16em] text-teal-700">Our Services</span>
-            <h2 className="mt-3 text-3xl font-extrabold text-slate-800 sm:text-4xl">
-              Health &amp; Safety, Construction and Fire Safety Consultancy
+      <section id="services" className="border-b border-slate-100 py-20 lg:py-24">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6">
+          <div className="max-w-2xl">
+            <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl" style={{ color: "#0c1f3f" }}>
+              Our services
             </h2>
-            <p className="mt-4 text-lg text-slate-500 max-w-2xl mx-auto">
-              Ten services across workplace and construction health &amp; safety, specialist fire
-              safety, training and ongoing compliance — each with a page setting out exactly what is
-              and is not included.
+            <p className="mt-4 text-lg leading-relaxed text-slate-600">
+              Six ways we help you meet your legal duties and keep people safe.
             </p>
           </div>
-          <div className="space-y-10 mb-10">
-            {HOMEPAGE_SERVICE_CLUSTERS.map((cluster) => (
-              <div key={cluster.label}>
-                <p className="mb-5 text-center text-xs font-bold uppercase tracking-[0.14em] text-teal-700 sm:text-left">
-                  {cluster.label}
-                </p>
-                <div className={`grid gap-5 ${cluster.cards.length >= 3 ? "sm:grid-cols-2 lg:grid-cols-3" : "sm:grid-cols-2"}`}>
-                  {cluster.cards.map((s) => (
-                    <Link
-                      key={s.title}
-                      href={s.href}
-                      className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-teal-100 hover:shadow-md"
-                    >
-                      <span className="text-2xl">{s.icon}</span>
-                      <h3 className="mt-3 text-base font-bold text-slate-800">{s.title}</h3>
-                      <p className="mt-2 text-sm text-slate-500 leading-relaxed">{s.desc}</p>
-                    </Link>
-                  ))}
+          <div className="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+            {HOMEPAGE_FEATURED_SERVICES.map((s) => (
+              <Link
+                key={s.title}
+                href={s.href}
+                className="group block overflow-hidden rounded-2xl bg-white shadow-[0_1px_2px_rgba(12,31,63,0.06),0_12px_32px_-12px_rgba(12,31,63,0.18)] transition hover:-translate-y-0.5"
+              >
+                <div className="relative h-52 overflow-hidden sm:h-56 lg:h-60">
+                  <Image
+                    src={s.image}
+                    alt={s.alt}
+                    fill
+                    sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
+                    className="object-cover transition duration-500 group-hover:scale-105"
+                    style={{ objectPosition: s.position }}
+                  />
                 </div>
-              </div>
+                <div className="p-6">
+                  <p className="text-xs font-bold uppercase tracking-[0.14em] text-teal-700">{s.label}</p>
+                  <h3 className="mt-2 text-xl font-bold leading-snug" style={{ color: "#0c1f3f" }}>{s.title}</h3>
+                  <p className="mt-2 text-base leading-relaxed text-slate-600">{s.desc}</p>
+                  <span className="mt-4 inline-block text-sm font-bold text-teal-700">Find out more &rarr;</span>
+                </div>
+              </Link>
             ))}
           </div>
-          <div className="text-center">
-            <Link
-              href="/services"
-              className="inline-flex items-center rounded-full px-8 py-4 text-base font-bold text-white shadow-lg transition hover:-translate-y-0.5"
-              style={{ background: "linear-gradient(135deg, #0c1f3f, #0ea5a0)" }}
-            >
-              View All Services &rarr;
+          <p className="mt-10 text-base text-slate-600">
+            <span className="font-semibold" style={{ color: "#0c1f3f" }}>More services: </span>
+            {MORE_SERVICES.map((c, n) => (
+              <span key={c.href}>
+                {n > 0 && <span aria-hidden> &middot; </span>}
+                <Link href={c.href} className="font-medium text-teal-700 underline decoration-teal-700/30 underline-offset-4 hover:decoration-teal-700">
+                  {c.title}
+                </Link>
+              </span>
+            ))}
+            <span aria-hidden> &middot; </span>
+            <Link href="/services" className="font-semibold text-teal-700 underline decoration-teal-700/30 underline-offset-4 hover:decoration-teal-700">
+              All services
             </Link>
-          </div>
+          </p>
+        </div>
+      </section>
+
+      {/* ── WHY LION RMS ── three short, verifiable points */}
+      <section className="border-b border-slate-100 py-16 lg:py-20">
+        <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-6 lg:grid-cols-3 lg:gap-14">
+          {[
+            ["01", "Led by a chartered practitioner", "Every assessment is carried out personally by Batir Turakulov CMIOSH MIFireE."],
+            ["02", "Reports you can act on", "Plain English, with actions prioritised so you know what to do first."],
+            ["03", "Records kept in one place", "Findings, actions and evidence tracked in our digital compliance platform."],
+          ].map(([n, t, b]) => (
+            <div key={n}>
+              <p className="text-sm font-bold text-teal-700">{n}</p>
+              <h3 className="mt-2 text-2xl font-bold" style={{ color: "#0c1f3f" }}>{t}</h3>
+              <p className="mt-3 text-base leading-relaxed text-slate-600">{b}</p>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -545,6 +548,11 @@ export default function HomePage() {
               View Services
             </Link>
           </div>
+          <ul className="mt-8 flex flex-col items-center justify-center gap-3 text-base font-semibold text-white sm:flex-row sm:gap-8">
+            <li><a href={SITE.phoneHref} className="underline decoration-white/40 underline-offset-4">Call {SITE.phone}</a></li>
+            <li><a href="https://wa.me/447766317818" className="underline decoration-white/40 underline-offset-4">WhatsApp</a></li>
+            <li><a href={`mailto:${SITE.email}`} className="underline decoration-white/40 underline-offset-4">{SITE.email}</a></li>
+          </ul>
           <p className="mt-5 text-sm">
             <Link href={CTA_SECONDARY_HREF} className="font-semibold underline decoration-teal-400/50 underline-offset-4" style={{ color: "#5be3c0" }}>
               Not sure yet? Take our {CTA_SECONDARY_LABEL.toLowerCase()} &rarr;

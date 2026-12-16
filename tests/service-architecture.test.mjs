@@ -391,19 +391,19 @@ describe("The homepage's Construction Health & Safety card points at the dedicat
     );
   });
 
-  test("the homepage card's visible wording matches the category's `short`", () => {
-    // Pinned so the card cannot drift silently. It was last changed in
-    // November 2026, when the page was retitled "…and Project Assurance" and
-    // `short` was rewritten to lead on the services a construction client
-    // actually buys. Changing `short` is a visible homepage change, so this
-    // assertion is meant to fail and make someone decide, not to be updated
-    // reflexively alongside it.
+  test("the homepage's Construction and Industrial Safety card carries the approved wording", () => {
+    // Pinned so the card cannot drift silently. The homepage redesign of
+    // 16 December 2026 (director-approved preview) replaced the long
+    // category `short` with a one-line card. The category page's own wording
+    // is unchanged; changing this line is a visible homepage change and is
+    // meant to fail and make someone decide.
     const page = html("index");
     assert.match(
       page,
-      /Site inspections, CDM 2015 advisory support, RAMS and construction phase plans, incident investigation and independent project assurance for construction clients, developers and contractors\./,
-      "homepage Construction Health & Safety card wording has changed"
+      /Independent site inspections and audits for construction, factories and warehouses\./,
+      "homepage Construction and Industrial Safety card wording has changed"
     );
+    assert.match(page, /Construction and Industrial Safety/);
   });
 });
 
