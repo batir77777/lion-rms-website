@@ -16,7 +16,7 @@ jobs:
         with:
           node-version: 22
       - name: Hash every authored route with the test's own normaliser, at two different paths
-        shell: bash
+        shell: bash {0}
         run: |
           cat > /tmp/h.mts <<'EOT'
           import fs from "node:fs";
@@ -34,9 +34,13 @@ jobs:
           EOT
           mkdir -p /tmp/d1 /tmp/d2
           echo "##### path 1: $GITHUB_WORKSPACE/head"
-          cd "$GITHUB_WORKSPACE/head" && npm ci >/dev/null 2>&1 && npm run build >/tmp/b1.log 2>&1
-          cp /tmp/h.mts ./h.mts && node --import tsx ./h.mts /tmp/d1
+          cd "$GITHUB_WORKSPACE/head"
+          npm ci >/tmp/ci1.log 2>&1 || { tail -20 /tmp/ci1.log; }
+          npm run build >/tmp/b1.log 2>&1 || { tail -30 /tmp/b1.log; }
+          cp /tmp/h.mts ./h.mts
+          node --import tsx ./h.mts /tmp/d1 || echo "h.mts failed (1)"
           echo "##### path 2: /tmp/another/place/site"
-          mkdir -p /tmp/another/place && cp -R "$GITHUB_WORKSPACE/head" /tmp/another/place/site && cd /tmp/another/place/site && rm -rf .next && npm run build >/tmp/b2.log 2>&1
-          node --import tsx ./h.mts /tmp/d2
-          for f in /tmp/d1/*.txt; do b=$(basename $f); echo "=== diff $b"; diff $f /tmp/d2/$b | head -12 | cut -c1-300; done
+          mkdir -p /tmp/another/place && cp -R "$GITHUB_WORKSPACE/head" /tmp/another/place/site && cd /tmp/another/place/site && rm -rf .next
+          npm run build >/tmp/b2.log 2>&1 || { tail -30 /tmp/b2.log; }
+          node --import tsx ./h.mts /tmp/d2 || echo "h.mts failed (2)"
+          for f in /tmp/d1/*.txt; do b=$(basename $f); echo "=== diff $b"; diff $f /tmp/d2/$b | head -12 | cut -c1-300 || true; done
