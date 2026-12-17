@@ -58,7 +58,7 @@ const SLATE_400_DARK_ALLOWLIST = {
   // fourteen existing uses plus the nested Knowledge Centre section links
   // under the Pages column), plus 2 more for the new Services column's
   // heading and link list. Same #060e1f background, same measured 7.51:1.
-  "components/Footer.tsx": 19, // footer root, body, nav links, Services column, Knowledge Centre sections, credentials, legal line — bg #060e1f throughout (verified 14 Dec 2026: 18 since 31 Oct 2026, the pinned 17 was never updated; 19 from 16 Dec 2026 with the Video guides link, same #060e1f background)
+  "components/Footer.tsx": 18, // footer root, body, nav links, Services column, Knowledge Centre sections, credentials, legal line — bg #060e1f throughout (verified 14 Dec 2026: 18 since 31 Oct 2026, the pinned 17 was never updated; 19 from 16 Dec 2026 with the Video guides link; 18 from 17 Dec 2026, when the two nested Knowledge Centre lists became one built from FOOTER_KNOWLEDGE_LINKS, same #060e1f background, same token)
   "app/guides/[slug]/page.tsx": 1, // dark gradient CTA panel
   "app/glossary/[slug]/page.tsx": 1, // dark gradient CTA panel (PR 4)
   "app/standards/[slug]/page.tsx": 1, // dark gradient CTA panel (PR 5)
@@ -155,7 +155,7 @@ describe("Contrast token regressions", () => {
   test("the allowlist preserves the footer, which is the case most likely to be broken by a blanket fix", () => {
     const footer = fs.readFileSync(path.join(repoRoot, "components/Footer.tsx"), "utf8");
     assert.ok(footer.includes("#060e1f"), "footer background colour changed — re-measure the allowlist");
-    assert.equal(count(footer, "text-slate-400"), 19);
+    assert.equal(count(footer, "text-slate-400"), 18);
     assert.equal(count(footer, "text-slate-500"), 0, "slate-500 on #060e1f would be worse, not better");
   });
 });

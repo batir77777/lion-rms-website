@@ -2,7 +2,20 @@ import Link from "next/link";
 import Logo from "@/components/Logo";
 import { NAV, SITE, CREDENTIALS, COMPANY_INFO_PATH, COVERAGE_FULL, CTA_PRIMARY_LABEL, CTA_SECONDARY_LABEL, CTA_SECONDARY_HREF, FOOTER_SERVICE_LINKS, LION_DIGITAL_URL } from "@/lib/site";
 import { KNOWLEDGE_SECTIONS } from "@/components/KnowledgeCentreNav";
-import { VIDEO_GUIDES_PATH, VIDEO_GUIDES_LABEL } from "@/lib/knowledge-sections";
+import { KNOWLEDGE_PATH, NEWS_PATH } from "@/lib/knowledge-sections";
+
+/*
+ * The Knowledge Centre links shown in the footer (17 December 2026).
+ * Built from the same KNOWLEDGE_SECTIONS array as the section navigation, so
+ * labels and addresses cannot drift from it. Two entries are left out to keep
+ * the column compact: "Overview" (the parent link above already goes there)
+ * and "News" (reachable from the Knowledge Centre; not a reference section).
+ * What remains: Guides, Glossary, Standards, Legislation, Downloads (the free
+ * checklists and templates) and Videos.
+ */
+const FOOTER_KNOWLEDGE_LINKS = KNOWLEDGE_SECTIONS.filter(
+  (section) => section.href !== KNOWLEDGE_PATH && section.href !== NEWS_PATH,
+);
 
 export default function Footer() {
   return (
@@ -80,30 +93,15 @@ export default function Footer() {
                   </Link>
                   {/*
                     Knowledge Centre sections, nested under their parent
-                    (Phase 5A PR 5). The header deliberately carries one entry
-                    for the whole section rather than one per vertical — see
-                    components/KnowledgeCentreNav.tsx — which until now left the
-                    Glossary with no route into it from global navigation at
-                    all. This is the other half of that fix.
+                    (Phase 5A PR 5; switched on for the /knowledge hub on
+                    17 December 2026). The list used to be keyed to "/guides",
+                    which the header stopped pointing at in PR 9, so it never
+                    rendered; only the Video guides link was showing. It is now
+                    keyed to "/knowledge" and carries FOOTER_KNOWLEDGE_LINKS.
                   */}
-                  {/*
-                    Video guides (16 December 2026): one link nested under
-                    Knowledge Centre. The fuller list of sections below is keyed
-                    to "/guides", which the header stopped pointing at in PR 9,
-                    so it does not currently render; it is left as it was.
-                  */}
-                  {n.href === "/knowledge" && (
-                    <ul className="mt-2.5 space-y-2.5 border-l border-slate-800 pl-4">
-                      <li>
-                        <Link href={VIDEO_GUIDES_PATH} className="text-slate-400 transition hover:text-white">
-                          {VIDEO_GUIDES_LABEL}
-                        </Link>
-                      </li>
-                    </ul>
-                  )}
-                  {n.href === "/guides" && (
-                    <ul className="mt-2.5 space-y-2.5 border-l border-slate-800 pl-4">
-                      {KNOWLEDGE_SECTIONS.map((section) => (
+                  {n.href === KNOWLEDGE_PATH && (
+                    <ul className="mt-2.5 space-y-2 border-l border-slate-800 pl-4">
+                      {FOOTER_KNOWLEDGE_LINKS.map((section) => (
                         <li key={section.href}>
                           <Link
                             href={section.href}
@@ -126,9 +124,19 @@ export default function Footer() {
               Coverage
             </h2>
             <p className="text-sm leading-relaxed text-slate-400">{COVERAGE_FULL}</p>
-            <Link href="/sectors" className="mt-3 inline-block text-sm font-semibold text-teal-400 transition hover:text-teal-300">
-              Sectors we serve &rarr;
-            </Link>
+            {/*
+              "Where we work" (17 December 2026): the counties we cover and who
+              enforces fire safety in each. Links to a page that says plainly
+              these are areas covered and visited, not office locations.
+            */}
+            <div className="mt-3 space-y-2 text-sm">
+              <Link href="/coverage" className="block font-semibold text-teal-400 transition hover:text-teal-300">
+                Where we work &rarr;
+              </Link>
+              <Link href="/sectors" className="block font-semibold text-teal-400 transition hover:text-teal-300">
+                Sectors we serve &rarr;
+              </Link>
+            </div>
           </div>
 
           {/* Contact */}
