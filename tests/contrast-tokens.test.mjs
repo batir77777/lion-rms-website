@@ -158,4 +158,18 @@ describe("Contrast token regressions", () => {
     assert.equal(count(footer, "text-slate-400"), 18);
     assert.equal(count(footer, "text-slate-500"), 0, "slate-500 on #060e1f would be worse, not better");
   });
+  test("the Services trigger uses the same active colour as the other primary links", () => {
+    const menu = fs.readFileSync(path.join(repoRoot, "components/ServicesMenu.tsx"), "utf8");
+    const header = fs.readFileSync(path.join(repoRoot, "components/Header.tsx"), "utf8");
+    // Active Services trigger measured 4.02:1 (teal-700 on #dbdde2) on service pages.
+    assert.ok(
+      menu.includes('active ? "text-teal-800"'),
+      "the active Services trigger must use text-teal-800, as the other primary links do"
+    );
+    assert.ok(
+      !menu.includes('active ? "text-teal-700"'),
+      "teal-700 on the header's grey is 4.02:1 and fails AA"
+    );
+    assert.ok(header.includes('? "text-teal-800"'), "the plain active links changed: re-check consistency");
+  });
 });

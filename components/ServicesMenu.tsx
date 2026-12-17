@@ -108,8 +108,15 @@ export default function ServicesMenu({ active }: { active: boolean }) {
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((v) => !v)}
+        /*
+         * The active state is teal-800, matching every other active link in
+         * the primary navigation. teal-700 measured 4.02:1 against the grey
+         * the header takes on over the hero of a service page (axe,
+         * 1280 and 1440 px), below the 4.5:1 AA threshold; teal-800 is about
+         * 5.6:1 on the same grey.
+         */
         className={`relative flex items-center gap-1 rounded-lg px-2 py-2 text-[15px] font-medium whitespace-nowrap transition-colors 2xl:px-3.5 ${
-          active ? "text-teal-700" : "text-slate-600 hover:bg-slate-50 hover:text-navy-900"
+          active ? "text-teal-800" : "text-slate-600 hover:bg-slate-50 hover:text-navy-900"
         }`}
       >
         Services

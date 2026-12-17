@@ -223,20 +223,20 @@ describe("The 404 stays out of the sitemap and out of search", () => {
     const EXPECTED = {
       "/": ["2026-12-16", "9d9e6fe2fb0b2c41"],
       "/about": ["2026-11-01", "17e403fe2a5fb905"],
-      "/services": ["2026-12-16", "1324663937674eea"],
-      "/services/fire-safety": ["2026-12-16", "1b83466e6f2d0c37"],
+      "/services": ["2026-12-16", "6d15ee858b5c991f"],
+      "/services/fire-safety": ["2026-12-16", "42569a9506dcdd3b"],
       // Date moved 2026-12-17: new title, description, credentials, engagement steps, FAQs and links, now including Where we work.
-      "/services/fire-safety-consultancy": ["2026-12-17", "064eba6bf57cacc2"],
-      "/services/fire-engineering": ["2026-12-16", "66ef894b04eabcc0"],
-      "/services/health-safety": ["2026-12-16", "72d14adefe14fa96"],
-      "/services/construction-health-safety": ["2026-12-12", "ac9da9083803291e"],
-      "/services/independent-health-safety-audits": ["2026-10-31", "b4c51e16459dd755"],
+      "/services/fire-safety-consultancy": ["2026-12-17", "9c46dd27eea6bb69"],
+      "/services/fire-engineering": ["2026-12-16", "d16d357f6061371f"],
+      "/services/health-safety": ["2026-12-16", "1211df83abfac241"],
+      "/services/construction-health-safety": ["2026-12-12", "3c15f9f9526c0fb0"],
+      "/services/independent-health-safety-audits": ["2026-10-31", "e7af6909edb9a04c"],
       // Date moved 2026-11-01: the warehousing and construction cards gained
       // images in place of plain teal bands. Two new pictures on the page is
       // something a reader notices, which is the test for moving a date.
-      "/services/manufacturing-industrial-safety": ["2026-11-01", "178551eaea2bacb3"],
-      "/services/health-safety-training": ["2026-12-12", "60be2b71315cb413"],
-      "/services/compliance-support": ["2026-07-29", "4136cd4218c7cefb"],
+      "/services/manufacturing-industrial-safety": ["2026-11-01", "d4b8197a8d9b6094"],
+      "/services/health-safety-training": ["2026-12-12", "4ade50e34095d0e9"],
+      "/services/compliance-support": ["2026-07-29", "33c93a26fec517a6"],
       "/sectors": ["2026-12-16", "ad4145640a760012"],
       "/sectors/residential-blocks-hmos": ["2026-12-15", "e4e0bfd4b5abcd8b"],
       "/sectors/offices-commercial-workplaces": ["2026-07-29", "917c4583487e47e9"],
@@ -264,7 +264,7 @@ describe("The 404 stays out of the sitemap and out of search", () => {
       // the health-safety card that links to it carry hashes from the sandbox
       // build; like every other recorded hash they are to be re-recorded from
       // the owner's Windows build in one step.
-      "/services/legionella-risk-assessment": ["2026-12-16", "2935ed5116e304eb"],
+      "/services/legionella-risk-assessment": ["2026-12-16", "03217d39f2442bfc"],
     };
     assert.equal(Object.keys(EXPECTED).length, 28);
     assert.equal(AUTHORED_ROUTES.length, 28);

@@ -61,6 +61,13 @@
 // differ from these and are not authoritative; compare on Linux with real
 // fonts or on the Vercel build.
 //
+// Header contrast (17 December 2026): the active Services menu trigger moved
+// from teal-700 to teal-800 to clear a WCAG AA contrast failure on the grey
+// header. That is a chrome change with no change to any words, so eleven
+// service pages (the ones that show the trigger as active) took a new hash
+// and every `lastModified` date was left as it was. The new hashes come from
+// one real-font CI build of that change on top of main.
+//
 // ---------------------------------------------------------------------------
 // UPDATING A DATE
 // ---------------------------------------------------------------------------
@@ -298,7 +305,7 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   },
   "/services": {
     lastModified: "2026-12-16",
-    contentHash: "1324663937674eea",
+    contentHash: "6d15ee858b5c991f",
     source: "4367fa8 \u2014 What clients receive moved here from the homepage",
   },
   // Hero layout fix and Knowledge Centre video guide (16 December 2026): every
@@ -323,37 +330,37 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   // visible content is unchanged. All nine hashes are from a real-font Linux CI run.
   "/services/fire-safety": {
     lastModified: "2026-12-16",
-    contentHash: "1b83466e6f2d0c37",
+    contentHash: "42569a9506dcdd3b",
     source: "a104a4d \u2014 FRA explainer video preview: click-to-play 53-second video with captions, transcript, knowledge check and quote options on the Fire Risk Assessments page",
   },
   "/services/fire-safety-consultancy": {
     lastModified: "2026-12-17",
-    contentHash: "064eba6bf57cacc2",
+    contentHash: "9c46dd27eea6bb69",
     source: "change-record: 2026-12-17 \u2014 new title and description, credentials, how an engagement works, FAQs and resource links (including Where we work) on the Fire Safety Consultancy page. The other eight service pages changed hash only: the shared service template gained three empty opt-in slots, with no change a reader can see",
   },
   "/services/fire-engineering": {
     lastModified: "2026-12-16",
-    contentHash: "66ef894b04eabcc0",
+    contentHash: "d16d357f6061371f",
     source: "fec18f5 \u2014 site-wide visual refresh: breadcrumbs, a four-step process section and the closing enquiry band on the category pages",
   },
   "/services/health-safety": {
     lastModified: "2026-12-16",
-    contentHash: "72d14adefe14fa96",
+    contentHash: "1211df83abfac241",
     source: "fec18f5 \u2014 site-wide visual refresh: breadcrumbs, a four-step process section and the closing enquiry band on the category pages",
   },
   "/services/construction-health-safety": {
     lastModified: "2026-12-12",
-    contentHash: "ac9da9083803291e",
+    contentHash: "3c15f9f9526c0fb0",
     source: "490712a \u2014 pointer to the IOSH Managing Safely\u00ae course added",
   },
   "/services/independent-health-safety-audits": {
     lastModified: "2026-10-31",
-    contentHash: "b4c51e16459dd755",
+    contentHash: "e7af6909edb9a04c",
     source: "08a563d — new page, carved out of construction-health-safety's audits-monitoring section and health-safety's Workplace Inspections and Audits item",
   },
   "/services/manufacturing-industrial-safety": {
     lastModified: "2026-11-01",
-    contentHash: "178551eaea2bacb3",
+    contentHash: "d4b8197a8d9b6094",
     source: "cd70ce1 — the platform left the card band for the digital-records block, which now carries a genuine screenshot of the demonstration environment; the band is a clean 3x2 of hazards",
   },
   // PROVISIONAL HASH — computed in a Linux sandbox where Google Fonts is
@@ -390,17 +397,17 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   // dishonesty this registry exists to prevent.
   "/services/health-safety-training": {
     lastModified: "2026-12-12",
-    contentHash: "60be2b71315cb413",
+    contentHash: "4ade50e34095d0e9",
     source: "490712a \u2014 IOSH Managing Safely\u00ae pointer added and the scope note now separates it from these sessions",
   },
   "/services/legionella-risk-assessment": {
     lastModified: "2026-12-16",
-    contentHash: "2935ed5116e304eb",
+    contentHash: "03217d39f2442bfc",
     source: "fec18f5 \u2014 site-wide visual refresh: an at-a-glance panel and the closing enquiry band; no change to the scope or the limits stated",
   },
   "/services/compliance-support": {
     lastModified: "2026-07-29",
-    contentHash: "4136cd4218c7cefb",
+    contentHash: "33c93a26fec517a6",
     source: "2caa255 — service pages link related guides instead of insights",
   },
   "/sectors": {
