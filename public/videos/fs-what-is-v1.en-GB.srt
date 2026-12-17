@@ -1,0 +1,93 @@
+1
+00:00:00,300 --> 00:00:02,190
+A fire strategy explains how a
+
+2
+00:00:02,210 --> 00:00:04,360
+building is designed and managed to
+
+3
+00:00:04,380 --> 00:00:06,630
+keep people safe if there is a fire.
+
+4
+00:00:07,140 --> 00:00:09,200
+It sets out how people escape,
+
+5
+00:00:09,220 --> 00:00:11,740
+how fire is detected and warned of,
+
+6
+00:00:12,090 --> 00:00:13,960
+how the structure is protected,
+
+7
+00:00:13,980 --> 00:00:16,840
+and how the fire and rescue
+service gets access.
+
+8
+00:00:17,300 --> 00:00:19,270
+It may follow Approved Document B,
+
+9
+00:00:19,350 --> 00:00:22,000
+a British Standard such as BS 9999,
+
+10
+00:00:22,410 --> 00:00:25,700
+or a fire engineering approach
+for more complex buildings.
+
+11
+00:00:26,310 --> 00:00:28,960
+A strategy is usually
+developed during design,
+
+12
+00:00:29,070 --> 00:00:30,650
+and revisited when the building,
+
+13
+00:00:30,820 --> 00:00:32,070
+or how it is used,
+
+14
+00:00:32,090 --> 00:00:32,800
+changes.
+
+15
+00:00:33,420 --> 00:00:35,220
+When certain building
+work is completed,
+
+16
+00:00:35,240 --> 00:00:37,410
+fire safety information must be handed
+
+17
+00:00:37,430 --> 00:00:39,100
+to the responsible person.
+
+18
+00:00:39,480 --> 00:00:40,830
+It helps those who manage the
+
+19
+00:00:40,850 --> 00:00:43,200
+building understand the
+original design.
+
+20
+00:00:43,840 --> 00:00:45,120
+Every building is different,
+
+21
+00:00:45,140 --> 00:00:46,780
+so a fire strategy should be
+
+22
+00:00:46,800 --> 00:00:48,530
+prepared by someone competent.
+

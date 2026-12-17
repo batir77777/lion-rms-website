@@ -6,8 +6,10 @@ import Reveal from "@/components/Reveal";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import FaqAccordion from "@/components/FaqAccordion";
 import IoshApprovedCentre from "@/components/IoshApprovedCentre";
+import VideoSection from "@/components/VideoSection";
+import { getExplainerVideo, videoGuidePath } from "@/lib/videos";
 import { SITE, SITE_URL, COVERAGE_COUNTIES } from "@/lib/site";
-import { DEFAULT_OG_IMAGE, buildFaqPageSchema } from "@/lib/content-jsonld";
+import { DEFAULT_OG_IMAGE, buildFaqPageSchema, buildVideoObjectSchema } from "@/lib/content-jsonld";
 import { getTrainingCourse, trainingCoursePath, trainingCourseUrl, TRAINING_PATH } from "@/lib/training";
 
 /*
@@ -113,6 +115,9 @@ const RELATED = [
 ];
 
 export default function IoshManagingSafelyPage() {
+  // The explainer video is registered in lib/videos.ts under "iosh-managing-safely" and names this page there
+  // (servicePath). It carries no IOSH logo or Approved Centre Number: those stay in the block below.
+  const video = getExplainerVideo("iosh-managing-safely");
   const courseSchema = {
     "@context": "https://schema.org",
     "@type": "Course",
@@ -135,6 +140,24 @@ export default function IoshManagingSafelyPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(buildFaqPageSchema(FAQS)) }}
       />
+      {video && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(
+              buildVideoObjectSchema({
+                name: video.title,
+                description: video.description,
+                thumbnailPaths: [video.thumbnail, video.ogImage],
+                contentPath: video.mp4,
+                uploadDate: video.uploadDate,
+                durationSeconds: video.durationSeconds,
+                transcript: video.transcript,
+              })
+            ),
+          }}
+        />
+      )}
       <BreadcrumbJsonLd
         items={[
           { name: "Home", path: "/" },
@@ -310,6 +333,11 @@ export default function IoshManagingSafelyPage() {
               </Link>
             </div>
           </div>
+
+          {/* Explainer video, transcript, knowledge check and enquiry options. See components/VideoSection.tsx. */}
+          {video && (
+            <VideoSection video={video} quoteHref={ENQUIRY_HREF} watchHref={videoGuidePath(video)} />
+          )}
 
           {/* FAQ */}
           <div id="faq" className="scroll-mt-28">

@@ -54,15 +54,33 @@ describe("video registry: the set as a whole", () => {
     }
   });
 
-  test("every registered video is named by exactly one service category, which exists", () => {
+  test("every registered video has exactly one service: a category that names it, or a servicePath on the video", () => {
     for (const [key, video] of entries) {
       const named = SERVICE_CATEGORIES.filter((c) => c.video === key);
-      assert.equal(named.length, 1, `registry key "${key}" must be named by exactly one service category`);
+      const bespoke = Boolean(video.servicePath || video.serviceTitle || video.serviceEnquiryHref);
+      if (bespoke) {
+        // A bespoke page (Legionella, the IOSH course) is not a SERVICE_CATEGORIES entry, so the video names it.
+        assert.equal(named.length, 0, `"${key}" sets servicePath and is also named by a category: use one or the other`);
+        assert.ok(video.servicePath && video.serviceTitle && video.serviceEnquiryHref, `"${key}" must set servicePath, serviceTitle and serviceEnquiryHref together`);
+        assert.match(video.servicePath, /^\/[a-z0-9/-]+$/, `"${key}" servicePath must be a clean route`);
+        assert.ok(
+          fs.existsSync(path.join(outDir, `${video.servicePath.replace(/^\//, "")}.html`)),
+          `"${key}" servicePath ${video.servicePath} is not a built route`
+        );
+      } else {
+        assert.equal(named.length, 1, `registry key "${key}" must be named by exactly one service category`);
+      }
       assert.ok(videoService(video), `${video.id} has no related service`);
+      assert.equal(typeof videoService(video).enquiryHref, "string");
     }
     for (const cat of SERVICE_CATEGORIES) {
       if (cat.video) assert.ok(EXPLAINER_VIDEOS[cat.video], `${cat.slug} names an unregistered video "${cat.video}"`);
     }
+  });
+
+  test("a service page carries at most one video, and no two videos share a service", () => {
+    const hrefs = videoGuides().map((v) => videoService(v).href);
+    assert.equal(new Set(hrefs).size, hrefs.length, "two videos are embedded on the same service page");
   });
 
   test("lookup and ordering helpers agree with the registry", () => {

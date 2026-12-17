@@ -6,8 +6,10 @@ import AtAGlance from "@/components/AtAGlance";
 import Reveal from "@/components/Reveal";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import FaqAccordion from "@/components/FaqAccordion";
+import VideoSection from "@/components/VideoSection";
+import { getExplainerVideo, videoGuidePath } from "@/lib/videos";
 import { SITE, SITE_URL, COVERAGE_COUNTIES, COVERAGE_LINE } from "@/lib/site";
-import { DEFAULT_OG_IMAGE, buildFaqPageSchema } from "@/lib/content-jsonld";
+import { DEFAULT_OG_IMAGE, buildFaqPageSchema, buildVideoObjectSchema } from "@/lib/content-jsonld";
 
 /*
  * Legionella Risk Assessment: a dedicated service page.
@@ -156,6 +158,9 @@ const RELATED = [
 ];
 
 export default function LegionellaRiskAssessmentPage() {
+  // The explainer video is registered in lib/videos.ts under "legionella-what-is" and names this page there (servicePath),
+  // so the Knowledge Centre video guide links back here.
+  const video = getExplainerVideo("legionella-what-is");
   const serviceSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -177,6 +182,24 @@ export default function LegionellaRiskAssessmentPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(buildFaqPageSchema(FAQS)) }}
       />
+      {video && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(
+              buildVideoObjectSchema({
+                name: video.title,
+                description: video.description,
+                thumbnailPaths: [video.thumbnail, video.ogImage],
+                contentPath: video.mp4,
+                uploadDate: video.uploadDate,
+                durationSeconds: video.durationSeconds,
+                transcript: video.transcript,
+              })
+            ),
+          }}
+        />
+      )}
       <BreadcrumbJsonLd
         items={[
           { name: "Home", path: "/" },
@@ -342,6 +365,11 @@ export default function LegionellaRiskAssessmentPage() {
               </p>
             </div>
           </div>
+
+          {/* Explainer video, transcript, knowledge check and enquiry options. See components/VideoSection.tsx. */}
+          {video && (
+            <VideoSection video={video} quoteHref={ENQUIRY_HREF} watchHref={videoGuidePath(video)} />
+          )}
 
           {/* FAQ */}
           <div id="faq" className="scroll-mt-28">

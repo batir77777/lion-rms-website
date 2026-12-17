@@ -129,6 +129,12 @@ const ROUTES_ADDED_SINCE_PR10 = [
   // Video guides (16 December 2026): the index and the first video's own page.
   "knowledge/videos",
   "knowledge/videos/what-happens-during-a-fire-risk-assessment",
+  // The five further video guides (17 December 2026, private preview): one watch page each.
+  "knowledge/videos/what-is-a-fire-strategy",
+  "knowledge/videos/what-happens-during-a-health-and-safety-assessment",
+  "knowledge/videos/what-happens-during-a-construction-site-safety-inspection",
+  "knowledge/videos/what-is-a-legionella-risk-assessment",
+  "knowledge/videos/what-is-iosh-managing-safely",
   "services/legionella-risk-assessment",
   "services/fire-engineering",
   "services/fire-safety-consultancy",
@@ -176,7 +182,13 @@ const CONTENT_CHANGED_SINCE_PR10 = new Set([
 // compared against the snapshot below, unchanged. The VideoObject is excluded
 // from the snapshot comparison because it has no snapshot to compare with, and
 // the video's own suite (tests/explainer-video.test.mjs) asserts its content.
-const SCHEMAS_ADDED_SINCE_PR10 = { "services/fire-safety": ["VideoObject"] };
+const SCHEMAS_ADDED_SINCE_PR10 = {
+  "services/fire-safety": ["VideoObject"],
+  // 17 December 2026: the fire engineering, health and safety and construction pages each carry one further video.
+  "services/fire-engineering": ["VideoObject"],
+  "services/health-safety": ["VideoObject"],
+  "services/construction-health-safety": ["VideoObject"],
+};
 const withoutAdded = (route, objs) =>
   objs.filter((o) => !(SCHEMAS_ADDED_SINCE_PR10[route] ?? []).includes(o["@type"]));
 
