@@ -65,7 +65,7 @@ export const FRA_EXPLAINER: ExplainerVideo = {
   id: "what-happens-during-a-fire-risk-assessment",
   title: "What happens during a Fire Risk Assessment?",
   lead: "A 53-second overview of the four steps: prepare, inspect, record and review.",
-  pageTitle: "What happens during a fire risk assessment? A 53-second video guide",
+  pageTitle: "What happens during a fire risk assessment? (Video)",
   pageDescription:
     "Watch a 53-second plain-English guide to a fire risk assessment: prepare, inspect, record, review. With subtitles, a transcript and a short quiz.",
   description:
