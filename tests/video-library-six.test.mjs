@@ -228,7 +228,7 @@ describe("six-video library: jurisdiction line, hub and captions", () => {
 
   test("the fire strategy video says England only, never England and Wales (Welsh reg. 38 differs)", () => {
     const v = videoGuides().find((x) => /fire-strategy/.test(x.id));
-    for (const field of [v.aiDisclosure, v.watchNote, v.quizFootnote]) {
+    for (const field of [v.watchNote, v.quizFootnote]) {
       assert.match(field, /England/);
       assert.doesNotMatch(field, /England and Wales/);
     }
@@ -237,6 +237,19 @@ describe("six-video library: jurisdiction line, hub and captions", () => {
   test("the Knowledge Centre hub lists all six videos in a two-column list", () => {
     const hub = page("/knowledge");
     for (const v of videoGuides()) assert.ok(hub.includes(`href="${videoGuidePath(v)}"`), `${v.id} is missing from the hub`);
+  });
+
+  test("every video carries the same short AI disclosure on its service page and its watch page, and the long wording is gone", () => {
+    const wording = "AI-generated illustrative footage. For educational purposes only.";
+    for (const v of videoGuides()) {
+      assert.equal(v.aiDisclosure, wording, `${v.id} has its own disclosure wording`);
+      for (const route of [videoGuidePath(v), videoService(v).href]) {
+        const html = page(route);
+        const caption = [...html.matchAll(/<figcaption[^>]*>([\s\S]*?)<\/figcaption>/g)].map((m) => m[1]).filter((c) => /AI-generated/.test(c));
+        assert.deepEqual(caption, [wording], `${route}: expected exactly one disclosure caption`);
+        assert.doesNotMatch(visibleText(html), /AI-generated narration/, `${route}: the long disclosure is still visible`);
+      }
+    }
   });
 
   test("captions never write the course name without its registered mark", () => {

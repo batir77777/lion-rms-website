@@ -58,7 +58,7 @@ export default function VideoSection({
           captions={video.captions}
           durationLabel={`${video.durationSeconds} seconds`}
         />
-        <figcaption className="mt-3 text-sm leading-relaxed text-slate-600">{video.aiDisclosure}</figcaption>
+        <figcaption className="mt-3 text-[13px] leading-snug text-slate-600">{video.aiDisclosure}</figcaption>
         <noscript>
           <p className="mt-2 text-sm text-slate-700">
             <a href={video.mp4} className="font-semibold underline underline-offset-4">

@@ -89,6 +89,13 @@ export interface ExplainerVideo {
   enquiryBody?: string;
 }
 
+/**
+ * The one AI disclosure line shown under every video, on the service pages and
+ * on the dedicated watch pages alike. It is a single constant so the six cannot
+ * drift apart. The director's wording, 17 December 2026.
+ */
+export const AI_DISCLOSURE = "AI-generated illustrative footage. For educational purposes only.";
+
 export const FRA_EXPLAINER: ExplainerVideo = {
   id: "what-happens-during-a-fire-risk-assessment",
   title: "What happens during a Fire Risk Assessment?",
@@ -123,8 +130,7 @@ export const FRA_EXPLAINER: ExplainerVideo = {
     "Four steps are shown on screen (Prepare, Inspect, Record, Review) with short checklists, then the Lion RMS logo and website address.",
   visualDescription:
     "An assessor walks an office corridor with fire exit doors, looks at a storeroom, opens a timber fire door fitted with a door closer, and checks a ceiling smoke detector and a red manual call point while making notes on a tablet.",
-  aiDisclosure:
-    "Illustrative AI-generated footage and AI-generated narration. General information for England and Wales; not a substitute for a professional assessment.",
+  aiDisclosure: AI_DISCLOSURE,
   watchNote:
     "General information for England and Wales. It is not a fire risk assessment, and it cannot tell you what your own building needs.",
   quiz: [
@@ -199,7 +205,7 @@ export const FS_WHAT_IS_EXPLAINER: ExplainerVideo = {
   ],
   onScreenText: "Four steps are shown on screen (Purpose, Contents, Guidance, Handover) with short checklists, then the Lion RMS logo and website address.",
   visualDescription: "Exterior of a modern mid-rise mixed-use building at dusk with a glazed facade (illustrative AI-generated footage at the opening and close), four step cards (Purpose, Contents, Guidance, Handover) and the Lion RMS end card.",
-  aiDisclosure: "Illustrative AI-generated footage and AI-generated narration. General information for England; not a substitute for professional advice.",
+  aiDisclosure: AI_DISCLOSURE,
   watchNote:
     "General information for England. It is not a fire strategy, and it cannot tell you what your own building needs.",
   quizFootnote:
@@ -271,7 +277,7 @@ export const HS_WHAT_HAPPENS_EXPLAINER: ExplainerVideo = {
   ],
   onScreenText: "Four steps are shown on screen (Prepare, Observe, Record, Review) with short checklists, then the Lion RMS logo and website address.",
   visualDescription: "A consultant in a high-visibility vest walking a marked pedestrian route through a light manufacturing workshop with a tablet (illustrative AI-generated footage at the opening and close), four step cards (Prepare, Observe, Record, Review) and the Lion RMS end card.",
-  aiDisclosure: "Illustrative AI-generated footage and AI-generated narration. General information for Great Britain; not a substitute for a professional assessment.",
+  aiDisclosure: AI_DISCLOSURE,
   watchNote:
     "General information for Great Britain. It is not a health and safety assessment, and it cannot tell you what your own workplace needs.",
   quizFootnote:
@@ -346,7 +352,7 @@ export const CONSTRUCTION_INSPECTION_EXPLAINER: ExplainerVideo = {
   ],
   onScreenText: "Four steps are shown on screen (Prepare, Walk, Record, Follow up) with short checklists, then the Lion RMS logo and website address.",
   visualDescription: "An inspector in orange high-visibility clothing, hard hat and safety glasses walking a construction site with scaffolding, holding a clipboard (illustrative AI-generated footage at the opening and close), four step cards (Prepare, Walk, Record, Follow up) and the Lion RMS end card.",
-  aiDisclosure: "Illustrative AI-generated footage and AI-generated narration. General information for Great Britain; not a substitute for a professional assessment.",
+  aiDisclosure: AI_DISCLOSURE,
   watchNote:
     "General information for Great Britain. It is not a site inspection, and it cannot tell you what your own site needs.",
   quizFootnote:
@@ -421,7 +427,7 @@ export const LEGIONELLA_WHAT_IS_EXPLAINER: ExplainerVideo = {
   ],
   onScreenText: "Four steps are shown on screen (Identify, Assess, Control, Review) with short checklists, then the Lion RMS logo and website address, with the line 'Legionella risk assessment and advice only'.",
   visualDescription: "A plant room with a stainless steel hot water cylinder, lagged pipework, valves and a pressure gauge (illustrative AI-generated footage at the opening, middle and close), four step cards (Identify, Assess, Control, Review) and the Lion RMS end card.",
-  aiDisclosure: "Illustrative AI-generated footage and AI-generated narration. General information for Great Britain; not a substitute for a professional assessment.",
+  aiDisclosure: AI_DISCLOSURE,
   servicePath: "/services/legionella-risk-assessment",
   serviceTitle: "Legionella Risk Assessment",
   serviceEnquiryHref: "/contact?service=legionella-risk-assessment",
@@ -500,7 +506,7 @@ export const IOSH_MANAGING_SAFELY_EXPLAINER: ExplainerVideo = {
   ],
   onScreenText: "Four steps are shown on screen (Who for, Covers, Length, Assessed) with short checklists, then the Lion RMS logo, the line 'IOSH Managing Safely® is an IOSH course' and the website address.",
   visualDescription: "A training room with a facilitator at a flipchart and four delegates in high-visibility clothing around a table (illustrative AI-generated footage at the opening and close), four step cards (Who for, Covers, Length, Assessed) and the Lion RMS end card.",
-  aiDisclosure: "Illustrative AI-generated footage and AI-generated narration. General information about the course. IOSH Managing Safely® is an IOSH course; IOSH sets its content, assessment and certification.",
+  aiDisclosure: AI_DISCLOSURE,
   servicePath: "/training/iosh-managing-safely",
   serviceTitle: "IOSH Managing Safely®",
   serviceEnquiryHref: "/contact?service=iosh-managing-safely",
