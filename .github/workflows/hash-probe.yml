@@ -15,20 +15,25 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Install and build (same as the gate)
+      - name: Build twice, compare the two hard-to-hash pages
         working-directory: head
+        shell: bash
         run: |
           npm ci
-          npm run build
-      - name: Hashes
-        working-directory: head
-        run: npm run sitemap:hashes || true
-      - name: Full suite exactly as the gate runs it
-        working-directory: head
-        shell: bash
-        run: node --import tsx --test --test-concurrency=1 --test-reporter=tap tests/*.test.mjs > "$GITHUB_WORKSPACE/head-tap.txt" 2>&1 || true
-      - name: Show failures
-        shell: bash
-        run: |
-          grep -nE "^\s*not ok" "$GITHUB_WORKSPACE/head-tap.txt" | head -20
-          grep -n -B2 -A25 "not ok .*every recorded hash" "$GITHUB_WORKSPACE/head-tap.txt" | head -80
+          cat > /tmp/norm.mts <<'EOT'
+          import fs from "node:fs";
+          import { normalisePageHtml } from "/home/runner/work/lion-rms-website/lion-rms-website/head/lib/page-dates.ts";
+          const [,, src, dst] = process.argv;
+          fs.writeFileSync(dst, normalisePageHtml(fs.readFileSync(src, "utf8")).replace(/></g, ">\n<").replace(/\\n/g, "\\n\n"));
+          EOT
+          for n in A B; do
+            rm -rf .next
+            npm run build > /tmp/build-$n.log 2>&1
+            for r in training/iosh-managing-safely services/legionella-risk-assessment services/health-safety; do
+              node --import tsx /tmp/norm.mts .next/server/app/$r.html /tmp/$n-$(basename $r).txt
+            done
+          done
+          for r in iosh-managing-safely legionella-risk-assessment health-safety; do
+            echo "=== $r"; diff /tmp/A-$r.txt /tmp/B-$r.txt | head -40 | cut -c1-300 || true
+            echo "--- sha: $(sha256sum /tmp/A-$r.txt | cut -c1-16) $(sha256sum /tmp/B-$r.txt | cut -c1-16)"
+          done
