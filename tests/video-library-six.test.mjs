@@ -68,7 +68,7 @@ describe("six-video library: the set", () => {
     }
   });
 
-  test("the video index lists all six, and the index page is the only listing that links to every watch page", () => {
+  test("the video index lists all six", () => {
     const html = page("/knowledge/videos");
     for (const v of videoGuides()) assert.ok(html.includes(`href="${videoGuidePath(v)}"`), `${v.id} missing from the index`);
   });
@@ -200,5 +200,42 @@ describe("six-video library: claims the pages must not make", () => {
   test("the construction video states no inspection interval", () => {
     const v = EXPLAINER_VIDEOS["construction-inspection"];
     assert.doesNotMatch(textOf(v), /\b(7|seven)[- ]day|weekly|every (seven|7) days|every week/i);
+  });
+});
+
+describe("six-video library: jurisdiction line, hub and captions", () => {
+  test("the first video keeps the original quiz footnote; each further video shows its own", () => {
+    const fraWatch = visibleText(page("/knowledge/videos/" + FRA_EXPLAINER.id));
+    assert.ok(
+      fraWatch.includes("General information for England and Wales. Different legislation applies in Scotland and Northern Ireland. This is not a fire risk assessment and is not advice on any particular premises."),
+      "the first video's quiz footnote changed",
+    );
+    assert.equal(FRA_EXPLAINER.quizFootnote, undefined, "the first video must keep the component default");
+    for (const v of videoGuides().filter((x) => x.id !== FRA_EXPLAINER.id)) {
+      assert.ok(v.quizFootnote, `${v.id} has no quizFootnote`);
+      const text = visibleText(page(videoGuidePath(v))).replace(/\s+/g, " ");
+      assert.ok(text.includes(v.quizFootnote), `${v.id}: the watch page does not show its own footnote`);
+      assert.equal(/not a fire risk assessment/.test(text), v.id === FRA_EXPLAINER.id, `${v.id}: shows the wrong 'not a ...' line`);
+    }
+  });
+
+  test("the fire strategy video says England only, never England and Wales (Welsh reg. 38 differs)", () => {
+    const v = videoGuides().find((x) => /fire-strategy/.test(x.id));
+    for (const field of [v.aiDisclosure, v.watchNote, v.quizFootnote]) {
+      assert.match(field, /England/);
+      assert.doesNotMatch(field, /England and Wales/);
+    }
+  });
+
+  test("the Knowledge Centre hub lists all six videos in a two-column list", () => {
+    const hub = page("/knowledge");
+    for (const v of videoGuides()) assert.ok(hub.includes(`href="${videoGuidePath(v)}"`), `${v.id} is missing from the hub`);
+  });
+
+  test("captions never write the course name without its registered mark", () => {
+    for (const ext of ["vtt", "srt"]) {
+      const text = read(path.join(repoRoot, "public/videos", `managing-safely-v1.en-GB.${ext}`)).replace(/\r?\n/g, " ");
+      assert.doesNotMatch(text, /Managing Safely(?!®)/, `${ext}: Managing Safely without ®`);
+    }
   });
 });

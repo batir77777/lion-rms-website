@@ -63,29 +63,40 @@ export default function VideoGuidesPage() {
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-16">
           <KnowledgeCentreNav current={VIDEO_GUIDES_PATH} />
 
-          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <p className="mb-6 text-sm font-semibold text-slate-600">
+            {videos.length} video guides · each under a minute · subtitled, with a transcript and a quick knowledge check
+          </p>
+
+          {/*
+            Compact cards: one column on a phone, two on a tablet, three on a desktop. The poster is cropped to a
+            fixed 16:9 frame so every card is the same height whatever the poster, and the summary is limited to
+            three lines so six cards stay scannable. The full summary is on the watch page.
+          */}
+          <ul className="grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
             {videos.map((v) => (
               <li key={v.id}>
                 <Link
                   href={videoGuidePath(v)}
-                  className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:border-teal-200 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
+                  className="group flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white transition hover:border-teal-200 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
                 >
                   <Image
                     src={v.poster}
                     alt=""
                     width={v.posterWidth}
                     height={v.posterHeight}
-                    sizes="(min-width: 640px) 480px, 100vw"
-                    className="h-auto w-full"
+                    sizes="(min-width: 1024px) 352px, (min-width: 640px) 45vw, 100vw"
+                    className="aspect-video h-auto w-full object-cover"
                   />
-                  <span className="flex flex-1 flex-col p-6">
+                  <span className="flex flex-1 flex-col p-4 sm:p-5">
                     <span className="text-xs font-bold uppercase tracking-[0.14em] text-teal-700">
                       Video · {v.durationSeconds} seconds
                     </span>
-                    <span className="mt-2 text-lg font-bold text-navy-900 group-hover:text-teal-700">{v.title}</span>
-                    <span className="mt-2 text-sm leading-relaxed text-slate-600">{v.lead}</span>
+                    <span className="mt-1.5 text-base font-bold leading-snug text-navy-900 group-hover:text-teal-700">
+                      {v.title}
+                    </span>
+                    <span className="mt-1.5 line-clamp-3 text-sm leading-relaxed text-slate-600">{v.lead}</span>
                     {videoService(v) && (
-                      <span className="mt-3 text-xs font-semibold text-slate-500">
+                      <span className="mt-auto pt-3 text-xs font-semibold text-slate-500">
                         Service: {videoService(v)?.title}
                       </span>
                     )}

@@ -75,6 +75,12 @@ export interface ExplainerVideo {
    */
   watchNote?: string;
   /**
+   * Optional. The line under the knowledge check. When absent the component's original wording is used
+   * (England and Wales, not a fire risk assessment), which is what the first video relies on, so its output
+   * is unchanged. Every later video sets its own, because its jurisdiction and its subject differ.
+   */
+  quizFootnote?: string;
+  /**
    * OPTIONAL. The heading and sentence in the enquiry block under the quiz.
    * Absent: "Talk to us about your premises" and the building wording, which
    * is what the Fire Risk Assessment video has always shown.
@@ -196,6 +202,8 @@ export const FS_WHAT_IS_EXPLAINER: ExplainerVideo = {
   aiDisclosure: "Illustrative AI-generated footage and AI-generated narration. General information for England; not a substitute for professional advice.",
   watchNote:
     "General information for England. It is not a fire strategy, and it cannot tell you what your own building needs.",
+  quizFootnote:
+    "General information for England. Different legislation applies in Wales, Scotland and Northern Ireland. This is not a fire strategy and is not advice on any particular building.",
   quiz: [
     {
       question: "What is a fire strategy?",
@@ -266,6 +274,8 @@ export const HS_WHAT_HAPPENS_EXPLAINER: ExplainerVideo = {
   aiDisclosure: "Illustrative AI-generated footage and AI-generated narration. General information for Great Britain; not a substitute for a professional assessment.",
   watchNote:
     "General information for Great Britain. It is not a health and safety assessment, and it cannot tell you what your own workplace needs.",
+  quizFootnote:
+    "General information for Great Britain. Northern Ireland has its own legislation. This is not a health and safety assessment and is not advice on any particular workplace.",
   enquiryHeading: "Talk to us about your workplace",
   enquiryBody:
     "Tell us about the workplace and what you need. Every workplace is different, so the scope depends on your activities and your workforce.",
@@ -339,6 +349,8 @@ export const CONSTRUCTION_INSPECTION_EXPLAINER: ExplainerVideo = {
   aiDisclosure: "Illustrative AI-generated footage and AI-generated narration. General information for Great Britain; not a substitute for a professional assessment.",
   watchNote:
     "General information for Great Britain. It is not a site inspection, and it cannot tell you what your own site needs.",
+  quizFootnote:
+    "General information for Great Britain. Northern Ireland has its own legislation. This is not a site inspection and is not advice on any particular site.",
   enquiryHeading: "Talk to us about your site",
   enquiryBody:
     "Tell us about the project and what you need. Every site is different, so the scope depends on the work under way.",
@@ -415,6 +427,8 @@ export const LEGIONELLA_WHAT_IS_EXPLAINER: ExplainerVideo = {
   serviceEnquiryHref: "/contact?service=legionella-risk-assessment",
   watchNote:
     "General information for Great Britain. It is not a legionella risk assessment, and it cannot tell you what your own water systems need.",
+  quizFootnote:
+    "General information for Great Britain. Northern Ireland has its own legislation. This is not a Legionella risk assessment and is not advice on any particular water system.",
   enquiryHeading: "Talk to us about your water systems",
   enquiryBody:
     "Tell us about the property or premises and its water system, and we will confirm what the assessment involves.",
@@ -491,6 +505,8 @@ export const IOSH_MANAGING_SAFELY_EXPLAINER: ExplainerVideo = {
   serviceTitle: "IOSH Managing Safely®",
   serviceEnquiryHref: "/contact?service=iosh-managing-safely",
   watchNote:
+    "General information about the course. IOSH Managing Safely® is an IOSH course; IOSH sets its content, assessment and certification.",
+  quizFootnote:
     "General information about the course. IOSH Managing Safely® is an IOSH course; IOSH sets its content, assessment and certification.",
   enquiryHeading: "Talk to us about training for your team",
   enquiryBody:

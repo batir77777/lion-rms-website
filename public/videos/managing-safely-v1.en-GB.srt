@@ -1,6 +1,6 @@
 1
 00:00:00,300 --> 00:00:02,340
-IOSH Managing Safely is a health
+IOSH Managing Safely® is a health
 
 2
 00:00:02,360 --> 00:00:04,690

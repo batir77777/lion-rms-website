@@ -112,6 +112,7 @@ export default function VideoSection({
           quoteHref={quoteHref}
           quoteLabel={CTA_PRIMARY_LABEL}
           enquiryHref="/contact"
+          footnote={video.quizFootnote}
           headingLevel={showHeading ? 3 : 2}
         />
       </div>

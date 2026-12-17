@@ -111,12 +111,13 @@ describe("video registry: the set as a whole", () => {
     }
   });
 
-  test("the hub panel links to the newest videos, at most three", () => {
+  test("the hub panel links to every video guide, once each", () => {
+    // Six short videos fit a two-column list, so the hub shows them all; the FRA video is not pushed off by newer ones.
     const html = read(path.join(outDir, "knowledge.html"));
-    const shown = latestVideoGuides(3);
-    for (const v of shown) assert.ok(html.includes(`href="${videoGuidePath(v)}"`), `${v.id} is missing from the hub`);
-    const linked = videoGuides().filter((v) => html.includes(`href="${videoGuidePath(v)}"`));
-    assert.equal(linked.length, shown.length, "the hub panel shows more or fewer than the newest three videos");
+    for (const v of videoGuides()) {
+      const hits = html.split(`href="${videoGuidePath(v)}"`).length - 1;
+      assert.equal(hits, 1, `${v.id}: expected one hub link, found ${hits}`);
+    }
   });
 });
 

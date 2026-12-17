@@ -24,6 +24,7 @@ export default function KnowledgeCheck({
   quoteHref,
   quoteLabel,
   enquiryHref,
+  footnote,
   headingLevel = 3,
 }: {
   /* 3 under a section heading (the service page); 2 where no section heading precedes it. */
@@ -32,6 +33,8 @@ export default function KnowledgeCheck({
   quoteHref: string;
   quoteLabel: string;
   enquiryHref: string;
+  /* Overrides the default line under the quiz (England and Wales, fire risk assessment). */
+  footnote?: string;
 }) {
   const Heading = headingLevel === 2 ? "h2" : "h3";
   const [answers, setAnswers] = useState<(number | null)[]>(() => questions.map(() => null));
@@ -149,7 +152,8 @@ export default function KnowledgeCheck({
       )}
 
       <p className="mt-6 text-sm leading-relaxed text-slate-600">
-        General information for England and Wales. Different legislation applies in Scotland and Northern Ireland. This is not a fire risk assessment and is not advice on any particular premises.
+        {footnote ??
+          "General information for England and Wales. Different legislation applies in Scotland and Northern Ireland. This is not a fire risk assessment and is not advice on any particular premises."}
       </p>
       <noscript>
         <p className="mt-3 text-sm leading-relaxed text-slate-700">
