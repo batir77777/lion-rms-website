@@ -226,7 +226,7 @@ describe("The 404 stays out of the sitemap and out of search", () => {
       "/services": ["2026-12-16", "e88e88a739c143c6"],
       "/services/fire-safety": ["2026-12-16", "f6293928f9947f02"],
       // Date moved 2026-12-17: new title, description, credentials, engagement steps, FAQs and links, now including Where we work.
-      "/services/fire-safety-consultancy": ["2026-12-17", "dbfc4de4d43d6203"],
+      "/services/fire-safety-consultancy": ["2026-12-17", "139a96ac2a1de0d3"],
       "/services/fire-engineering": ["2026-12-16", "3a053c7d776d2c01"],
       "/services/health-safety": ["2026-12-16", "96dbb7172462b9cf"],
       "/services/construction-health-safety": ["2026-12-12", "a6194b3b24b96c63"],
@@ -250,7 +250,7 @@ describe("The 404 stays out of the sitemap and out of search", () => {
       "/check": ["2026-08-01", "9a8eb38524af27e0"],
       "/contact": ["2026-12-14", "3d0b19b38ce621c5"],
       // Where we work page, 2026-12-17.
-      "/coverage": ["2026-12-17", "0000000000000000"],
+      "/coverage": ["2026-12-17", "270c1d24ebc1a72e"],
       // IOSH Managing Safely® training section, 2026-12-12. The four date moves
       // above (/, health-safety, construction-health-safety, health-safety-
       // training) are reader-visible additions. Their hashes, and every other

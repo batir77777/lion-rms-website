@@ -322,7 +322,7 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   },
   "/services/fire-safety-consultancy": {
     lastModified: "2026-12-17",
-    contentHash: "dbfc4de4d43d6203",
+    contentHash: "139a96ac2a1de0d3",
     source: "change-record: 2026-12-17 \u2014 new title and description, credentials, how an engagement works, FAQs and resource links (including Where we work) on the Fire Safety Consultancy page. The other eight service pages changed hash only: the shared service template gained three empty opt-in slots, with no change a reader can see",
   },
   "/services/fire-engineering": {
@@ -469,7 +469,7 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   },
   "/coverage": {
     lastModified: "2026-12-17",
-    contentHash: "0000000000000000",
+    contentHash: "270c1d24ebc1a72e",
     source: "change-record: 2026-12-17 \u2014 new Where we work page for London and the Home Counties: enforcing authorities checked against each authority\u2019s website, article 25 exceptions, housing-authority note, no local-office wording",
   },
 };
