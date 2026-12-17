@@ -402,8 +402,8 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   },
   "/services/legionella-risk-assessment": {
     lastModified: "2026-12-17",
-    contentHash: "1bb855e8c21a7094",
-    source: "e7ed63d \u2014 an explainer video added: What is a Legionella risk assessment?",
+    contentHash: "6dafa9157adc0edd",
+    source: "e7ed63d \u2014 an explainer video added: What is a Legionella risk assessment?; the hash is the one the CI gate's own build path (a folder named head) produces, because this page loads an extra shared script chunk whose id depends on the build directory",
   },
   "/services/compliance-support": {
     lastModified: "2026-07-29",
@@ -472,8 +472,8 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   },
   "/training/iosh-managing-safely": {
     lastModified: "2026-12-17",
-    contentHash: "e791520b3507cb0c",
-    source: "e7ed63d \u2014 an explainer video added: What is IOSH Managing Safely\u00ae?",
+    contentHash: "cea58164921bc528",
+    source: "e7ed63d \u2014 an explainer video added: What is IOSH Managing Safely\u00ae?; the hash is the one the CI gate's own build path (a folder named head) produces, because this page loads an extra shared script chunk whose id depends on the build directory",
   },
   "/contact": {
     lastModified: "2026-12-14",

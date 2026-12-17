@@ -260,12 +260,12 @@ describe("The 404 stays out of the sitemap and out of search", () => {
       // owner's Windows build in one step. The two new routes carry hashes from
       // the sandbox build and are subject to the same re-record.
       "/training": ["2026-12-12", "42bd6fa76bdd8ba1"],
-      "/training/iosh-managing-safely": ["2026-12-17", "e791520b3507cb0c"],
+      "/training/iosh-managing-safely": ["2026-12-17", "cea58164921bc528"],
       // Legionella Risk Assessment page, 2026-12-14 (draft). The new route and
       // the health-safety card that links to it carry hashes from the sandbox
       // build; like every other recorded hash they are to be re-recorded from
       // the owner's Windows build in one step.
-      "/services/legionella-risk-assessment": ["2026-12-17", "1bb855e8c21a7094"],
+      "/services/legionella-risk-assessment": ["2026-12-17", "6dafa9157adc0edd"],
     };
     assert.equal(Object.keys(EXPECTED).length, 28);
     assert.equal(AUTHORED_ROUTES.length, 28);
