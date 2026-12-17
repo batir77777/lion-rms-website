@@ -219,6 +219,13 @@ describe("six-video library: jurisdiction line, hub and captions", () => {
     }
   });
 
+  test("the first video's pages carry no footnote prop at all (an undefined prop would change their serialised data and hash)", () => {
+    for (const route of ["/services/fire-safety", "/knowledge/videos/" + FRA_EXPLAINER.id]) {
+      const html = page(route);
+      assert.ok(!/footnote/.test(html), `${route} now carries a footnote prop in its serialised data`);
+    }
+  });
+
   test("the fire strategy video says England only, never England and Wales (Welsh reg. 38 differs)", () => {
     const v = videoGuides().find((x) => /fire-strategy/.test(x.id));
     for (const field of [v.aiDisclosure, v.watchNote, v.quizFootnote]) {

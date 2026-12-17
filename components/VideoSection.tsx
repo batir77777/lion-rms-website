@@ -112,7 +112,9 @@ export default function VideoSection({
           quoteHref={quoteHref}
           quoteLabel={CTA_PRIMARY_LABEL}
           enquiryHref="/contact"
-          footnote={video.quizFootnote}
+          /* Spread only when set: an explicit undefined prop would add "$undefined" to the
+             page's serialised data and change the first video's page for no visible reason. */
+          {...(video.quizFootnote ? { footnote: video.quizFootnote } : {})}
           headingLevel={showHeading ? 3 : 2}
         />
       </div>
