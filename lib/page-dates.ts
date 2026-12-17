@@ -340,17 +340,17 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   },
   "/services/fire-engineering": {
     lastModified: "2026-12-17",
-    contentHash: "825a757435ae577b",
+    contentHash: "06f3e69adfc2d226",
     source: "e7ed63d \u2014 an explainer video added: What is a fire strategy?",
   },
   "/services/health-safety": {
     lastModified: "2026-12-17",
-    contentHash: "9b88970130cc65c6",
+    contentHash: "e156851814be1dbf",
     source: "e7ed63d \u2014 an explainer video added: What happens during a health and safety assessment?",
   },
   "/services/construction-health-safety": {
     lastModified: "2026-12-17",
-    contentHash: "6bce4b0905e536cc",
+    contentHash: "6f63090afcdc24db",
     source: "e7ed63d \u2014 an explainer video added: What happens during a construction site safety inspection?",
   },
   "/services/independent-health-safety-audits": {
@@ -402,7 +402,7 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   },
   "/services/legionella-risk-assessment": {
     lastModified: "2026-12-17",
-    contentHash: "fd276300ead50376",
+    contentHash: "1bb855e8c21a7094",
     source: "e7ed63d \u2014 an explainer video added: What is a Legionella risk assessment?",
   },
   "/services/compliance-support": {
@@ -472,7 +472,7 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   },
   "/training/iosh-managing-safely": {
     lastModified: "2026-12-17",
-    contentHash: "7015c1ba20e731c7",
+    contentHash: "e791520b3507cb0c",
     source: "e7ed63d \u2014 an explainer video added: What is IOSH Managing Safely\u00ae?",
   },
   "/contact": {
