@@ -10,7 +10,8 @@ import { KNOWLEDGE_PATH } from "@/lib/knowledge-sections";
 import { getGuide } from "@/lib/guides";
 import { getTerm, displayTerm } from "@/lib/glossary";
 import { getLegislation } from "@/lib/legislation";
-import { getVideoGuide, videoGuidePath, videoGuides, VIDEO_GUIDES_PATH } from "@/lib/videos";
+import { getStandard } from "@/lib/standards";
+import { getVideoGuide, videoGuidePath, videoGuides, videoService, VIDEO_GUIDES_PATH } from "@/lib/videos";
 
 export const dynamicParams = false;
 
@@ -44,6 +45,42 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
+/** What each video's "Keep reading" list links to, by record slug. Missing slugs drop out. */
+const RELATED_READING: Record<
+  string,
+  { guides?: string[]; legislation?: string[]; standards?: string[]; terms?: string[] }
+> = {
+  "what-happens-during-a-fire-risk-assessment": {
+    guides: ["fire-risk-assessments-explained"],
+    legislation: ["regulatory-reform-fire-safety-order-2005"],
+    terms: ["fire-risk-assessment", "responsible-person"],
+  },
+  "what-is-a-fire-strategy": {
+    guides: ["fire-safety-responsibilities-responsible-person"],
+    standards: ["approved-document-b-fire-safety", "bs-9999-fire-safety-buildings"],
+    terms: ["responsible-person"],
+  },
+  "what-happens-during-a-health-and-safety-assessment": {
+    guides: ["health-and-safety-risk-assessment-explained"],
+    legislation: ["management-of-health-and-safety-at-work-regulations-1999"],
+    terms: ["competent-person"],
+  },
+  "what-happens-during-a-construction-site-safety-inspection": {
+    guides: ["health-and-safety-risk-assessment-explained"],
+    legislation: ["health-and-safety-at-work-act-1974"],
+    terms: ["competent-person"],
+  },
+  "what-is-a-legionella-risk-assessment": {
+    legislation: ["health-and-safety-at-work-act-1974"],
+    terms: ["competent-person"],
+  },
+  "what-is-iosh-managing-safely": {
+    guides: ["health-and-safety-risk-assessment-explained"],
+    legislation: ["health-and-safety-at-work-act-1974"],
+    standards: ["hsg65-managing-for-health-and-safety"],
+  },
+};
+
 /*
  * A video's own page in the Knowledge Centre.
  *
@@ -69,17 +106,29 @@ export default async function VideoGuidePage({ params }: { params: Promise<{ slu
   ];
 
   // Related reading is built from the real records, so a renamed or removed
-  // page drops out of this list instead of leaving a dead link.
-  const guide = getGuide("fire-risk-assessments-explained");
-  const term = getTerm("fire-risk-assessment");
-  const person = getTerm("responsible-person");
-  const order = getLegislation("regulatory-reform-fire-safety-order-2005");
+  // page drops out of this list instead of leaving a dead link. What each video
+  // points to is chosen here, by the video's id; the service it explains comes
+  // from the registry (a service category, or the page named on the video).
+  const service = videoService(video);
+  const reading = RELATED_READING[video.id] ?? {};
   const related = [
-    { kind: "Service", title: "Fire Risk Assessments", href: "/services/fire-safety" },
-    guide && { kind: "Guide", title: guide.title, href: `/guides/${guide.slug}` },
-    order && { kind: "Legislation", title: order.title, href: `/legislation/${order.slug}` },
-    term && { kind: "Glossary", title: displayTerm(term), href: `/glossary/${term.slug}` },
-    person && { kind: "Glossary", title: displayTerm(person), href: `/glossary/${person.slug}` },
+    service && { kind: "Service", title: service.title, href: service.href },
+    ...(reading.guides ?? []).map((slug) => {
+      const guide = getGuide(slug);
+      return guide && { kind: "Guide", title: guide.title, href: `/guides/${guide.slug}` };
+    }),
+    ...(reading.legislation ?? []).map((slug) => {
+      const item = getLegislation(slug);
+      return item && { kind: "Legislation", title: item.title, href: `/legislation/${item.slug}` };
+    }),
+    ...(reading.standards ?? []).map((slug) => {
+      const item = getStandard(slug);
+      return item && { kind: "Standard", title: item.title, href: `/standards/${item.slug}` };
+    }),
+    ...(reading.terms ?? []).map((slug) => {
+      const term = getTerm(slug);
+      return term && { kind: "Glossary", title: displayTerm(term), href: `/glossary/${term.slug}` };
+    }),
   ].filter((x): x is { kind: string; title: string; href: string } => Boolean(x));
 
   return (
@@ -122,7 +171,7 @@ export default async function VideoGuidePage({ params }: { params: Promise<{ slu
 
           <VideoSection
             video={video}
-            quoteHref="/contact?service=fire-risk-assessment"
+            quoteHref={service?.enquiryHref ?? "/contact"}
             showHeading={false}
           />
 
@@ -151,8 +200,7 @@ export default async function VideoGuidePage({ params }: { params: Promise<{ slu
               ))}
             </ul>
             <p className="mt-6 text-sm leading-relaxed text-slate-600">
-              General information for England and Wales. It is not a fire risk assessment, and it cannot tell you
-              what your own building needs.
+              {video.watchNote ?? "General information only. It is not an assessment of your own premises."}
             </p>
           </aside>
         </div>

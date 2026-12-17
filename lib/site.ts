@@ -530,6 +530,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     // of escape, Building Regulations advice, design review and change-of-use
     // support as standalone items); PR1 moves only what already existed.
     slug: "fire-engineering",
+    video: "fs-what-is",
     image: IMAGES.fireEngineering,
     imageAlt: "Fire engineer in a hard hat reviewing plans on a tablet in a protected stairwell with illuminated exit signage",
     eyebrow: "Fire Engineering",
@@ -655,6 +656,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
   },
   {
     slug: "health-safety",
+    video: "hs-what-happens",
     image: IMAGES.healthSafety,
     imageAlt: "Organised modern office workstation representing workplace compliance and risk assessment",
     eyebrow: "Health & Safety",
@@ -780,6 +782,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     // the reading order established by FOOTER_SERVICE_LINKS and
     // HOMEPAGE_SERVICE_CLUSTERS below.
     slug: "construction-health-safety",
+    video: "construction-inspection",
     image: IMAGES.healthSafety,
     imageAlt: "Organised modern office workstation representing workplace compliance and risk assessment",
     eyebrow: "Construction Safety",
