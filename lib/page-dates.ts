@@ -339,19 +339,19 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
     source: "change-record: 2026-12-17 \u2014 new title and description, credentials, how an engagement works, FAQs and resource links (including Where we work) on the Fire Safety Consultancy page. The other eight service pages changed hash only: the shared service template gained three empty opt-in slots, with no change a reader can see",
   },
   "/services/fire-engineering": {
-    lastModified: "2026-12-16",
-    contentHash: "d16d357f6061371f",
-    source: "fec18f5 \u2014 site-wide visual refresh: breadcrumbs, a four-step process section and the closing enquiry band on the category pages",
+    lastModified: "2026-12-17",
+    contentHash: "06f3e69adfc2d226",
+    source: "e7ed63d \u2014 an explainer video added: What is a fire strategy?",
   },
   "/services/health-safety": {
-    lastModified: "2026-12-16",
-    contentHash: "1211df83abfac241",
-    source: "fec18f5 \u2014 site-wide visual refresh: breadcrumbs, a four-step process section and the closing enquiry band on the category pages",
+    lastModified: "2026-12-17",
+    contentHash: "e156851814be1dbf",
+    source: "e7ed63d \u2014 an explainer video added: What happens during a health and safety assessment?",
   },
   "/services/construction-health-safety": {
-    lastModified: "2026-12-12",
-    contentHash: "3c15f9f9526c0fb0",
-    source: "490712a \u2014 pointer to the IOSH Managing Safely\u00ae course added",
+    lastModified: "2026-12-17",
+    contentHash: "6f63090afcdc24db",
+    source: "e7ed63d \u2014 an explainer video added: What happens during a construction site safety inspection?",
   },
   "/services/independent-health-safety-audits": {
     lastModified: "2026-10-31",
@@ -401,9 +401,9 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
     source: "490712a \u2014 IOSH Managing Safely\u00ae pointer added and the scope note now separates it from these sessions",
   },
   "/services/legionella-risk-assessment": {
-    lastModified: "2026-12-16",
-    contentHash: "03217d39f2442bfc",
-    source: "fec18f5 \u2014 site-wide visual refresh: an at-a-glance panel and the closing enquiry band; no change to the scope or the limits stated",
+    lastModified: "2026-12-17",
+    contentHash: "6dafa9157adc0edd",
+    source: "e7ed63d \u2014 an explainer video added: What is a Legionella risk assessment?; the hash is the one the CI gate's own build path (a folder named head) produces, because this page loads an extra shared script chunk whose id depends on the build directory",
   },
   "/services/compliance-support": {
     lastModified: "2026-07-29",
@@ -471,9 +471,9 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
     source: "490712a \u2014 new Training index page added with the IOSH Managing Safely\u00ae training section",
   },
   "/training/iosh-managing-safely": {
-    lastModified: "2026-12-12",
-    contentHash: "bcba35ada9279b87",
-    source: "490712a \u2014 new IOSH Managing Safely\u00ae course page added",
+    lastModified: "2026-12-17",
+    contentHash: "cea58164921bc528",
+    source: "e7ed63d \u2014 an explainer video added: What is IOSH Managing Safely\u00ae?; the hash is the one the CI gate's own build path (a folder named head) produces, because this page loads an extra shared script chunk whose id depends on the build directory",
   },
   "/contact": {
     lastModified: "2026-12-14",

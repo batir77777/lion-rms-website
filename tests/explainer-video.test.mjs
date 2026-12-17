@@ -127,11 +127,19 @@ describe("explainer video: Fire Risk Assessments service page", () => {
 });
 
 describe("explainer video: scope", () => {
-  test("no other service page contains a <video> element or VideoObject", () => {
+  test("only the service pages that name a video contain a <video> element or VideoObject", () => {
+    // The Fire Risk Assessments page carries the first video. The five further videos sit on the fire engineering,
+    // health and safety, construction and Legionella service pages (the IOSH course page is under /training).
+    // Every other service page is unchanged. tests/video-library-six.test.mjs covers the five further videos.
+    const withVideo = new Set([
+      "fire-safety.html",
+      "fire-engineering.html",
+      "health-safety.html",
+      "construction-health-safety.html",
+      "legionella-risk-assessment.html",
+    ]);
     const dir = path.join(outDir, "services");
-    const others = fs
-      .readdirSync(dir)
-      .filter((f) => f.endsWith(".html") && f !== "fire-safety.html");
+    const others = fs.readdirSync(dir).filter((f) => f.endsWith(".html") && !withVideo.has(f));
     assert.ok(others.length > 0);
     for (const f of others) {
       const html = read(path.join(dir, f));
@@ -149,8 +157,9 @@ describe("explainer video: scope", () => {
 describe("video guides: sitemap", () => {
   test("the video is listed once, on its own page, with the index page alongside", () => {
     const xml = read(path.join(outDir, "sitemap.xml.body"));
-    assert.equal((xml.match(/<video:video>/g) ?? []).length, 1);
-    const entry = xml.match(/<url>(?:(?!<\/url>)[\s\S])*<video:video>[\s\S]*?<\/url>/);
+    // Six videos now: one <video:video> each, on its own page. This test is about the first.
+    assert.equal((xml.match(/<video:video>/g) ?? []).length, 6);
+    const entry = xml.match(/<url>(?:(?!<\/url>)[\s\S])*?<loc>https:\/\/www\.lionrms\.uk\/knowledge\/videos\/what-happens-during-a-fire-risk-assessment<\/loc>[\s\S]*?<\/url>/);
     assert.ok(entry, "no <url> block holds the video");
     assert.match(entry[0], /<loc>https:\/\/www\.lionrms\.uk\/knowledge\/videos\/what-happens-during-a-fire-risk-assessment<\/loc>/);
     assert.match(entry[0], /<video:content_loc>https:\/\/www\.lionrms\.uk\/videos\/fra-what-happens-v1-720p\.mp4/);
@@ -236,10 +245,14 @@ describe("video guides: the video's own page in the Knowledge Centre", () => {
     assert.equal((html.match(/<h1\b/g) ?? []).length, 1);
   });
 
-  test("the hub and the service page both link to the video's own page", () => {
+  test("the service page links to the video's own page, and the hub links to every video guide", () => {
     const target = 'href="/knowledge/videos/what-happens-during-a-fire-risk-assessment"';
-    assert.ok(read(path.join(outDir, "knowledge.html")).includes(target), "hub does not link to it");
     assert.ok(pageHtml("fire-safety").includes(target), "service page does not link to it");
+    // The hub panel lists all six (tests/video-registry.test.mjs checks each link once).
+    assert.ok(index().includes(target), "the video index does not link to it");
+    const hub = read(path.join(outDir, "knowledge.html"));
+    assert.ok(hub.includes('href="/knowledge/videos"'), "the hub does not link to the video index");
+    assert.ok(hub.includes(target), "the hub does not link to the FRA video");
   });
 
   test("the six content sections are unchanged; video guides join the nav, footer and search as a seventh destination", () => {

@@ -112,14 +112,20 @@ export default function VideoSection({
           quoteHref={quoteHref}
           quoteLabel={CTA_PRIMARY_LABEL}
           enquiryHref="/contact"
+          /* Spread only when set: an explicit undefined prop would add "$undefined" to the
+             page's serialised data and change the first video's page for no visible reason. */
+          {...(video.quizFootnote ? { footnote: video.quizFootnote } : {})}
           headingLevel={showHeading ? 3 : 2}
         />
       </div>
 
       <div className="mt-8 max-w-4xl rounded-[18px] border border-teal-100 bg-teal-50/60 p-5 sm:p-7">
-        <Heading className="text-xl font-bold text-navy-900">Talk to us about your premises</Heading>
+        <Heading className="text-xl font-bold text-navy-900">
+          {video.enquiryHeading ?? "Talk to us about your premises"}
+        </Heading>
         <p className="mt-1.5 max-w-2xl text-[17px] leading-relaxed text-slate-700">
-          Tell us about the building and what you need. Every building is different, so the scope depends on the premises.
+          {video.enquiryBody ??
+            "Tell us about the building and what you need. Every building is different, so the scope depends on the premises."}
         </p>
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <Link
