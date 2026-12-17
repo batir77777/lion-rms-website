@@ -124,6 +124,8 @@ before(() => {
 // guidesReferencedBy(item) (app/downloads/[slug]/page.tsx), so gaining a
 // referenced guide changes that one route's hash.
 const ROUTES_ADDED_SINCE_PR10 = [
+  // Where we work (16 December 2026, private preview, noindex): a BreadcrumbList only.
+  "coverage",
   // Video guides (16 December 2026): the index and the first video's own page.
   "knowledge/videos",
   "knowledge/videos/what-happens-during-a-fire-risk-assessment",

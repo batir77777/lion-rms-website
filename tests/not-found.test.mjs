@@ -144,7 +144,7 @@ describe("The 404 stays out of the sitemap and out of search", () => {
 
   test("_not-found is not registered as an authored route", async () => {
     const { AUTHORED_ROUTES } = await import("../lib/page-dates");
-    assert.equal(AUTHORED_ROUTES.length, 27);
+    assert.equal(AUTHORED_ROUTES.length, 28);
     assert.equal(
       AUTHORED_ROUTES.some((r) => /not-found|404/.test(r)),
       false
@@ -221,33 +221,36 @@ describe("The 404 stays out of the sitemap and out of search", () => {
      */
     const { AUTHORED_PAGE_DATES, AUTHORED_ROUTES } = await import("../lib/page-dates");
     const EXPECTED = {
-      "/": ["2026-12-16", "58d4f839cedb1db2"],
-      "/about": ["2026-11-01", "d37510e927e331e9"],
-      "/services": ["2026-12-16", "e88e88a739c143c6"],
-      "/services/fire-safety": ["2026-12-16", "c4f94873697447d8"],
-      "/services/fire-safety-consultancy": ["2026-11-01", "801d594cefb61123"],
-      "/services/fire-engineering": ["2026-12-16", "30e55c425601d61c"],
-      "/services/health-safety": ["2026-12-16", "5a544677da370401"],
-      "/services/construction-health-safety": ["2026-12-12", "fd2866bbafc97d83"],
-      "/services/independent-health-safety-audits": ["2026-10-31", "91aae57f4fad6443"],
+      "/": ["2026-12-16", "9d9e6fe2fb0b2c41"],
+      "/about": ["2026-11-01", "17e403fe2a5fb905"],
+      "/services": ["2026-12-16", "1324663937674eea"],
+      "/services/fire-safety": ["2026-12-16", "1b83466e6f2d0c37"],
+      // Date moved 2026-12-17: new title, description, credentials, engagement steps, FAQs and links, now including Where we work.
+      "/services/fire-safety-consultancy": ["2026-12-17", "064eba6bf57cacc2"],
+      "/services/fire-engineering": ["2026-12-16", "66ef894b04eabcc0"],
+      "/services/health-safety": ["2026-12-16", "72d14adefe14fa96"],
+      "/services/construction-health-safety": ["2026-12-12", "ac9da9083803291e"],
+      "/services/independent-health-safety-audits": ["2026-10-31", "b4c51e16459dd755"],
       // Date moved 2026-11-01: the warehousing and construction cards gained
       // images in place of plain teal bands. Two new pictures on the page is
       // something a reader notices, which is the test for moving a date.
-      "/services/manufacturing-industrial-safety": ["2026-11-01", "e815e901d6ed864b"],
-      "/services/health-safety-training": ["2026-12-12", "d4d945de188cd11e"],
-      "/services/compliance-support": ["2026-07-29", "c79a521bd2001ef6"],
-      "/sectors": ["2026-12-16", "0529214e4721f2a0"],
-      "/sectors/residential-blocks-hmos": ["2026-12-15", "3651fb64549b2f31"],
-      "/sectors/offices-commercial-workplaces": ["2026-07-29", "7588b001255d8c8d"],
-      "/sectors/education": ["2026-07-29", "1fdd40b3c4efd9de"],
-      "/sectors/industrial-warehousing": ["2026-10-31", "408ce180679fc0b9"],
-      "/case-studies": ["2026-11-01", "a67ee9f84ff82be5"],
-      "/case-studies/residential-portfolio-fire-risk-assessment": ["2026-11-01", "e772bc33926fd92d"],
-      "/case-studies/mixed-use-fire-strategy-change-of-use": ["2026-11-01", "cafc8e2fde4a9aad"],
-      "/case-studies/multi-site-commercial-compliance-management": ["2026-11-01", "e5b5bd44d87546b5"],
-      "/faq": ["2026-08-01", "44c6b9fbdaa7a40f"],
-      "/check": ["2026-08-01", "9a8eb38524af27e0"],
-      "/contact": ["2026-12-14", "3d0b19b38ce621c5"],
+      "/services/manufacturing-industrial-safety": ["2026-11-01", "178551eaea2bacb3"],
+      "/services/health-safety-training": ["2026-12-12", "60be2b71315cb413"],
+      "/services/compliance-support": ["2026-07-29", "4136cd4218c7cefb"],
+      "/sectors": ["2026-12-16", "ad4145640a760012"],
+      "/sectors/residential-blocks-hmos": ["2026-12-15", "e4e0bfd4b5abcd8b"],
+      "/sectors/offices-commercial-workplaces": ["2026-07-29", "917c4583487e47e9"],
+      "/sectors/education": ["2026-07-29", "33482839d95f26d0"],
+      "/sectors/industrial-warehousing": ["2026-10-31", "5a509dddb68124d1"],
+      "/case-studies": ["2026-11-01", "e5b918964cbb10e5"],
+      "/case-studies/residential-portfolio-fire-risk-assessment": ["2026-11-01", "68073db5cd71a19d"],
+      "/case-studies/mixed-use-fire-strategy-change-of-use": ["2026-11-01", "098bb5333ade2cb4"],
+      "/case-studies/multi-site-commercial-compliance-management": ["2026-11-01", "2fa19af3d646d5fa"],
+      "/faq": ["2026-08-01", "db750f4552e5769c"],
+      "/check": ["2026-08-01", "f01e56bba0b7a88f"],
+      "/contact": ["2026-12-14", "35daabd26700c67b"],
+      // Where we work page, 2026-12-17.
+      "/coverage": ["2026-12-17", "8143cfce9867ed64"],
       // IOSH Managing Safely® training section, 2026-12-12. The four date moves
       // above (/, health-safety, construction-health-safety, health-safety-
       // training) are reader-visible additions. Their hashes, and every other
@@ -255,16 +258,16 @@ describe("The 404 stays out of the sitemap and out of search", () => {
       // the authoritative values, so all of them are to be re-recorded from the
       // owner's Windows build in one step. The two new routes carry hashes from
       // the sandbox build and are subject to the same re-record.
-      "/training": ["2026-12-12", "6876043910d70c3d"],
-      "/training/iosh-managing-safely": ["2026-12-12", "4d3d408859a79355"],
+      "/training": ["2026-12-12", "42bd6fa76bdd8ba1"],
+      "/training/iosh-managing-safely": ["2026-12-12", "bcba35ada9279b87"],
       // Legionella Risk Assessment page, 2026-12-14 (draft). The new route and
       // the health-safety card that links to it carry hashes from the sandbox
       // build; like every other recorded hash they are to be re-recorded from
       // the owner's Windows build in one step.
-      "/services/legionella-risk-assessment": ["2026-12-16", "135d145641d4953c"],
+      "/services/legionella-risk-assessment": ["2026-12-16", "2935ed5116e304eb"],
     };
-    assert.equal(Object.keys(EXPECTED).length, 27);
-    assert.equal(AUTHORED_ROUTES.length, 27);
+    assert.equal(Object.keys(EXPECTED).length, 28);
+    assert.equal(AUTHORED_ROUTES.length, 28);
 
     const wrong = [];
     for (const [route, [date, hash]] of Object.entries(EXPECTED)) {
