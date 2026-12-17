@@ -227,9 +227,10 @@ describe("The 404 stays out of the sitemap and out of search", () => {
       "/services/fire-safety": ["2026-12-16", "42569a9506dcdd3b"],
       // Date moved 2026-12-17: new title, description, credentials, engagement steps, FAQs and links, now including Where we work.
       "/services/fire-safety-consultancy": ["2026-12-17", "9c46dd27eea6bb69"],
-      "/services/fire-engineering": ["2026-12-16", "d16d357f6061371f"],
-      "/services/health-safety": ["2026-12-16", "1211df83abfac241"],
-      "/services/construction-health-safety": ["2026-12-12", "3c15f9f9526c0fb0"],
+      // Dates and hashes moved 2026-12-17 on these five pages: an explainer video was added to each (six-video library).
+      "/services/fire-engineering": ["2026-12-17", "825a757435ae577b"],
+      "/services/health-safety": ["2026-12-17", "9b88970130cc65c6"],
+      "/services/construction-health-safety": ["2026-12-17", "6bce4b0905e536cc"],
       "/services/independent-health-safety-audits": ["2026-10-31", "e7af6909edb9a04c"],
       // Date moved 2026-11-01: the warehousing and construction cards gained
       // images in place of plain teal bands. Two new pictures on the page is
@@ -259,12 +260,12 @@ describe("The 404 stays out of the sitemap and out of search", () => {
       // owner's Windows build in one step. The two new routes carry hashes from
       // the sandbox build and are subject to the same re-record.
       "/training": ["2026-12-12", "42bd6fa76bdd8ba1"],
-      "/training/iosh-managing-safely": ["2026-12-12", "bcba35ada9279b87"],
+      "/training/iosh-managing-safely": ["2026-12-17", "7015c1ba20e731c7"],
       // Legionella Risk Assessment page, 2026-12-14 (draft). The new route and
       // the health-safety card that links to it carry hashes from the sandbox
       // build; like every other recorded hash they are to be re-recorded from
       // the owner's Windows build in one step.
-      "/services/legionella-risk-assessment": ["2026-12-16", "03217d39f2442bfc"],
+      "/services/legionella-risk-assessment": ["2026-12-17", "fd276300ead50376"],
     };
     assert.equal(Object.keys(EXPECTED).length, 28);
     assert.equal(AUTHORED_ROUTES.length, 28);
