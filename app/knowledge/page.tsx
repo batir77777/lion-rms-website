@@ -14,7 +14,7 @@ import {
   formatUpdateDate,
 } from "@/lib/knowledge";
 import { buildCollectionPageSchema, DEFAULT_OG_IMAGE } from "@/lib/content-jsonld";
-import { VIDEO_GUIDES_PATH, latestVideoGuides, videoGuidePath } from "@/lib/videos";
+import { VIDEO_GUIDES_PATH, videoGuides, videoGuidePath } from "@/lib/videos";
 
 const TITLE = "Knowledge Centre: fire and health & safety reference";
 const DESCRIPTION =
@@ -142,8 +142,8 @@ export default function KnowledgePage() {
             <p className="mt-2 max-w-3xl text-base leading-relaxed text-slate-700">
               Short, subtitled explainers, each with a transcript and a quick knowledge check.
             </p>
-            <ul className="mt-4 space-y-2">
-              {latestVideoGuides(3).map((v) => (
+            <ul className="mt-4 grid gap-x-8 gap-y-2 sm:grid-cols-2">
+              {videoGuides().map((v) => (
                 <li key={v.id}>
                   <Link
                     href={videoGuidePath(v)}

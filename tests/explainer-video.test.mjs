@@ -245,14 +245,14 @@ describe("video guides: the video's own page in the Knowledge Centre", () => {
     assert.equal((html.match(/<h1\b/g) ?? []).length, 1);
   });
 
-  test("the service page links to the video's own page, and the hub links to the newest three video guides", () => {
+  test("the service page links to the video's own page, and the hub links to every video guide", () => {
     const target = 'href="/knowledge/videos/what-happens-during-a-fire-risk-assessment"';
     assert.ok(pageHtml("fire-safety").includes(target), "service page does not link to it");
-    // With six videos the hub panel shows the newest three (latestVideoGuides), so the first video, the oldest,
-    // is reached from the video index and its service page. tests/video-registry.test.mjs checks the hub panel.
+    // The hub panel lists all six (tests/video-registry.test.mjs checks each link once).
     assert.ok(index().includes(target), "the video index does not link to it");
     const hub = read(path.join(outDir, "knowledge.html"));
     assert.ok(hub.includes('href="/knowledge/videos"'), "the hub does not link to the video index");
+    assert.ok(hub.includes(target), "the hub does not link to the FRA video");
   });
 
   test("the six content sections are unchanged; video guides join the nav, footer and search as a seventh destination", () => {
