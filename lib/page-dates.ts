@@ -475,7 +475,7 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   },
   "/coverage": {
     lastModified: "2026-12-17",
-    contentHash: "0738bf1ae393443d",
+    contentHash: "8143cfce9867ed64",
     source: "change-record: 2026-12-17 \u2014 new Where we work page for London and the Home Counties: enforcing authorities checked against each authority\u2019s website, article 25 exceptions, housing-authority note, no local-office wording",
   },
 };
