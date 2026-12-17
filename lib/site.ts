@@ -648,6 +648,9 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
         { label: "Offices and commercial workplaces", href: "/sectors/offices-commercial-workplaces" },
         { label: "Education", href: "/sectors/education" },
       ]},
+      { heading: "Where we work", items: [
+        { label: "London and the Home Counties: who enforces fire safety", href: "/coverage" },
+      ]},
     ],
   },
   {

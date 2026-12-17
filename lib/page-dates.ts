@@ -321,9 +321,9 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
     source: "a104a4d \u2014 FRA explainer video preview: click-to-play 53-second video with captions, transcript, knowledge check and quote options on the Fire Risk Assessments page",
   },
   "/services/fire-safety-consultancy": {
-    lastModified: "2026-12-16",
+    lastModified: "2026-12-17",
     contentHash: "dbfc4de4d43d6203",
-    source: "change-record: 2026-12-16 \u2014 new title and description, credentials, how an engagement works, FAQs and resource links on the Fire Safety Consultancy page. The other eight service pages changed hash only: the shared service template gained three empty opt-in slots, with no change a reader can see",
+    source: "change-record: 2026-12-17 \u2014 new title and description, credentials, how an engagement works, FAQs and resource links (including Where we work) on the Fire Safety Consultancy page. The other eight service pages changed hash only: the shared service template gained three empty opt-in slots, with no change a reader can see",
   },
   "/services/fire-engineering": {
     lastModified: "2026-12-16",
@@ -466,6 +466,11 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
     lastModified: "2026-12-14",
     contentHash: "3d0b19b38ce621c5",
     source: "change-record: 2026-12-09 \u2014 contact introduction rewritten, same-day and broad fire-engineering claims removed, Request a Quote added, Legionella enquiry option added; 2026-12-14 \u2014 \u201cwhat happens next\u201d panel and service-specific enquiry presets added",
+  },
+  "/coverage": {
+    lastModified: "2026-12-17",
+    contentHash: "0000000000000000",
+    source: "change-record: 2026-12-17 \u2014 new Where we work page for London and the Home Counties: enforcing authorities checked against each authority\u2019s website, article 25 exceptions, housing-authority note, no local-office wording",
   },
 };
 

@@ -144,7 +144,7 @@ describe("The 404 stays out of the sitemap and out of search", () => {
 
   test("_not-found is not registered as an authored route", async () => {
     const { AUTHORED_ROUTES } = await import("../lib/page-dates");
-    assert.equal(AUTHORED_ROUTES.length, 27);
+    assert.equal(AUTHORED_ROUTES.length, 28);
     assert.equal(
       AUTHORED_ROUTES.some((r) => /not-found|404/.test(r)),
       false
@@ -225,8 +225,8 @@ describe("The 404 stays out of the sitemap and out of search", () => {
       "/about": ["2026-11-01", "d37510e927e331e9"],
       "/services": ["2026-12-16", "e88e88a739c143c6"],
       "/services/fire-safety": ["2026-12-16", "f6293928f9947f02"],
-      // Date moved 2026-12-16: new title, description, credentials, engagement steps, FAQs and links.
-      "/services/fire-safety-consultancy": ["2026-12-16", "dbfc4de4d43d6203"],
+      // Date moved 2026-12-17: new title, description, credentials, engagement steps, FAQs and links, now including Where we work.
+      "/services/fire-safety-consultancy": ["2026-12-17", "dbfc4de4d43d6203"],
       "/services/fire-engineering": ["2026-12-16", "3a053c7d776d2c01"],
       "/services/health-safety": ["2026-12-16", "96dbb7172462b9cf"],
       "/services/construction-health-safety": ["2026-12-12", "a6194b3b24b96c63"],
@@ -249,6 +249,8 @@ describe("The 404 stays out of the sitemap and out of search", () => {
       "/faq": ["2026-08-01", "44c6b9fbdaa7a40f"],
       "/check": ["2026-08-01", "9a8eb38524af27e0"],
       "/contact": ["2026-12-14", "3d0b19b38ce621c5"],
+      // Where we work page, 2026-12-17.
+      "/coverage": ["2026-12-17", "0000000000000000"],
       // IOSH Managing Safely® training section, 2026-12-12. The four date moves
       // above (/, health-safety, construction-health-safety, health-safety-
       // training) are reader-visible additions. Their hashes, and every other
@@ -264,8 +266,8 @@ describe("The 404 stays out of the sitemap and out of search", () => {
       // the owner's Windows build in one step.
       "/services/legionella-risk-assessment": ["2026-12-16", "135d145641d4953c"],
     };
-    assert.equal(Object.keys(EXPECTED).length, 27);
-    assert.equal(AUTHORED_ROUTES.length, 27);
+    assert.equal(Object.keys(EXPECTED).length, 28);
+    assert.equal(AUTHORED_ROUTES.length, 28);
 
     const wrong = [];
     for (const [route, [date, hash]] of Object.entries(EXPECTED)) {

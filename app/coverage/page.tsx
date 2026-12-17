@@ -10,44 +10,57 @@ import { DEFAULT_OG_IMAGE } from "@/lib/content-jsonld";
 /*
  * Where we work: London and the Home Counties (16 December 2026, SEO phase 1).
  *
- * PRIVATE PREVIEW. noindex, left out of the sitemap and out of every menu until
- * the director approves it. To publish: change `robots` to index, add the route
- * to app/sitemap.ts and lib/page-dates.ts, and link it from the footer and the
- * Fire Safety Consultancy page.
+ * Approved by the director on 17 December 2026 on condition that the page
+ * reflects service coverage only and never implies local offices, and that the
+ * enforcing-authority facts and exceptions were verified first. Indexable,
+ * listed in the sitemap, linked from the Fire Safety Consultancy page. It is
+ * not in the footer: a footer link changes the recorded hash of every authored
+ * page, so that is a separate decision.
  *
  * One page, not one page per place. The eleven /areas/<place> URLs were
  * removed deliberately (see next.config.mjs) because pages that differ only by
  * a place name are thin and near-duplicate. What is genuinely different from
  * area to area is who regulates the premises, so that is what this page holds.
  * The enforcing authority for each area was taken from that authority's own
- * website on 16 December 2026; recheck before publication.
+ * website, and the exceptions from article 25 of the Fire Safety Order, on
+ * 17 December 2026. Recheck each name if an authority is renamed or merged.
  *
- * Wording rules: coverage is "London, the Home Counties, and the wider UK by
+ * "Home Counties" has no legal definition; the page says which counties it
+ * means. Wording rules: coverage is "London, the Home Counties, and the wider UK by
  * arrangement". No claim about response times, no named clients, no number of
  * assessments carried out, no scheme or accreditation.
  */
 
-const TITLE = "Fire Safety and H&S Consultancy in London and the Home Counties";
+const TITLE = "Where We Work: London and the Home Counties";
 const DESCRIPTION =
-  "Fire risk assessments and health and safety support across London, Hertfordshire, Essex, Kent, Surrey, Buckinghamshire and Berkshire. Who enforces fire safety where.";
+  "Fire risk assessments and health and safety support across London and the Home Counties, with who enforces fire safety in each county.";
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: "/coverage" },
-  robots: { index: false, follow: true },
+  robots: { index: true, follow: true },
   openGraph: { type: "website", title: TITLE, description: DESCRIPTION, url: "/coverage", images: [DEFAULT_OG_IMAGE] },
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
 };
 
 const AUTHORITIES: { area: string; authority: string; note: string }[] = [
-  { area: "Greater London", authority: "London Fire Brigade (London Fire Commissioner)", note: "Enforces the Fire Safety Order across the capital, including the common parts of residential buildings." },
-  { area: "Hertfordshire", authority: "Hertfordshire Fire and Rescue Service", note: "Local fire and rescue service and enforcing authority for the Order." },
-  { area: "Essex", authority: "Essex County Fire and Rescue Service", note: "Enforces on behalf of the Essex Police, Fire and Crime Commissioner Fire and Rescue Authority." },
-  { area: "Kent", authority: "Kent Fire and Rescue Service", note: "Covers Kent and Medway." },
-  { area: "Surrey", authority: "Surrey Fire and Rescue Service", note: "Enforces the Order in Surrey and publishes an enforcement policy." },
-  { area: "Buckinghamshire", authority: "Buckinghamshire Fire & Rescue Service", note: "Covers Buckinghamshire and Milton Keynes." },
+  { area: "Greater London", authority: "London Fire Brigade (London Fire Commissioner)", note: "Enforces the Fire Safety Order across the capital. Local councils also have housing powers over rented homes." },
+  { area: "Hertfordshire", authority: "Hertfordshire Fire and Rescue Service", note: "Names itself as the enforcing authority for the Order." },
+  { area: "Essex", authority: "Essex County Fire and Rescue Service", note: "Serves enforcement notices under the Order and keeps a public enforcement register." },
+  { area: "Kent", authority: "Kent Fire and Rescue Service", note: "Acts for the Kent and Medway Fire and Rescue Authority, so it covers Kent and Medway." },
+  { area: "Surrey", authority: "Surrey Fire and Rescue Service", note: "Enforces fire safety law in Surrey, including the Fire Safety Order." },
+  { area: "Buckinghamshire", authority: "Buckinghamshire Fire & Rescue Service", note: "Its Business Safety Team covers Buckinghamshire and Milton Keynes." },
   { area: "Berkshire", authority: "Royal Berkshire Fire and Rescue Service", note: "Enforces on behalf of the Royal Berkshire Fire Authority." },
+];
+
+/** Article 25 of the Fire Safety Order: the cases where it is not the fire and rescue authority. */
+const EXCEPTIONS = [
+  { who: "Health and Safety Executive", where: "workplaces on construction sites, and ships under construction or repair where people other than the crew work on them" },
+  { who: "Office for Nuclear Regulation", where: "premises that need a nuclear site licence, and construction sites where it is responsible" },
+  { who: "The Ministry of Defence fire service", where: "premises used only by the armed forces or by visiting forces" },
+  { who: "The local council", where: "sports grounds that need a safety certificate, and regulated stands at sports grounds" },
+  { who: "Fire inspectors appointed under the Order", where: "premises owned or occupied by the Crown, and prisons and some detention premises" },
 ];
 
 const SERVICES = [
@@ -71,7 +84,7 @@ export default function CoveragePage() {
       <ServiceHero
         eyebrow="Where we work"
         title="Fire safety and health and safety consultancy in London and the Home Counties"
-        body={`We are based in London and work across the capital, Hertfordshire, Essex, Kent, Surrey, Buckinghamshire and Berkshire: ${COVERAGE_LINE}.`}
+        body={`We cover ${COVERAGE_LINE}. The counties are Hertfordshire, Essex, Kent, Surrey, Buckinghamshire and Berkshire. These are areas we cover and visit, not office locations.`}
         crumbs={[{ name: "Home", href: "/" }, { name: "Where we work" }]}
         primaryHref="/contact?utm_source=coverage-page&utm_medium=site&utm_campaign=coverage"
       />
@@ -93,9 +106,8 @@ export default function CoveragePage() {
           <Reveal delay={60}>
             <h2 className="mt-14 text-2xl font-extrabold text-navy-900 sm:text-3xl">Who enforces fire safety in each area</h2>
             <p className="mt-3 text-[17px] leading-relaxed text-slate-700">
-              Taken from each authority&rsquo;s own website. Some premises, such as construction sites and certain
-              Crown or defence premises, have a different enforcing authority, and we will say so in the assessment where it
-              applies.
+              Taken from each authority&rsquo;s own website and checked on 17 December 2026. &ldquo;Home Counties&rdquo; has
+              no legal definition, so these are the six counties we mean, plus London.
             </p>
             <div className="mt-6 overflow-x-auto rounded-2xl border border-slate-200">
               <table className="w-full min-w-[34rem] border-collapse text-left text-[16px]">
@@ -118,6 +130,28 @@ export default function CoveragePage() {
                 </tbody>
               </table>
             </div>
+          </Reveal>
+
+          <Reveal delay={75}>
+            <h2 className="mt-14 text-2xl font-extrabold text-navy-900 sm:text-3xl">When it is not the fire and rescue service</h2>
+            <p className="mt-3 text-[17px] leading-relaxed text-slate-700">
+              Article 25 of the Order makes the fire and rescue authority the enforcing authority unless one of these
+              applies:
+            </p>
+            <ul className="mt-5 space-y-3 text-[16px] leading-relaxed text-slate-700">
+              {EXCEPTIONS.map((e) => (
+                <li key={e.who} className="rounded-xl border border-slate-200 bg-white px-4 py-3">
+                  <span className="font-semibold text-navy-900">{e.who}:</span> {e.where}.
+                </li>
+              ))}
+            </ul>
+            <h3 className="mt-8 text-xl font-bold text-navy-900">Rented homes and blocks of flats</h3>
+            <p className="mt-3 text-[17px] leading-relaxed text-slate-700">
+              The Order does not apply inside a private dwelling, but it does cover the common parts of a block of flats.
+              Separately, the local council is the housing authority under the Housing Act 2004 and can act on fire
+              hazards in houses in multiple occupation and in the common parts of flats. It must consult the fire and
+              rescue authority before taking certain action. If you manage rented housing, you may deal with both.
+            </p>
           </Reveal>
 
           <Reveal delay={90}>
@@ -152,7 +186,7 @@ export default function CoveragePage() {
             <p className="mt-4 text-[17px] leading-relaxed text-slate-700">
               We work elsewhere in the UK by arrangement, usually for portfolios and larger projects. Send the postcode,
               what the building is used for and what prompted the enquiry, and we will tell you plainly whether we can help
-              and how the visit would work.
+              and how the visit would work. Assessments are carried out on site, at your premises.
             </p>
             <p className="mt-6">
               <Link

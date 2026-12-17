@@ -99,6 +99,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/sectors",
     "/check",
     "/contact",
+    // Where we work (17 December 2026): one page for London and the Home
+    // Counties, not one page per place.
+    "/coverage",
     TRAINING_PATH,
     ...TRAINING_COURSES.map((c) => trainingCoursePath(c.slug)),
     ...SERVICE_CATEGORIES.map((c) => `/services/${c.slug}`),
