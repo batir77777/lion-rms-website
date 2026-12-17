@@ -9,10 +9,26 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          path: head
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npm run build
-      - run: npm run sitemap:hashes
+      - name: Install and build (same as the gate)
+        working-directory: head
+        run: |
+          npm ci
+          npm run build
+      - name: Hashes
+        working-directory: head
+        run: npm run sitemap:hashes || true
+      - name: Full suite exactly as the gate runs it
+        working-directory: head
+        shell: bash
+        run: node --import tsx --test --test-concurrency=1 --test-reporter=tap tests/*.test.mjs > "$GITHUB_WORKSPACE/head-tap.txt" 2>&1 || true
+      - name: Show failures
+        shell: bash
+        run: |
+          grep -nE "^\s*not ok" "$GITHUB_WORKSPACE/head-tap.txt" | head -20
+          grep -n -B2 -A25 "not ok .*every recorded hash" "$GITHUB_WORKSPACE/head-tap.txt" | head -80
