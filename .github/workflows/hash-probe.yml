@@ -15,25 +15,28 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Build twice, compare the two hard-to-hash pages
-        working-directory: head
+      - name: Hash every authored route with the test's own normaliser, at two different paths
         shell: bash
         run: |
-          npm ci
-          cat > /tmp/norm.mts <<'EOT'
+          cat > /tmp/h.mts <<'EOT'
           import fs from "node:fs";
-          import { normalisePageHtml } from "/home/runner/work/lion-rms-website/lion-rms-website/head/lib/page-dates.ts";
-          const [,, src, dst] = process.argv;
-          fs.writeFileSync(dst, normalisePageHtml(fs.readFileSync(src, "utf8")).replace(/></g, ">\n<").replace(/\\n/g, "\\n\n"));
+          import crypto from "node:crypto";
+          import { normalisePageHtml, AUTHORED_ROUTES, AUTHORED_PAGE_DATES } from "./lib/page-dates.ts";
+          const dump = process.argv[2];
+          for (const r of AUTHORED_ROUTES) {
+            const f = `.next/server/app/${r === "/" ? "index" : r.slice(1)}.html`;
+            const raw = fs.readFileSync(f, "utf8");
+            const h = crypto.createHash("sha256").update(normalisePageHtml(raw)).digest("hex").slice(0, 16);
+            const rec = AUTHORED_PAGE_DATES[r].contentHash;
+            console.log(`${r.padEnd(58)} ${h} ${h === rec ? "ok" : "DIFFERS (recorded " + rec + ")"}`);
+            if (dump && /iosh-managing|legionella-risk/.test(r)) fs.writeFileSync(`${dump}/${r.replace(/\//g, "_")}.txt`, normalisePageHtml(raw).replace(/></g, ">\n<").replace(/\\n/g, "\\n\n"));
+          }
           EOT
-          for n in A B; do
-            rm -rf .next
-            npm run build > /tmp/build-$n.log 2>&1
-            for r in training/iosh-managing-safely services/legionella-risk-assessment services/health-safety; do
-              node --import tsx /tmp/norm.mts .next/server/app/$r.html /tmp/$n-$(basename $r).txt
-            done
-          done
-          for r in iosh-managing-safely legionella-risk-assessment health-safety; do
-            echo "=== $r"; diff /tmp/A-$r.txt /tmp/B-$r.txt | head -40 | cut -c1-300 || true
-            echo "--- sha: $(sha256sum /tmp/A-$r.txt | cut -c1-16) $(sha256sum /tmp/B-$r.txt | cut -c1-16)"
-          done
+          mkdir -p /tmp/d1 /tmp/d2
+          echo "##### path 1: $GITHUB_WORKSPACE/head"
+          cd "$GITHUB_WORKSPACE/head" && npm ci >/dev/null 2>&1 && npm run build >/tmp/b1.log 2>&1
+          cp /tmp/h.mts ./h.mts && node --import tsx ./h.mts /tmp/d1
+          echo "##### path 2: /tmp/another/place/site"
+          mkdir -p /tmp/another/place && cp -R "$GITHUB_WORKSPACE/head" /tmp/another/place/site && cd /tmp/another/place/site && rm -rf .next && npm run build >/tmp/b2.log 2>&1
+          node --import tsx ./h.mts /tmp/d2
+          for f in /tmp/d1/*.txt; do b=$(basename $f); echo "=== diff $b"; diff $f /tmp/d2/$b | head -12 | cut -c1-300; done
