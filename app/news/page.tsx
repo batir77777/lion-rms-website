@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ServiceHero from "@/components/ServiceHero";
-import Breadcrumbs from "@/components/Breadcrumbs";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import KnowledgeCentreNav from "@/components/KnowledgeCentreNav";
 import NewsFilter, { type FilterableNews } from "@/components/NewsFilter";
@@ -99,9 +98,6 @@ export default function NewsPage() {
 
       <section className="bg-white">
         <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-          <div className="mb-8">
-            <Breadcrumbs items={NEWS_INDEX_CRUMBS} />
-          </div>
 
           <KnowledgeCentreNav current={NEWS_PATH} />
 

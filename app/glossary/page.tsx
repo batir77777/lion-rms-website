@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import ServiceHero from "@/components/ServiceHero";
-import Breadcrumbs from "@/components/Breadcrumbs";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import KnowledgeCentreNav from "@/components/KnowledgeCentreNav";
 import AlphabetNav from "@/components/AlphabetNav";
@@ -71,9 +70,6 @@ export default function GlossaryPage() {
 
       <section className="bg-white">
         <div className="mx-auto max-w-4xl px-4 py-20 sm:px-6">
-          <div className="mb-8">
-            <Breadcrumbs items={GLOSSARY_INDEX_CRUMBS} />
-          </div>
 
           <KnowledgeCentreNav current={GLOSSARY_PATH} />
 

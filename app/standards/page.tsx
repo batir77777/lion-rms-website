@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import ServiceHero from "@/components/ServiceHero";
-import Breadcrumbs from "@/components/Breadcrumbs";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import KnowledgeCentreNav from "@/components/KnowledgeCentreNav";
 import StandardFilter, { type FilterableStandard } from "@/components/StandardFilter";
@@ -84,9 +83,6 @@ export default function StandardsPage() {
 
       <section className="bg-white">
         <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-          <div className="mb-8">
-            <Breadcrumbs items={STANDARDS_INDEX_CRUMBS} />
-          </div>
 
           <KnowledgeCentreNav current={STANDARDS_PATH} />
 
