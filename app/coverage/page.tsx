@@ -109,7 +109,17 @@ export default function CoveragePage() {
               Taken from each authority&rsquo;s own website and checked on 17 December 2026. &ldquo;Home Counties&rdquo; has
               no legal definition, so these are the six counties we mean, plus London.
             </p>
-            <div className="mt-6 overflow-x-auto rounded-2xl border border-slate-200">
+            {/*
+              On a narrow screen the table scrolls sideways. A scrollable region
+              must be reachable from the keyboard, so it is focusable, named and
+              given a visible focus ring (axe: scrollable-region-focusable).
+            */}
+            <div
+              role="region"
+              aria-label="Fire and rescue services by area (scrolls sideways on small screens)"
+              tabIndex={0}
+              className="mt-6 overflow-x-auto rounded-2xl border border-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
+            >
               <table className="w-full min-w-[34rem] border-collapse text-left text-[16px]">
                 <caption className="sr-only">Fire safety enforcing authorities in London and the Home Counties</caption>
                 <thead className="bg-slate-50 text-sm text-slate-600">
