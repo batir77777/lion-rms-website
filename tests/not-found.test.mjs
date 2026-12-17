@@ -250,7 +250,7 @@ describe("The 404 stays out of the sitemap and out of search", () => {
       "/check": ["2026-08-01", "f01e56bba0b7a88f"],
       "/contact": ["2026-12-14", "35daabd26700c67b"],
       // Where we work page, 2026-12-17.
-      "/coverage": ["2026-12-17", "0738bf1ae393443d"],
+      "/coverage": ["2026-12-17", "8143cfce9867ed64"],
       // IOSH Managing Safely® training section, 2026-12-12. The four date moves
       // above (/, health-safety, construction-health-safety, health-safety-
       // training) are reader-visible additions. Their hashes, and every other
