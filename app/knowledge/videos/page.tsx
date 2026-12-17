@@ -8,7 +8,7 @@ import { buildCollectionPageSchema, DEFAULT_OG_IMAGE } from "@/lib/content-jsonl
 import { KNOWLEDGE_PATH } from "@/lib/knowledge-sections";
 import { videoGuides, videoGuidePath, videoService, VIDEO_GUIDES_PATH } from "@/lib/videos";
 
-const TITLE = "Video guides: fire and health & safety in plain English";
+const TITLE = "Fire and H&S video guides in plain English";
 const DESCRIPTION =
   "Short, subtitled video guides from the Lion RMS Knowledge Centre, each with a transcript and a quick knowledge check.";
 
