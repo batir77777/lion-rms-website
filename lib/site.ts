@@ -2386,7 +2386,7 @@ export const PROCESS_STEPS = [
   { n: "01", title: "Enquiry", body: "Tell us about your premises, portfolio, or project. We confirm scope, timescales, and a clear fixed fee before any work begins." },
   { n: "02", title: "Site visit", body: "Your assessor visits in person, walking the building and gathering the evidence a suitable and sufficient assessment depends on." },
   { n: "03", title: "Report", body: "You receive a clear, prioritised report in plain English — what matters, why, and in what order to act." },
-  { n: "04", title: "Ongoing support", body: "Action tracking, reviews, reminders, and compliance records that keep your compliance current — not a report left in a drawer." },
+  { n: "04", title: "Ongoing support", body: "Action tracking, reviews and compliance records that keep your compliance current — not a report left in a drawer." },
 ];
 
 // "What Clients Receive" section (Phase 4B PR 1) — tangible deliverables,

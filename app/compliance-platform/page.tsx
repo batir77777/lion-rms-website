@@ -5,7 +5,7 @@ import ServiceHero from "@/components/ServiceHero";
 import ExplainerPlayer from "@/components/ExplainerPlayer";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import PlatformCtas from "@/components/PlatformCtas";
-import { DEFAULT_OG_IMAGE, buildFaqPageSchema } from "@/lib/content-jsonld";
+import { DEFAULT_OG_IMAGE, buildFaqPageSchema, buildVideoObjectSchema } from "@/lib/content-jsonld";
 import { PLATFORM_PATH } from "@/lib/site";
 import {
   PLATFORM_AI,
@@ -19,9 +19,9 @@ import {
   PLATFORM_VIDEO,
 } from "@/lib/platform";
 
-const TITLE = "Compliance Management Software UK: Health, Safety and Fire";
+const TITLE = "Health, Safety and Fire Compliance Software UK";
 const DESCRIPTION =
-  "Lion RMS is a UK risk management platform for health and safety and fire safety compliance: sites, assessments, actions, evidence and dashboards.";
+  "UK risk, safety and compliance management platform: sites, assessments, actions, evidence and dashboards, with AI-assisted support being introduced.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -54,13 +54,29 @@ export default function CompliancePlatformPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(buildFaqPageSchema(PLATFORM_FAQS)) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            buildVideoObjectSchema({
+              name: PLATFORM_VIDEO.title,
+              description: PLATFORM_VIDEO.description,
+              thumbnailPaths: [PLATFORM_VIDEO.poster],
+              contentPath: PLATFORM_VIDEO.mp4,
+              uploadDate: PLATFORM_VIDEO.uploadDate,
+              durationSeconds: PLATFORM_VIDEO.durationSeconds,
+              transcript: PLATFORM_VIDEO.transcript,
+            }),
+          ),
+        }}
+      />
 
       <ServiceHero
         crumbs={[{ name: "Home", href: "/" }, { name: "Compliance Platform" }]}
         showCtas={false}
         eyebrow="The Lion RMS Platform"
         title="Digital risk, safety and compliance management in one place"
-        body="Lion RMS is an intelligent digital platform that helps organisations see what they are responsible for, what is outstanding and what is due next."
+        body="Lion RMS helps organisations see what they are responsible for, what is outstanding and what is due next. Ask Lion, our AI-assisted support, is being introduced and is not yet generally available."
       >
         <PlatformCtas tone="dark" />
       </ServiceHero>

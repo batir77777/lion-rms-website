@@ -29,6 +29,8 @@ import {
 import { KNOWLEDGE_PATH } from "@/lib/knowledge";
 import { authoredPageDate } from "@/lib/page-dates";
 import { TRAINING_PATH, TRAINING_COURSES, trainingCoursePath } from "@/lib/training";
+import { PLATFORM_VIDEO } from "@/lib/platform";
+import { PLATFORM_PATH } from "@/lib/site";
 import { videoGuides, videoGuidePath, VIDEO_GUIDES_PATH } from "@/lib/videos";
 
 // ---------------------------------------------------------------------------
@@ -118,6 +120,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: authoredPageDate(route === "" ? "/" : route),
     changeFrequency: "monthly" as const,
     priority: route === "" ? 1 : 0.7,
+    // The platform introduction video lives on the platform page itself, not
+    // in the video guide registry, so its sitemap entry is attached here.
+    ...(route === PLATFORM_PATH && {
+      videos: [
+        {
+          title: PLATFORM_VIDEO.title,
+          thumbnail_loc: `${base}${PLATFORM_VIDEO.poster}`,
+          description: PLATFORM_VIDEO.description,
+          content_loc: `${base}${PLATFORM_VIDEO.mp4}`,
+          duration: PLATFORM_VIDEO.durationSeconds,
+          publication_date: PLATFORM_VIDEO.uploadDate,
+          family_friendly: "yes" as const,
+        },
+      ],
+    }),
   }));
 
   // --- Knowledge Centre hub ---------------------------------------------

@@ -152,7 +152,7 @@ export const PLATFORM_FAQS = [
 export const PLATFORM_HOME = {
   eyebrow: "The Lion RMS Platform",
   heading: "Your risk, safety and compliance, managed in one place",
-  body: "Lion RMS is an intelligent digital platform that helps organisations manage their compliance responsibilities, from a single premises to many sites.",
+  body: "Lion RMS is a digital risk, safety and compliance management platform, for a single premises or many sites. Ask Lion, our AI-assisted support, is being introduced and is not yet generally available.",
   points: [
     "Multiple premises and sites",
     "Risk assessments and inspections",
@@ -165,6 +165,10 @@ export const PLATFORM_HOME = {
 
 export const PLATFORM_VIDEO = {
   title: "Introducing the Lion RMS platform",
+  description:
+    "A 50-second introduction to the Lion RMS platform for health and safety and fire safety compliance: sites, corrective actions, evidence and what is due next.",
+  /* The date the video went live on this site: feeds the VideoObject and the video sitemap. */
+  uploadDate: "2026-12-25",
   mp4: "/videos/platform-intro-v1-720p.mp4",
   poster: "/videos/platform-intro-v1-poster.jpg",
   captions: "/videos/platform-intro-v1.en-GB.vtt",

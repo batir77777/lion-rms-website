@@ -301,7 +301,7 @@ export interface PageDate {
 export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   "/": {
     lastModified: "2026-12-25",
-    contentHash: "11eb70467ae6f8ff",
+    contentHash: "d6259599428cd73c",
     source: "0af6b97 \u2014 platform introduction section added",
   },
   "/about": {
@@ -311,7 +311,7 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   },
   "/services": {
     lastModified: "2026-12-16",
-    contentHash: "f95a00176bd1ddb1",
+    contentHash: "ffeac411400f37a1",
     source: "4367fa8 \u2014 What clients receive moved here from the homepage",
   },
   // Hero layout fix and Knowledge Centre video guide (16 December 2026): every
@@ -336,7 +336,7 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   // visible content is unchanged. All nine hashes are from a real-font Linux CI run.
   "/services/fire-safety": {
     lastModified: "2026-12-25",
-    contentHash: "daccfddf32e83825",
+    contentHash: "bf7fc0b06a941eed",
     source: "0af6b97 \u2014 platform panel added",
   },
   "/services/fire-safety-consultancy": {
@@ -346,12 +346,12 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   },
   "/services/fire-engineering": {
     lastModified: "2026-12-17",
-    contentHash: "3010e9bde22eae99",
+    contentHash: "a9918e16b9ddf821",
     source: "e7ed63d \u2014 an explainer video added: What is a fire strategy?",
   },
   "/services/health-safety": {
     lastModified: "2026-12-25",
-    contentHash: "bfdbebb40ec850ca",
+    contentHash: "d4aee3bd29cd93cb",
     source: "0af6b97 \u2014 platform panel added",
   },
   "/services/construction-health-safety": {
@@ -423,22 +423,22 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   },
   "/sectors/residential-blocks-hmos": {
     lastModified: "2026-12-15",
-    contentHash: "40605a26142a778a",
+    contentHash: "e539c28b3dc708f0",
     source: "b495010 \u2014 Legionella Risk Assessment added to the relevant services links",
   },
   "/sectors/offices-commercial-workplaces": {
     lastModified: "2026-07-29",
-    contentHash: "d77d5585107751cd",
+    contentHash: "2894dd811468a927",
     source: "1e19d62 — sector pages link related guides",
   },
   "/sectors/education": {
     lastModified: "2026-07-29",
-    contentHash: "dd11c8bcd793d282",
+    contentHash: "e22291e944e2935e",
     source: "1e19d62 — sector pages link related guides",
   },
   "/sectors/industrial-warehousing": {
     lastModified: "2026-10-31",
-    contentHash: "93daacda150522c6",
+    contentHash: "e07a58131919aa16",
     source: "aa35f69 — sector given a page; retitled Manufacturing, Industrial & Warehousing and rewritten to lead with health and safety",
   },
   "/case-studies": {
@@ -482,13 +482,13 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
     source: "e7ed63d \u2014 an explainer video added: What is IOSH Managing Safely\u00ae?; the hash is the one the CI gate's own build path (a folder named head) produces, because this page loads an extra shared script chunk whose id depends on the build directory",
   },
   "/contact": {
-    lastModified: "2026-12-14",
-    contentHash: "2014d51424ec191b",
-    source: "change-record: 2026-12-09 \u2014 contact introduction rewritten, same-day and broad fire-engineering claims removed, Request a Quote added, Legionella enquiry option added; 2026-12-14 \u2014 \u201cwhat happens next\u201d panel and service-specific enquiry presets added",
+    lastModified: "2026-12-25",
+    contentHash: "5bd0506194428949",
+    source: "change-record: 2026-12-09 \u2014 contact introduction rewritten, same-day and broad fire-engineering claims removed, Request a Quote added, Legionella enquiry option added; 2026-12-14 \u2014 \u201cwhat happens next\u201d panel and service-specific enquiry presets added; 2026-12-25 \u2014 introduction mentions a platform demonstration",
   },
   "/compliance-platform": {
     lastModified: "2026-12-25",
-    contentHash: "440b90f4449b5ba0",
+    contentHash: "4950a30db760550b",
     source: "0af6b97 \u2014 new Compliance Platform page",
   },
   "/coverage": {
