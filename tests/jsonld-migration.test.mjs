@@ -174,6 +174,8 @@ const CONTENT_CHANGED_SINCE_PR10 = new Set([
   "sectors/residential-blocks-hmos → Service",
   "case-studies/mixed-use-fire-strategy-change-of-use → Service",
   "case-studies/residential-portfolio-fire-risk-assessment → Service",
+  // 25 December 2026: the summary no longer claims automatic review reminders.
+  "case-studies/multi-site-commercial-compliance-management → Service",
   "about → Person",
   "guides → CollectionPage",
   "downloads/workplace-health-safety-inspection-checklist → DigitalDocument",
