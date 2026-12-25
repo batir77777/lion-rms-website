@@ -355,19 +355,19 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
     source: "0af6b97 \u2014 platform panel added",
   },
   "/services/construction-health-safety": {
-    lastModified: "2026-12-17",
-    contentHash: "027941d0a496a71a",
-    source: "e7ed63d \u2014 an explainer video added: What happens during a construction site safety inspection?",
+    lastModified: "2026-12-25",
+    contentHash: "8f076ecc681a2726",
+    source: "9affd28 \u2014 AI summaries described as being introduced",
   },
   "/services/independent-health-safety-audits": {
-    lastModified: "2026-10-31",
-    contentHash: "e3d8eabc88d6b995",
-    source: "08a563d — new page, carved out of construction-health-safety's audits-monitoring section and health-safety's Workplace Inspections and Audits item",
+    lastModified: "2026-12-25",
+    contentHash: "2e7805c7494f03e8",
+    source: "9affd28 \u2014 AI summaries described as being introduced",
   },
   "/services/manufacturing-industrial-safety": {
-    lastModified: "2026-11-01",
-    contentHash: "e31a2dbb514a7752",
-    source: "cd70ce1 — the platform left the card band for the digital-records block, which now carries a genuine screenshot of the demonstration environment; the band is a clean 3x2 of hazards",
+    lastModified: "2026-12-25",
+    contentHash: "16594698d3e06f72",
+    source: "9affd28 \u2014 AI summaries described as being introduced",
   },
   // PROVISIONAL HASH — computed in a Linux sandbox where Google Fonts is
   // blocked and next/font is stubbed, so every hash it produces differs from a
@@ -413,8 +413,8 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   },
   "/services/compliance-support": {
     lastModified: "2026-12-25",
-    contentHash: "f39a166a6b150360",
-    source: "0af6b97 \u2014 platform panel added",
+    contentHash: "bf3095ccf0c43822",
+    source: "9affd28 \u2014 platform panel added; review reminder wording corrected",
   },
   "/sectors": {
     lastModified: "2026-12-16",
@@ -443,7 +443,7 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   },
   "/case-studies": {
     lastModified: "2026-11-01",
-    contentHash: "f064df49871abf31",
+    contentHash: "a045c6af0c6cc73f",
     source: "601ba29 \u2014 the mixed-use case-study summary no longer claims the fire strategy unlocked planning approval",
   },
   "/case-studies/residential-portfolio-fire-risk-assessment": {
@@ -458,7 +458,7 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   },
   "/case-studies/multi-site-commercial-compliance-management": {
     lastModified: "2026-11-01",
-    contentHash: "1b576f972c4b5782",
+    contentHash: "1e1e8e5787f827b8",
     source: "601ba29 \u2014 unverified testimonials removed from case-study detail pages",
   },
   "/faq": {
