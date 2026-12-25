@@ -51,10 +51,13 @@ const EXPECTED_SLUGS = [
   // second supporting guide beneath the same pillar as PR 8's COSHH guide —
   // distinguishes inspections/audits from the risk assessment process itself.
   "workplace-health-and-safety-inspections-and-audits-explained",
+  // what-is-a-fire-strategy, published on the director's authorisation of
+  // 25 December 2026.
+  "what-is-a-fire-strategy",
 ];
 
 describe("Guides accessor layer", () => {
-  test("exposes exactly the eleven published guides", async () => {
+  test("exposes exactly the twelve published guides", async () => {
     const { publishedGuides } = await import("../lib/guides");
     const guides = publishedGuides();
     assert.equal(guides.length, EXPECTED_SLUGS.length);

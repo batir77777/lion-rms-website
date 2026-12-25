@@ -161,6 +161,8 @@ const ROUTES_ADDED_SINCE_PR10 = [
   "news/leeson-polyurethanes-xylene-fire-prosecution-december-2026",
   "news/morgan-motor-company-wood-dust-prosecution-december-2026",
   "news/tata-steel-blast-furnace-gas-prosecution-december-2026",
+  // 25 December 2026: published on the director's authorisation.
+  "guides/what-is-a-fire-strategy",
 ];
 const CONTENT_CHANGED_SINCE_PR10 = new Set([
   "services/fire-safety → Service",
