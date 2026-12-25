@@ -17,6 +17,8 @@ const SERVICE_LABELS: Record<string, string> = {
   "legionella-risk-assessment": "Request a Legionella Risk Assessment",
   "fire-strategy": "Request a fire strategy",
   "health-safety": "Health & safety support",
+  "platform-demo": "Request a platform demonstration",
+  "platform-interest": "Register interest in the platform",
 };
 
 /* Campaign parameters carried through with an enquiry when present. */
@@ -220,6 +222,8 @@ export default function ContactForm() {
             <option value="health-safety">Health &amp; Safety Support</option>
             <option value="training">Health &amp; Safety Training</option>
             <option value="iosh-managing-safely">IOSH Managing Safely® Training</option>
+            <option value="platform-demo">Compliance Platform: request a demonstration</option>
+            <option value="platform-interest">Compliance Platform: register interest</option>
             <option value="other">Other</option>
           </select>
         </div>

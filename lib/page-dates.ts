@@ -480,6 +480,12 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
     contentHash: "35daabd26700c67b",
     source: "change-record: 2026-12-09 \u2014 contact introduction rewritten, same-day and broad fire-engineering claims removed, Request a Quote added, Legionella enquiry option added; 2026-12-14 \u2014 \u201cwhat happens next\u201d panel and service-specific enquiry presets added",
   },
+  "/compliance-platform": {
+    lastModified: "2026-12-25",
+    // Provisional: record the real hash from the CI build before publishing.
+    contentHash: "0000000000000000",
+    source: "change-record: 2026-12-25 \u2014 new Compliance Platform page",
+  },
   "/coverage": {
     lastModified: "2026-12-17",
     contentHash: "8143cfce9867ed64",

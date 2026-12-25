@@ -144,7 +144,7 @@ describe("The 404 stays out of the sitemap and out of search", () => {
 
   test("_not-found is not registered as an authored route", async () => {
     const { AUTHORED_ROUTES } = await import("../lib/page-dates");
-    assert.equal(AUTHORED_ROUTES.length, 28);
+    assert.equal(AUTHORED_ROUTES.length, 29);
     assert.equal(
       AUTHORED_ROUTES.some((r) => /not-found|404/.test(r)),
       false
@@ -259,6 +259,8 @@ describe("The 404 stays out of the sitemap and out of search", () => {
       // the authoritative values, so all of them are to be re-recorded from the
       // owner's Windows build in one step. The two new routes carry hashes from
       // the sandbox build and are subject to the same re-record.
+      // Compliance Platform page, 2026-12-25. Provisional hash until the CI build.
+      "/compliance-platform": ["2026-12-25", "0000000000000000"],
       "/training": ["2026-12-12", "42bd6fa76bdd8ba1"],
       "/training/iosh-managing-safely": ["2026-12-17", "cea58164921bc528"],
       // Legionella Risk Assessment page, 2026-12-14 (draft). The new route and
@@ -267,8 +269,8 @@ describe("The 404 stays out of the sitemap and out of search", () => {
       // the owner's Windows build in one step.
       "/services/legionella-risk-assessment": ["2026-12-17", "6dafa9157adc0edd"],
     };
-    assert.equal(Object.keys(EXPECTED).length, 28);
-    assert.equal(AUTHORED_ROUTES.length, 28);
+    assert.equal(Object.keys(EXPECTED).length, 29);
+    assert.equal(AUTHORED_ROUTES.length, 29);
 
     const wrong = [];
     for (const [route, [date, hash]] of Object.entries(EXPECTED)) {
