@@ -292,14 +292,17 @@ describe("Knowledge Centre navigation", () => {
     assert.match(src, /aria-current/);
   });
 
-  test("the header carries ten items (Training added December 2026), and still fits at 1280px", async () => {
+  test("the header carries eleven items (Compliance Platform added December 2026), and still fits at 1280px", async () => {
     const site = fs.readFileSync(path.join(repoRoot, "lib/site.ts"), "utf8");
     const navBlock = site.slice(site.indexOf("export const NAV"), site.indexOf("];", site.indexOf("export const NAV")));
     // Ten since the IOSH Managing Safely® training section added "Training".
     // The nav links' xl padding was reduced to keep the row inside 1280px;
     // the fit was checked by screenshot at 1280 and 1366.
-    assert.equal((navBlock.match(/\{ label:/g) || []).length, 10);
-    assert.ok(!navBlock.includes("/standards"), "Standards must not be a tenth header item");
+    // Eleven since "Compliance Platform" (25 December 2026): padding tightened
+    // and the header phone and Lion Digital pill now appear on wider screens.
+    // Checked in the browser at 1280, 1440, 1536 and 1920.
+    assert.equal((navBlock.match(/\{ label:/g) || []).length, 11);
+    assert.ok(!navBlock.includes("/standards"), "Standards must not be a header item");
   });
 
   test("the footer gives the Glossary a route in from global navigation", () => {

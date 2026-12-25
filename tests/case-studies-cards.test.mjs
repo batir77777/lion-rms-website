@@ -225,8 +225,9 @@ describe("Structured data and dates", () => {
     // legitimately moved. What this test still guards is that THAT change did
     // not drag anything else with it.
     const { AUTHORED_PAGE_DATES } = await import("../lib/page-dates");
+    // "/services/compliance-support" left this list on 25 December 2026: the
+    // page gained a visible panel introducing the Lion RMS platform.
     const DATES = {
-      "/services/compliance-support": "2026-07-29",
       "/sectors/offices-commercial-workplaces": "2026-07-29",
       "/sectors/education": "2026-07-29",
       "/faq": "2026-08-01",
@@ -236,7 +237,7 @@ describe("Structured data and dates", () => {
       .filter(([route, date]) => AUTHORED_PAGE_DATES[route].lastModified !== date)
       .map(([route]) => route);
     assert.deepEqual(drifted, []);
-    assert.equal(Object.keys(DATES).length, 5);
+    assert.equal(Object.keys(DATES).length, 4);
   });
 
   test("the three detail pages share one date, whatever it is", async () => {
