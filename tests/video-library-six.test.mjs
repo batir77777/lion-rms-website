@@ -73,9 +73,9 @@ describe("six-video library: the set", () => {
     for (const v of videoGuides()) assert.ok(html.includes(`href="${videoGuidePath(v)}"`), `${v.id} missing from the index`);
   });
 
-  test("the sitemap lists six videos, each once, each with a duration that matches the record", () => {
+  test("the sitemap lists the six guides and the platform introduction, each guide with a duration that matches the record", () => {
     const xml = read(path.join(outDir, "sitemap.xml.body"));
-    assert.equal((xml.match(/<video:video>/g) ?? []).length, 6);
+    assert.equal((xml.match(/<video:video>/g) ?? []).length, 7);
     for (const v of videoGuides()) {
       assert.ok(xml.includes(`<video:duration>${v.durationSeconds}</video:duration>`), `${v.id} duration`);
     }

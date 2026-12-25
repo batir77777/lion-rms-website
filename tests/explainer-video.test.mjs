@@ -157,14 +157,30 @@ describe("explainer video: scope", () => {
 describe("video guides: sitemap", () => {
   test("the video is listed once, on its own page, with the index page alongside", () => {
     const xml = read(path.join(outDir, "sitemap.xml.body"));
-    // Six videos now: one <video:video> each, on its own page. This test is about the first.
-    assert.equal((xml.match(/<video:video>/g) ?? []).length, 6);
+    // Seven videos now: the six guides, one <video:video> each on its own page, and the
+    // platform introduction on /compliance-platform. This test is about the first.
+    assert.equal((xml.match(/<video:video>/g) ?? []).length, 7);
     const entry = xml.match(/<url>(?:(?!<\/url>)[\s\S])*?<loc>https:\/\/www\.lionrms\.uk\/knowledge\/videos\/what-happens-during-a-fire-risk-assessment<\/loc>[\s\S]*?<\/url>/);
     assert.ok(entry, "no <url> block holds the video");
     assert.match(entry[0], /<loc>https:\/\/www\.lionrms\.uk\/knowledge\/videos\/what-happens-during-a-fire-risk-assessment<\/loc>/);
     assert.match(entry[0], /<video:content_loc>https:\/\/www\.lionrms\.uk\/videos\/fra-what-happens-v1-720p\.mp4/);
     assert.match(entry[0], /<video:duration>53<\/video:duration>/);
     assert.match(xml, /<loc>https:\/\/www\.lionrms\.uk\/knowledge\/videos<\/loc>/);
+  });
+});
+
+describe("platform introduction video: search data", () => {
+  test("the platform page emits one VideoObject and one matching sitemap entry", async () => {
+    const { PLATFORM_VIDEO: v } = await import("../lib/platform.ts");
+    const videos = jsonLdBlocks(read(path.join(outDir, "compliance-platform.html"))).filter((b) => b["@type"] === "VideoObject");
+    assert.equal(videos.length, 1);
+    assert.equal(videos[0].contentUrl, `https://www.lionrms.uk${v.mp4}`);
+    assert.equal(videos[0].uploadDate, v.uploadDate);
+    assert.equal(videos[0].duration, `PT${v.durationSeconds}S`);
+    const xml = read(path.join(outDir, "sitemap.xml.body"));
+    const entry = xml.match(/<url>\s*<loc>https:\/\/www\.lionrms\.uk\/compliance-platform<\/loc>[\s\S]*?<\/url>/);
+    assert.ok(entry, "the platform page is not in the sitemap");
+    assert.ok(entry[0].includes(`<video:content_loc>https://www.lionrms.uk${v.mp4}</video:content_loc>`));
   });
 });
 

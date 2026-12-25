@@ -21,6 +21,16 @@ const SERVICE_LABELS: Record<string, string> = {
   "platform-interest": "Register interest in the platform",
 };
 
+/*
+ * Platform enquiries get their own email subject so they stand out in the
+ * inbox. Everything else keeps the standard subject.
+ */
+const DEFAULT_SUBJECT = "Website enquiry — Lion Risk Management Solutions";
+const SUBJECTS: Record<string, string> = {
+  "platform-demo": "Platform demonstration request — Lion Risk Management Solutions",
+  "platform-interest": "Platform interest — Lion Risk Management Solutions",
+};
+
 /* Campaign parameters carried through with an enquiry when present. */
 const SOURCE_PARAMS = ["utm_source", "utm_medium", "utm_campaign"] as const;
 
@@ -45,6 +55,7 @@ function validate(form: HTMLFormElement): Partial<Record<FieldName, string>> {
 export default function ContactForm() {
   const params = useSearchParams();
   const preset = params.get("service");
+  const [service, setService] = useState(preset && SERVICE_LABELS[preset] ? preset : "");
   const [state, setState] = useState<SubmitState>("idle");
   const [formError, setFormError] = useState("");
   const [fieldErrors, setFieldErrors] = useState<Partial<Record<FieldName, string>>>({});
@@ -168,7 +179,7 @@ export default function ContactForm() {
         and campaign it came from; they hold no personal data and no secrets.
       */}
       <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ display: "none" }} />
-      <input type="hidden" name="_subject" value="Website enquiry — Lion Risk Management Solutions" />
+      <input type="hidden" name="_subject" value={SUBJECTS[service] ?? DEFAULT_SUBJECT} />
       <input type="hidden" name="source_page" value="/contact" />
       {SOURCE_PARAMS.map((key) => {
         const value = params.get(key);
@@ -204,7 +215,8 @@ export default function ContactForm() {
           <select
             id="contact-service"
             name="service"
-            defaultValue={preset && SERVICE_LABELS[preset] ? preset : ""}
+            value={service}
+            onChange={(e) => setService(e.target.value)}
             className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
           >
             <option value="">Select…</option>

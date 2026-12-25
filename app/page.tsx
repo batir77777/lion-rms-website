@@ -28,7 +28,7 @@ import { DEFAULT_OG_IMAGE } from "@/lib/content-jsonld";
  */
 const HOME_TITLE = "Health & Safety and Fire Risk Assessments, London | Lion RMS";
 const HOME_DESCRIPTION =
-  "Health & safety, construction safety and fire risk assessment consultancy across London and the Home Counties. Led by Batir Turakulov CMIOSH MIFireE.";
+  "Health & safety, construction and fire risk assessments, London and Home Counties, with a digital compliance platform. Led by Batir Turakulov CMIOSH MIFireE.";
 
 export const metadata: Metadata = {
   title: HOME_TITLE,

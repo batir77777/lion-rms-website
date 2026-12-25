@@ -41,7 +41,7 @@ export default function ContactPage() {
         body={[
           "Contact Lion Risk Management Solutions for professional fire risk assessments, fire strategies, health and safety audits, Legionella risk assessments and compliance consultancy.",
           "We provide practical, proportionate solutions tailored to your premises and business requirements.",
-          "Contact us to discuss your requirements, obtain a quotation and arrange an appointment.",
+          "Contact us to discuss your requirements, obtain a quotation, arrange an appointment or request a demonstration of the Lion RMS Compliance Platform.",
         ]}
       >
         {/*
