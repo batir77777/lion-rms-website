@@ -56,7 +56,7 @@ const RELATED_READING: Record<
     terms: ["fire-risk-assessment", "responsible-person"],
   },
   "what-is-a-fire-strategy": {
-    guides: ["fire-safety-responsibilities-responsible-person"],
+    guides: ["what-is-a-fire-strategy", "fire-safety-responsibilities-responsible-person"],
     standards: ["approved-document-b-fire-safety", "bs-9999-fire-safety-buildings"],
     terms: ["responsible-person"],
   },
