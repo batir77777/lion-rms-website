@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import ComplianceCheckBand from "@/components/ComplianceCheckBand";
+import PlatformHomeSection from "@/components/PlatformHomeSection";
 import { SECTORS, CTA_PRIMARY_LABEL, CTA_SECONDARY_LABEL, CTA_SECONDARY_HREF, HOMEPAGE_SERVICE_CLUSTERS, HOMEPAGE_FEATURED_SERVICES, SITE } from "@/lib/site";
 import { DEFAULT_OG_IMAGE } from "@/lib/content-jsonld";
 
@@ -135,6 +136,9 @@ export default function HomePage() {
         </ul>
       </section>
 
+      {/* ── LION RMS PLATFORM ── */}
+      <PlatformHomeSection />
+
       {/* ── COMPLIANCE CHECK PROMO ── */}
       <ComplianceCheckBand />
 
@@ -203,7 +207,7 @@ export default function HomePage() {
           {[
             ["01", "Led by a chartered practitioner", "Every assessment is carried out personally by Batir Turakulov CMIOSH MIFireE.", "/about", "About Batir"],
             ["02", "Reports you can act on", "Plain English, with actions prioritised so you know what to do first.", "/case-studies", "See case studies"],
-            ["03", "Records kept in one place", "Findings, actions and evidence tracked in our digital compliance platform.", "/services/compliance-support", "Compliance management"],
+            ["03", "Records kept in one place", "Findings, actions and evidence tracked in our digital compliance platform.", "/compliance-platform", "Explore the platform"],
           ].map(([n, t, b, href, link]) => (
             <div key={n}>
               <p className="text-sm font-bold text-teal-800">{n}</p>

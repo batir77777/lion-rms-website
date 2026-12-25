@@ -12,6 +12,7 @@ import RelatedContent from "@/components/RelatedContent";
 import RiskCards from "@/components/RiskCards";
 import VideoSection from "@/components/VideoSection";
 import CredentialsStrip from "@/components/CredentialsStrip";
+import PlatformCrossLink from "@/components/PlatformCrossLink";
 import { SERVICE_CATEGORIES, SERVICES_IN_DISPLAY_ORDER, SITE, SITE_URL, getCategory, COVERAGE_COUNTIES } from "@/lib/site";
 import { getCaseStudiesForService } from "@/lib/case-studies";
 import { getGuidesForService } from "@/lib/guides";
@@ -384,6 +385,8 @@ export default async function ServiceDetailPage({
             </div>
             )
           )}
+
+          <PlatformCrossLink slug={cat.slug} />
 
           {/* Opt-in FAQs: plain <details>, no script. The same array feeds the FAQPage JSON-LD above. */}
           {cat.faqs && cat.faqs.length > 0 && (

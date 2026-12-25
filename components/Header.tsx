@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import Logo from "@/components/Logo";
 import ServicesMenu from "@/components/ServicesMenu";
-import { NAV, SITE, CTA_PRIMARY_LABEL, LION_DIGITAL_URL, SERVICE_MENU } from "@/lib/site";
+import { NAV, SITE, CTA_PRIMARY_LABEL, LION_DIGITAL_URL, SERVICE_MENU, PLATFORM_PATH } from "@/lib/site";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -126,6 +126,12 @@ export default function Header() {
       }`}
     >
       {/*
+        25 December 2026: an eleventh item, "Compliance Platform". To keep the
+        row inside the container, nav padding is tighter below 2xl, the header
+        phone number now appears from 1440px and the Lion Digital pill from
+        1760px. Both stay in the mobile menu, hero and footer. The measurements
+        below describe the earlier ten-item row.
+
         December 2026: a tenth item, "Training", was added for the IOSH
         Managing Safely® section. It took the nav links' xl padding from
         px-2.5 to px-2 (4px per link, 40px across ten) so "Request a Quote"
@@ -147,7 +153,7 @@ export default function Header() {
         (2xl:px-3.5 on each of nine links) and 1280px could not hold it
         either.
       */}
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 2xl:max-w-[96rem]">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 2xl:max-w-[96rem] min-[1760px]:max-w-[108rem]">
         {/* shrink-0: without it the logo is the flex item that gives way when
             the row is over-constrained, and it silently compresses to nothing
             rather than the layout visibly breaking. Found at 1280px during the
@@ -182,10 +188,10 @@ export default function Header() {
               <Link
                 key={n.href}
                 href={n.href}
-                className={`relative rounded-lg px-2 py-2 text-[15px] font-medium whitespace-nowrap transition-colors 2xl:px-3.5 ${
-                  active
-                    ? "text-teal-800"
-                    : "text-slate-600 hover:bg-slate-50 hover:text-navy-900"
+                className={`relative rounded-lg px-1.5 py-2 text-[14px] whitespace-nowrap transition-colors 2xl:px-2.5 2xl:text-[15px] ${
+                  n.href === PLATFORM_PATH
+                    ? "bg-teal-50 font-bold text-teal-800 hover:bg-teal-100"
+                    : `font-medium ${active ? "text-teal-800" : "text-slate-600 hover:bg-slate-50 hover:text-navy-900"}`
                 }`}
               >
                 {n.label}
@@ -220,13 +226,13 @@ export default function Header() {
             href={LION_DIGITAL_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden whitespace-nowrap rounded-full border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-600 transition hover:border-teal-200 hover:text-teal-700 2xl:inline-flex"
+            className="hidden whitespace-nowrap rounded-full border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-600 transition hover:border-teal-200 hover:text-teal-700 min-[1760px]:inline-flex"
           >
             AI &amp; Digital Solutions &#8599;
           </a>
           <a
             href={SITE.phoneHref}
-            className="whitespace-nowrap text-[15px] font-semibold text-slate-700 transition hover:text-teal-700"
+            className="hidden whitespace-nowrap text-[15px] font-semibold text-slate-700 transition hover:text-teal-700 min-[1440px]:inline"
           >
             {SITE.phone}
           </a>

@@ -65,9 +65,15 @@ export const IMAGES = {
   office: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2000&q=80",
 };
 
+/** The public marketing page for the Lion RMS platform. */
+export const PLATFORM_PATH = "/compliance-platform";
+
 export const NAV = [
   { label: "Home", href: "/" },
   { label: "Services", href: "/services" },
+  // The Lion RMS platform page (December 2026). The header gives this entry its
+  // own highlight; see PLATFORM_PATH in components/Header.tsx.
+  { label: "Compliance Platform", href: "/compliance-platform" },
   // Added December 2026 with the IOSH Managing Safely® training section. The
   // header's width budget at 1280px was re-measured when this went in; see
   // the note in components/Header.tsx.
@@ -1027,8 +1033,8 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
         // uploaded documents. Keep it that way.
         bodySecondary:
           "AI-assisted compliance summaries are available as an option alongside these standard functions. The figures are calculated directly from your own records \u2014 the AI writes only the interpretation that accompanies them, and anything it cannot verify against your data is withheld rather than shown. It is built to support professional judgement, not to replace it: assessments, findings and recommendations remain the work of our consultants.",
-        href: "/contact",
-        linkLabel: "Enquire about our digital platform",
+        href: PLATFORM_PATH,
+        linkLabel: "Explore the Platform",
       },
     ],
   },
@@ -1154,8 +1160,8 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
         // report drafting, no reading of uploaded documents.
         bodySecondary:
           "AI-assisted compliance summaries are available as an option alongside these standard functions. The figures are calculated directly from your own records — the AI writes only the interpretation that accompanies them, and anything it cannot verify against your data is withheld rather than shown. It is built to support professional judgement, not to replace it: assessments, findings and recommendations remain the work of our consultants.",
-        href: "/contact",
-        linkLabel: "Enquire about our digital platform",
+        href: PLATFORM_PATH,
+        linkLabel: "Explore the Platform",
       },
     ],
   },
@@ -1408,8 +1414,8 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
           caption: "Monitor inspection findings, overdue actions and compliance performance across multiple sites.",
           disclosure: "Lion RMS demonstration environment \u2014 illustrative data only.",
         },
-        href: "/contact",
-        linkLabel: "Enquire about our digital platform",
+        href: PLATFORM_PATH,
+        linkLabel: "Explore the Platform",
       },
     ],
   },
@@ -1604,8 +1610,8 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
         // auditor edges towards certification-body auditor status, which is
         // not something this practice holds. Say who is actually asking.
         body: "Attendance and session records are held in our own digital compliance platform alongside your risk assessments, inspections and corrective actions. When a client, an insurer or an enforcing authority asks who was trained and when, the record is already there rather than in somebody's inbox. Client organisations get their own login to see the records for their sites.",
-        href: "/contact",
-        linkLabel: "Enquire about our digital platform",
+        href: PLATFORM_PATH,
+        linkLabel: "Explore the Platform",
       },
     ],
   },

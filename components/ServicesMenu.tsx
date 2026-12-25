@@ -115,7 +115,7 @@ export default function ServicesMenu({ active }: { active: boolean }) {
          * 1280 and 1440 px), below the 4.5:1 AA threshold; teal-800 is about
          * 5.6:1 on the same grey.
          */
-        className={`relative flex items-center gap-1 rounded-lg px-2 py-2 text-[15px] font-medium whitespace-nowrap transition-colors 2xl:px-3.5 ${
+        className={`relative flex items-center gap-1 rounded-lg px-1.5 py-2 text-[14px] font-medium whitespace-nowrap transition-colors 2xl:px-2.5 2xl:text-[15px] ${
           active ? "text-teal-800" : "text-slate-600 hover:bg-slate-50 hover:text-navy-900"
         }`}
       >
