@@ -1032,7 +1032,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
         // risk, trend analysis, automated report drafting, or any reading of
         // uploaded documents. Keep it that way.
         bodySecondary:
-          "AI-assisted compliance summaries are available as an option alongside these standard functions. The figures are calculated directly from your own records \u2014 the AI writes only the interpretation that accompanies them, and anything it cannot verify against your data is withheld rather than shown. It is built to support professional judgement, not to replace it: assessments, findings and recommendations remain the work of our consultants.",
+          "We are introducing AI-assisted compliance summaries, which are not yet generally available. They are designed so that the figures are calculated directly from your own records \u2014 the AI writes only the interpretation that accompanies them, and anything it cannot verify against your data is withheld rather than shown. They are intended to support professional judgement, not to replace it: assessments, findings and recommendations remain the work of our consultants.",
         href: PLATFORM_PATH,
         linkLabel: "Explore the Platform",
       },
@@ -1159,7 +1159,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
         // ships disabled. No predictive risk, no trend analysis, no automated
         // report drafting, no reading of uploaded documents.
         bodySecondary:
-          "AI-assisted compliance summaries are available as an option alongside these standard functions. The figures are calculated directly from your own records — the AI writes only the interpretation that accompanies them, and anything it cannot verify against your data is withheld rather than shown. It is built to support professional judgement, not to replace it: assessments, findings and recommendations remain the work of our consultants.",
+          "We are introducing AI-assisted compliance summaries, which are not yet generally available. They are designed so that the figures are calculated directly from your own records — the AI writes only the interpretation that accompanies them, and anything it cannot verify against your data is withheld rather than shown. They are intended to support professional judgement, not to replace it: assessments, findings and recommendations remain the work of our consultants.",
         href: PLATFORM_PATH,
         linkLabel: "Explore the Platform",
       },
@@ -1399,7 +1399,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
         title: "Digital Inspection and Audit Records",
         body: "Every inspection, audit and investigation is recorded in our own digital compliance platform. Photographic evidence attaches to individual findings, corrective actions carry an owner and are tracked to closure with a dated history, and reports are issued as PDFs. Contractor and workforce registers hold competence and training records alongside the inspection history, and client organisations get their own login to see the records for their sites.",
         bodySecondary:
-          "AI-assisted compliance summaries are available as an option alongside these standard functions. The figures are calculated directly from your own records — the AI writes only the interpretation that accompanies them, and anything it cannot verify against your data is withheld rather than shown. It is built to support professional judgement, not to replace it: assessments, findings and recommendations remain the work of our consultants.",
+          "We are introducing AI-assisted compliance summaries, which are not yet generally available. They are designed so that the figures are calculated directly from your own records — the AI writes only the interpretation that accompanies them, and anything it cannot verify against your data is withheld rather than shown. They are intended to support professional judgement, not to replace it: assessments, findings and recommendations remain the work of our consultants.",
         // The only pointer on the site carrying a screenshot, because this is
         // the only page where the platform lost its card in the band above.
         // `src` is deliberately absent until a genuine capture exists; the
@@ -1626,7 +1626,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     intro: "The assessment is the start, not the end. Every assessment feeds into ongoing compliance management: actions tracked to completion, review dates scheduled, and your documentation kept audit-ready. One consultancy supporting your compliance from assessment through to ongoing management.",
     items: [
       { name: "Action tracking and remedial management", desc: "Track remedial actions from raised to closed, with a clear audit trail and priority ranking." },
-      { name: "Review scheduling and reminders", desc: "Automatic scheduling of review dates so assessments stay current and nothing slips." },
+      { name: "Review scheduling", desc: "We set review dates with you, so assessments stay current and nothing slips." },
       { name: "Audit-ready documentation", desc: "All reports, certificates, and records stored and accessible for inspection or enforcement at any time." },
       { name: "Portfolio compliance oversight", desc: "At-a-glance status across multiple sites — overdue items, upcoming reviews, and outstanding actions." },
       { name: "Compliance reporting", desc: "Clear reporting on compliance status for landlords, managing agents, and responsible persons." },

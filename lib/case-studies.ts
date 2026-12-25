@@ -150,7 +150,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     sectorLabel: "Commercial · Multi-site Business",
     sectorSlug: "offices-commercial-workplaces",
     excerpt:
-      "A tailored compliance management service centralising inspections, actions, and records across all sites — giving the client clear visibility of fire and health & safety compliance, with scheduled review reminders.",
+      "A tailored compliance management service centralising inspections, actions, and records across all sites — giving the client clear visibility of fire and health & safety compliance, with review dates scheduled.",
     tags: ["Compliance Management", "Multi-site Portfolio", "Review Scheduling"],
     keyFacts: {
       sector: "Commercial — multi-site business",
@@ -166,7 +166,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     scopeOfWork: [
       "Centralising fire and health & safety inspection records across all sites into a single system",
       "Tracking remedial actions from each site through to closure",
-      "Scheduling review reminders so no site's compliance record falls out of date",
+      "Scheduling review dates so no site's compliance record falls out of date",
       "Giving the client portfolio-wide visibility rather than a site-by-site view",
     ],
     challenges: [
@@ -177,10 +177,10 @@ export const CASE_STUDIES: CaseStudy[] = [
     recommendations: [
       "A single compliance record covering every site, with status visible at a glance",
       "Remedial actions tracked to closure with a clear audit trail",
-      "Review dates scheduled automatically so compliance stays current without the client having to chase it",
+      "Review dates scheduled in advance so compliance stays current without the client having to chase it",
     ],
     outcome:
-      "The client gained clear, portfolio-wide visibility of fire and health & safety compliance across every site, with actions tracked to completion and reviews scheduled automatically — replacing a fragmented, site-by-site approach with one auditable record.",
+      "The client gained clear, portfolio-wide visibility of fire and health & safety compliance across every site, with actions tracked to completion and reviews scheduled in advance — replacing a fragmented, site-by-site approach with one auditable record.",
     servicesProvided: ["compliance-support"],
     relatedSectors: ["offices-commercial-workplaces", "retail-hospitality"],
     relatedServices: ["compliance-support", "health-safety"],
