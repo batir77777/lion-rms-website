@@ -92,8 +92,8 @@ describe("six-video library: the set", () => {
     const watch = page(videoGuidePath(v));
     assert.ok(watch.includes('href="/contact?service=platform-demo"'));
     assert.ok(visibleText(watch).includes("Request a Demonstration"));
-    // Ask Lion is not switched on for customers: both places must say so.
-    assert.match(v.transcript.join(" "), /Ask Lion, our AI-assisted support, is being introduced\. It is not yet generally available\./);
+    // The platform is available; Ask Lion is not switched on for customers yet.
+    assert.match(v.transcript.join(" "), /The Lion RMS Compliance Platform is available now\. Ask Lion, our AI-assisted support, is coming next\./);
     assert.match(v.watchNote, /not yet generally available/);
     // Not offered today, so never claimed in the record.
     assert.doesNotMatch(JSON.stringify(v), /remind|notification|compliance register|ISO \d|international/i);
