@@ -559,23 +559,23 @@ export const IOSH_MANAGING_SAFELY_EXPLAINER: ExplainerVideo = {
 export const PLATFORM_EXPLAINER: ExplainerVideo = {
   id: "how-does-the-lion-rms-compliance-platform-work",
   title: "How does the Lion RMS Compliance Platform work?",
-  lead: "A 57-second overview of the four steps: organise, inspect, act and evidence.",
+  lead: "A 56-second overview of the four steps: organise, inspect, act and evidence.",
   pageTitle: "How does the Lion RMS Compliance Platform work? (Video)",
   pageDescription:
-    "Watch a 57-second guide to the Lion RMS Compliance Platform: organise, inspect, act and evidence. With subtitles, a transcript and a short quiz.",
+    "Watch a 56-second guide to the Lion RMS Compliance Platform: organise, inspect, act and evidence. With subtitles, a transcript and a short quiz.",
   description:
-    "A 57-second guide to the Lion RMS Compliance Platform: sites, inspections and audits, corrective actions, evidence, and a dashboard of what is overdue and due next. Illustrative AI-generated footage and computer-generated narration. Demonstration data only.",
-  durationSeconds: 57, // final render 57.2 s
+    "A 56-second guide to the Lion RMS Compliance Platform: sites, inspections and audits, corrective actions, evidence, and a dashboard of what is overdue and due next. Illustrative AI-generated footage and computer-generated narration. Demonstration data only.",
+  durationSeconds: 56, // final render 56.2 s
   uploadDate: "2026-12-25", // Set to the go-live date in the merge PR.
-  mp4: "/videos/platform-how-it-works-v1-720p.mp4",
-  mp4SizeLabel: "MP4, about 6.5 MB",
-  captions: "/videos/platform-how-it-works-v1.en-GB.vtt",
-  captionsSrt: "/videos/platform-how-it-works-v1.en-GB.srt",
-  poster: "/videos/platform-how-it-works-v1-poster-960.webp",
+  mp4: "/videos/platform-how-it-works-v2-720p.mp4",
+  mp4SizeLabel: "MP4, about 6.4 MB",
+  captions: "/videos/platform-how-it-works-v2.en-GB.vtt",
+  captionsSrt: "/videos/platform-how-it-works-v2.en-GB.srt",
+  poster: "/videos/platform-how-it-works-v2-poster-960.webp",
   posterWidth: 960,
   posterHeight: 540,
-  thumbnail: "/videos/platform-how-it-works-v1-thumbnail.jpg",
-  ogImage: "/videos/platform-how-it-works-v1-og-1200x630.jpg",
+  thumbnail: "/videos/platform-how-it-works-v2-thumbnail.jpg",
+  ogImage: "/videos/platform-how-it-works-v2-og-1200x630.jpg",
   transcript: [
     "How do you keep health, safety and fire compliance under control, across one building or many?",
     "Start with your sites. Each one has its own assessments, actions and records.",
@@ -583,11 +583,11 @@ export const PLATFORM_EXPLAINER: ExplainerVideo = {
     "Give every action an owner, a priority and a due date, then follow it to completion.",
     "Keep certificates, documents and photographs together.",
     "See what is overdue, and what is due next.",
-    "The Lion RMS Compliance Platform is available now. Ask Lion, our AI-assisted support, is coming next.",
+    "The Lion RMS Compliance Platform is ready now, as part of the service we provide to our clients. Ask Lion, our AI-assisted support, is coming next.",
     "To see the platform working, request a demonstration at lionrms.uk.",
   ],
   onScreenText:
-    "Four steps are shown on screen (Organise, Inspect, Act, Evidence) with short checklists, then the platform dashboard, a card saying the platform is available now and Ask Lion is coming next, and the Lion RMS logo and website address.",
+    "Four steps are shown on screen (Organise, Inspect, Act, Evidence) with short checklists, then the platform dashboard, a card saying the platform is ready now, as part of the service provided to clients, and Ask Lion is coming next, and the Lion RMS logo and website address.",
   visualDescription:
     "A person in a high-visibility vest walks through a workshop with a tablet (illustrative AI-generated footage at the opening), four step cards (Organise, Inspect, Act, Evidence), a picture of the platform dashboard with demonstration data, and the Lion RMS end card.",
   aiDisclosure:
@@ -596,7 +596,7 @@ export const PLATFORM_EXPLAINER: ExplainerVideo = {
   serviceTitle: "Lion RMS Compliance Platform",
   serviceEnquiryHref: "/contact?service=platform-demo",
   watchNote:
-    "General information about the Lion RMS Compliance Platform, which is available now. Ask Lion is coming next and is not yet generally available.",
+    "General information about the Lion RMS Compliance Platform, which is ready now as part of the service we provide to our clients. Ask Lion is coming next and is not yet generally available.",
   quizFootnote:
     "General information about the Lion RMS Compliance Platform. Using software does not replace a competent person's judgement.",
   enquiryHeading: "See the platform working",
