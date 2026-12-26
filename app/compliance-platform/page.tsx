@@ -76,7 +76,7 @@ export default function CompliancePlatformPage() {
         showCtas={false}
         eyebrow="The Lion RMS Platform"
         title="Digital risk, safety and compliance management in one place"
-        body="The Lion RMS Compliance Platform is ready now, as part of the service we provide to our clients. It helps organisations see what they are responsible for, what is outstanding and what is due next. Ask Lion, our AI-assisted support, is coming next and is not yet generally available."
+        body="The Lion RMS Compliance Platform is ready now, as part of the service we provide to our clients. It helps organisations see what they are responsible for, what is outstanding and what is due next. Ask Lion, our AI-assisted support, is coming next."
       >
         <PlatformCtas tone="dark" />
       </ServiceHero>
