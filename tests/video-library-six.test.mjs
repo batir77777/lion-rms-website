@@ -1,4 +1,5 @@
-// The six-video library: the five further videos hold to the standard the first one set.
+// The service-video library: the five further service videos hold to the standard the first one set.
+// The seventh video, the Compliance Platform, has its own block at the end of "the set".
 //
 // tests/video-registry.test.mjs already loops over every registered video for
 // assets, captions, quiz, watch page, sitemap and search. tests/explainer-video.test.mjs
@@ -49,9 +50,9 @@ before(() => {
 });
 
 describe("six-video library: the set", () => {
-  test("six videos are registered: the first, then the five further ones in editorial order", () => {
-    assert.equal(videoGuides().length, 6);
-    assert.deepEqual(Object.keys(EXPLAINER_VIDEOS), ["fra-what-happens", ...Object.keys(FURTHER)]);
+  test("seven videos are registered: the first, the five further service videos, then the platform", () => {
+    assert.equal(videoGuides().length, 7);
+    assert.deepEqual(Object.keys(EXPLAINER_VIDEOS), ["fra-what-happens", ...Object.keys(FURTHER), "platform-how-it-works"]);
     assert.equal(EXPLAINER_VIDEOS["fra-what-happens"], FRA_EXPLAINER);
   });
 
@@ -68,17 +69,34 @@ describe("six-video library: the set", () => {
     }
   });
 
-  test("the video index lists all six", () => {
+  test("the video index lists all seven", () => {
     const html = page("/knowledge/videos");
     for (const v of videoGuides()) assert.ok(html.includes(`href="${videoGuidePath(v)}"`), `${v.id} missing from the index`);
   });
 
-  test("the sitemap lists the six guides and the platform introduction, each guide with a duration that matches the record", () => {
+  test("the sitemap lists the seven guides, each with a duration that matches the record", () => {
     const xml = read(path.join(outDir, "sitemap.xml.body"));
     assert.equal((xml.match(/<video:video>/g) ?? []).length, 7);
     for (const v of videoGuides()) {
       assert.ok(xml.includes(`<video:duration>${v.durationSeconds}</video:duration>`), `${v.id} duration`);
     }
+  });
+
+  test("the platform video: embedded on the platform page, with demonstration links and truthful claims", () => {
+    const v = EXPLAINER_VIDEOS["platform-how-it-works"];
+    const platform = page("/compliance-platform");
+    assert.equal((platform.match(/<video\b/g) ?? []).length, 1);
+    assert.match(platform.match(/<video\b[^>]*>/)[0], /preload="none"/);
+    assert.ok(visibleText(platform).includes(v.aiDisclosure));
+    assert.ok(!platform.includes("platform-intro-v1"), "the replaced video is still on the platform page");
+    const watch = page(videoGuidePath(v));
+    assert.ok(watch.includes('href="/contact?service=platform-demo"'));
+    assert.ok(visibleText(watch).includes("Request a Demonstration"));
+    // Ask Lion is not switched on for customers: both places must say so.
+    assert.match(v.transcript.join(" "), /Ask Lion, our AI-assisted support, is being introduced\. It is not yet generally available\./);
+    assert.match(v.watchNote, /not yet generally available/);
+    // Not offered today, so never claimed in the record.
+    assert.doesNotMatch(JSON.stringify(v), /remind|notification|compliance register|ISO \d|international/i);
   });
 });
 
@@ -234,7 +252,7 @@ describe("six-video library: jurisdiction line, hub and captions", () => {
     }
   });
 
-  test("the Knowledge Centre hub lists all six videos in a two-column list", () => {
+  test("the Knowledge Centre hub lists all seven videos in a two-column list", () => {
     const hub = page("/knowledge");
     for (const v of videoGuides()) assert.ok(hub.includes(`href="${videoGuidePath(v)}"`), `${v.id} is missing from the hub`);
   });

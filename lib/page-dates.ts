@@ -301,7 +301,7 @@ export interface PageDate {
 export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   "/": {
     lastModified: "2026-12-25",
-    contentHash: "d6259599428cd73c",
+    contentHash: "72afda2aecfe53de",
     source: "0af6b97 \u2014 platform introduction section added",
   },
   "/about": {
@@ -488,7 +488,7 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   },
   "/compliance-platform": {
     lastModified: "2026-12-25",
-    contentHash: "4950a30db760550b",
+    contentHash: "940c18209e513d2b",
     source: "0af6b97 \u2014 new Compliance Platform page",
   },
   "/coverage": {

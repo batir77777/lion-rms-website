@@ -110,7 +110,7 @@ export default function VideoSection({
         <KnowledgeCheck
           questions={video.quiz}
           quoteHref={quoteHref}
-          quoteLabel={CTA_PRIMARY_LABEL}
+          quoteLabel={video.enquiryLabel ?? CTA_PRIMARY_LABEL}
           enquiryHref="/contact"
           /* Spread only when set: an explicit undefined prop would add "$undefined" to the
              page's serialised data and change the first video's page for no visible reason. */
@@ -132,7 +132,7 @@ export default function VideoSection({
             href={quoteHref}
             className="inline-flex min-h-12 items-center justify-center rounded-full bg-teal-700 px-6 py-3 text-base font-bold text-white transition hover:bg-teal-800 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
           >
-            {CTA_PRIMARY_LABEL} &rarr;
+            {video.enquiryLabel ?? CTA_PRIMARY_LABEL} &rarr;
           </Link>
           <Link
             href="/contact"

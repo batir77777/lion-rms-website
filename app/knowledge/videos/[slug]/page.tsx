@@ -79,6 +79,10 @@ const RELATED_READING: Record<
     legislation: ["health-and-safety-at-work-act-1974"],
     standards: ["hsg65-managing-for-health-and-safety"],
   },
+  "how-does-the-lion-rms-compliance-platform-work": {
+    guides: ["health-and-safety-risk-assessment-explained", "fire-risk-assessments-explained"],
+    terms: ["responsible-person", "competent-person"],
+  },
 };
 
 /*

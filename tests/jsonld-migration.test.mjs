@@ -137,6 +137,8 @@ const ROUTES_ADDED_SINCE_PR10 = [
   "knowledge/videos/what-happens-during-a-construction-site-safety-inspection",
   "knowledge/videos/what-is-a-legionella-risk-assessment",
   "knowledge/videos/what-is-iosh-managing-safely",
+  // The Compliance Platform video guide (25 December 2026): its watch page.
+  "knowledge/videos/how-does-the-lion-rms-compliance-platform-work",
   "services/legionella-risk-assessment",
   "services/fire-engineering",
   "services/fire-safety-consultancy",

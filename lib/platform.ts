@@ -162,25 +162,3 @@ export const PLATFORM_HOME = {
     "Dashboards and reports",
   ],
 } as const;
-
-export const PLATFORM_VIDEO = {
-  title: "Introducing the Lion RMS platform",
-  description:
-    "A 50-second introduction to the Lion RMS platform for health and safety and fire safety compliance: sites, corrective actions, evidence and what is due next.",
-  /* The date the video went live on this site: feeds the VideoObject and the video sitemap. */
-  uploadDate: "2026-12-25",
-  mp4: "/videos/platform-intro-v1-720p.mp4",
-  poster: "/videos/platform-intro-v1-poster.jpg",
-  captions: "/videos/platform-intro-v1.en-GB.vtt",
-  durationSeconds: 50,
-  disclosure: "Demonstration data only. The narration is a computer-generated voice.",
-  transcript: [
-    "This is the Lion RMS platform: risk, safety and compliance in one place.",
-    "Keep every premises and site together, each with its own actions and records.",
-    "Review compliance at a glance: what is overdue, and what is due next.",
-    "Give every corrective action an owner and a due date, and follow it to completion.",
-    "Store certificates, documents and photographs as evidence, ready when you need them.",
-    "Ask Lion, our AI-assisted support, is being introduced. It is not yet generally available.",
-    "Request a demonstration, or register your interest, at lionrms.uk.",
-  ],
-} as const;

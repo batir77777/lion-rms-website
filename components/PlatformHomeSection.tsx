@@ -2,7 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import PlatformCtas from "@/components/PlatformCtas";
 import { PLATFORM_PATH } from "@/lib/site";
-import { PLATFORM_HOME, PLATFORM_VIDEO } from "@/lib/platform";
+import { PLATFORM_HOME } from "@/lib/platform";
+import { PLATFORM_EXPLAINER } from "@/lib/videos";
 
 /*
  * The homepage introduction to the Lion RMS platform. The video itself stays on
@@ -36,10 +37,10 @@ export default function PlatformHomeSection() {
           className="group relative block overflow-hidden rounded-[18px] ring-1 ring-white/15 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
           <Image
-            src={PLATFORM_VIDEO.poster}
-            alt={`Watch the ${PLATFORM_VIDEO.durationSeconds}-second introduction to the Lion RMS platform`}
-            width={1280}
-            height={720}
+            src={PLATFORM_EXPLAINER.poster}
+            alt={`Watch the ${PLATFORM_EXPLAINER.durationSeconds}-second video: ${PLATFORM_EXPLAINER.title}`}
+            width={PLATFORM_EXPLAINER.posterWidth}
+            height={PLATFORM_EXPLAINER.posterHeight}
             sizes="(min-width: 1024px) 46vw, 100vw"
             className="h-auto w-full"
           />
@@ -47,7 +48,7 @@ export default function PlatformHomeSection() {
             <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5">
               <path fill="currentColor" d="M8 5v14l11-7z" />
             </svg>
-            Watch the introduction
+            Watch the video
           </span>
         </Link>
       </div>

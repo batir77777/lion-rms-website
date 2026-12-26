@@ -221,7 +221,7 @@ describe("The 404 stays out of the sitemap and out of search", () => {
      */
     const { AUTHORED_PAGE_DATES, AUTHORED_ROUTES } = await import("../lib/page-dates");
     const EXPECTED = {
-      "/": ["2026-12-25", "d6259599428cd73c"],
+      "/": ["2026-12-25", "72afda2aecfe53de"],
       "/about": ["2026-11-01", "5632c6e762cd98d2"],
       "/services": ["2026-12-16", "ffeac411400f37a1"],
       "/services/fire-safety": ["2026-12-25", "bf7fc0b06a941eed"],
@@ -260,7 +260,7 @@ describe("The 404 stays out of the sitemap and out of search", () => {
       // owner's Windows build in one step. The two new routes carry hashes from
       // the sandbox build and are subject to the same re-record.
       // Compliance Platform page, 2026-12-25. Hashes re-recorded for the new header item.
-      "/compliance-platform": ["2026-12-25", "4950a30db760550b"],
+      "/compliance-platform": ["2026-12-25", "940c18209e513d2b"],
       "/training": ["2026-12-12", "cc5bf4281df6a014"],
       "/training/iosh-managing-safely": ["2026-12-17", "67e94cff5188eed8"],
       // Legionella Risk Assessment page, 2026-12-14 (draft). The new route and

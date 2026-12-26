@@ -87,6 +87,8 @@ export interface ExplainerVideo {
    */
   enquiryHeading?: string;
   enquiryBody?: string;
+  /** OPTIONAL. The main button's wording. Absent: the site-wide quotation label. */
+  enquiryLabel?: string;
 }
 
 export const FRA_EXPLAINER: ExplainerVideo = {
@@ -548,6 +550,96 @@ export const IOSH_MANAGING_SAFELY_EXPLAINER: ExplainerVideo = {
   ],
 };
 
+/*
+ * The Lion RMS Compliance Platform video. Its page is /compliance-platform, a
+ * bespoke route, so the record names it (servicePath). The platform page embeds
+ * the player in its own section, without the quiz; the watch page has both.
+ * Say only what customers can use today: Ask Lion is still being introduced.
+ */
+export const PLATFORM_EXPLAINER: ExplainerVideo = {
+  id: "how-does-the-lion-rms-compliance-platform-work",
+  title: "How does the Lion RMS Compliance Platform work?",
+  lead: "A 51-second overview of the four steps: organise, inspect, act and evidence.",
+  pageTitle: "How does the Lion RMS Compliance Platform work? (Video)",
+  pageDescription:
+    "Watch a 51-second guide to the Lion RMS Compliance Platform: organise, inspect, act and evidence. With subtitles, a transcript and a short quiz.",
+  description:
+    "A 51-second guide to the Lion RMS Compliance Platform: sites, inspections and audits, corrective actions, evidence, and a dashboard of what is overdue and due next. Illustrative AI-generated footage and computer-generated narration. Demonstration data only.",
+  durationSeconds: 51, // final render 50.7 s
+  uploadDate: "2026-12-25", // Set to the go-live date in the merge PR.
+  mp4: "/videos/platform-how-it-works-v1-720p.mp4",
+  mp4SizeLabel: "MP4, about 6.1 MB",
+  captions: "/videos/platform-how-it-works-v1.en-GB.vtt",
+  captionsSrt: "/videos/platform-how-it-works-v1.en-GB.srt",
+  poster: "/videos/platform-how-it-works-v1-poster-960.webp",
+  posterWidth: 960,
+  posterHeight: 540,
+  thumbnail: "/videos/platform-how-it-works-v1-thumbnail.jpg",
+  ogImage: "/videos/platform-how-it-works-v1-og-1200x630.jpg",
+  transcript: [
+    "How do you keep health, safety and fire compliance under control, across one building or many?",
+    "Start with your sites. Each one has its own assessments, actions and records.",
+    "Carry out inspections and audits, and record what you find.",
+    "Give every action an owner, a priority and a due date, then follow it to completion.",
+    "Keep certificates, documents and photographs together.",
+    "See what is overdue, and what is due next.",
+    "Ask Lion, our AI-assisted support, is being introduced. It is not yet generally available.",
+    "To see it working, request a demonstration at lionrms.uk.",
+  ],
+  onScreenText:
+    "Four steps are shown on screen (Organise, Inspect, Act, Evidence) with short checklists, then the platform dashboard, a note that Ask Lion is being introduced and is not yet generally available, and the Lion RMS logo and website address.",
+  visualDescription:
+    "A person in a high-visibility vest walks through a workshop with a tablet (illustrative AI-generated footage at the opening), four step cards (Organise, Inspect, Act, Evidence), a picture of the platform dashboard with demonstration data, and the Lion RMS end card.",
+  aiDisclosure:
+    "Illustrative AI-generated footage and computer-generated narration. The dashboard shows demonstration data only.",
+  servicePath: "/compliance-platform",
+  serviceTitle: "Lion RMS Compliance Platform",
+  serviceEnquiryHref: "/contact?service=platform-demo",
+  watchNote:
+    "General information about the Lion RMS Compliance Platform. Ask Lion is being introduced and is not yet generally available.",
+  quizFootnote:
+    "General information about the Lion RMS Compliance Platform. Using software does not replace a competent person's judgement.",
+  enquiryHeading: "See the platform working",
+  enquiryBody:
+    "Tell us about your organisation and your sites, and we will arrange a demonstration. There is no public sign-up.",
+  enquiryLabel: "Request a Demonstration",
+  quiz: [
+    {
+      question: "What can each corrective action be given on the platform?",
+      options: [
+        "Only a title",
+        "An owner, a priority and a due date",
+        "A fixed cost",
+      ],
+      correct: 1,
+      whenCorrect: "Each action can have an owner, a priority and a due date, so it is clear who is doing what, and by when.",
+      whenWrong: "Each action can have an owner, a priority and a due date, so it is clear who is doing what, and by when.",
+    },
+    {
+      question: "Which of these can be kept together as evidence?",
+      options: [
+        "Certificates, documents and photographs",
+        "Only paper files",
+        "Only photographs",
+      ],
+      correct: 0,
+      whenCorrect: "Certificates, documents and photographs can be kept together, so evidence is easier to find when it is needed.",
+      whenWrong: "Certificates, documents and photographs can all be kept together, so evidence is easier to find when it is needed.",
+    },
+    {
+      question: "How can you see the platform working?",
+      options: [
+        "Create a public account online",
+        "Wait for a public launch event",
+        "Request a demonstration from Lion RMS",
+      ],
+      correct: 2,
+      whenCorrect: "There is no public sign-up. Request a demonstration and we will arrange it with you.",
+      whenWrong: "There is no public sign-up. The way to see the platform is to request a demonstration, which we arrange with you.",
+    },
+  ],
+};
+
 /** Registry keyed by the id a service category names in `video`. */
 export const EXPLAINER_VIDEOS: Record<string, ExplainerVideo> = {
   "fra-what-happens": FRA_EXPLAINER,
@@ -556,6 +648,7 @@ export const EXPLAINER_VIDEOS: Record<string, ExplainerVideo> = {
   "construction-inspection": CONSTRUCTION_INSPECTION_EXPLAINER,
   "legionella-what-is": LEGIONELLA_WHAT_IS_EXPLAINER,
   "iosh-managing-safely": IOSH_MANAGING_SAFELY_EXPLAINER,
+  "platform-how-it-works": PLATFORM_EXPLAINER,
 };
 
 export function getExplainerVideo(key: string | undefined): ExplainerVideo | undefined {

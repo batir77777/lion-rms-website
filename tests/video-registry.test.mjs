@@ -93,9 +93,9 @@ describe("video registry: the set as a whole", () => {
     assert.equal(latestVideoGuides(3).length, Math.min(3, videoGuides().length));
   });
 
-  test("the video sitemap has one entry per registered video, on its watch page, plus the platform introduction", () => {
+  test("the video sitemap has one entry per registered video, on its watch page", () => {
     const xml = read(path.join(outDir, "sitemap.xml.body"));
-    assert.equal((xml.match(/<video:video>/g) ?? []).length, videoGuides().length + 1);
+    assert.equal((xml.match(/<video:video>/g) ?? []).length, videoGuides().length);
     for (const v of videoGuides()) {
       assert.ok(xml.includes(`<loc>${BASE}${videoGuidePath(v)}</loc>`), `${v.id} watch page is not in the sitemap`);
       assert.ok(xml.includes(`<video:content_loc>${BASE}${v.mp4}</video:content_loc>`), `${v.id} content_loc missing`);
