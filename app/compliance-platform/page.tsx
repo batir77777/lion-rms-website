@@ -16,8 +16,8 @@ import {
   PLATFORM_JOURNEY,
   PLATFORM_PLANNED,
   PLATFORM_SCREENSHOTS,
-  PLATFORM_VIDEO,
 } from "@/lib/platform";
+import { PLATFORM_EXPLAINER, videoGuidePath } from "@/lib/videos";
 
 const TITLE = "Health, Safety and Fire Compliance Software UK";
 const DESCRIPTION =
@@ -59,13 +59,13 @@ export default function CompliancePlatformPage() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(
             buildVideoObjectSchema({
-              name: PLATFORM_VIDEO.title,
-              description: PLATFORM_VIDEO.description,
-              thumbnailPaths: [PLATFORM_VIDEO.poster],
-              contentPath: PLATFORM_VIDEO.mp4,
-              uploadDate: PLATFORM_VIDEO.uploadDate,
-              durationSeconds: PLATFORM_VIDEO.durationSeconds,
-              transcript: PLATFORM_VIDEO.transcript,
+              name: PLATFORM_EXPLAINER.title,
+              description: PLATFORM_EXPLAINER.description,
+              thumbnailPaths: [PLATFORM_EXPLAINER.thumbnail, PLATFORM_EXPLAINER.ogImage],
+              contentPath: PLATFORM_EXPLAINER.mp4,
+              uploadDate: PLATFORM_EXPLAINER.uploadDate,
+              durationSeconds: PLATFORM_EXPLAINER.durationSeconds,
+              transcript: PLATFORM_EXPLAINER.transcript,
             }),
           ),
         }}
@@ -76,7 +76,7 @@ export default function CompliancePlatformPage() {
         showCtas={false}
         eyebrow="The Lion RMS Platform"
         title="Digital risk, safety and compliance management in one place"
-        body="Lion RMS helps organisations see what they are responsible for, what is outstanding and what is due next. Ask Lion, our AI-assisted support, is being introduced and is not yet generally available."
+        body="The Lion RMS Compliance Platform is available now. It helps organisations see what they are responsible for, what is outstanding and what is due next. Ask Lion, our AI-assisted support, is coming next and is not yet generally available."
       >
         <PlatformCtas tone="dark" />
       </ServiceHero>
@@ -84,22 +84,22 @@ export default function CompliancePlatformPage() {
       {/* ── VIDEO ── */}
       <section id="video" className="scroll-mt-28 bg-white py-12 lg:py-16" aria-labelledby="video-heading">
         <div className="mx-auto max-w-5xl px-5 sm:px-6">
-          <p className={eyebrow}>{PLATFORM_VIDEO.durationSeconds}-second introduction</p>
+          <p className={eyebrow}>{PLATFORM_EXPLAINER.durationSeconds}-second introduction</p>
           <h2 id="video-heading" className={h2}>
             See the platform in under a minute
           </h2>
           <figure className="mt-6">
             <ExplainerPlayer
-              title={PLATFORM_VIDEO.title}
-              src={PLATFORM_VIDEO.mp4}
-              poster={PLATFORM_VIDEO.poster}
-              posterWidth={1280}
-              posterHeight={720}
-              captions={PLATFORM_VIDEO.captions}
-              durationLabel={`${PLATFORM_VIDEO.durationSeconds} seconds`}
+              title={PLATFORM_EXPLAINER.title}
+              src={PLATFORM_EXPLAINER.mp4}
+              poster={PLATFORM_EXPLAINER.poster}
+              posterWidth={PLATFORM_EXPLAINER.posterWidth}
+              posterHeight={PLATFORM_EXPLAINER.posterHeight}
+              captions={PLATFORM_EXPLAINER.captions}
+              durationLabel={`${PLATFORM_EXPLAINER.durationSeconds} seconds`}
             />
             <figcaption className="mt-3 text-sm leading-relaxed text-slate-600">
-              {PLATFORM_VIDEO.disclosure}
+              {PLATFORM_EXPLAINER.aiDisclosure}
             </figcaption>
           </figure>
           <details className="mt-5 rounded-[14px] border border-navy-200 bg-navy-50">
@@ -107,11 +107,20 @@ export default function CompliancePlatformPage() {
               Read the transcript
             </summary>
             <div className="space-y-3 px-5 pb-5 text-[17px] leading-relaxed text-slate-800">
-              {PLATFORM_VIDEO.transcript.map((line) => (
+              {PLATFORM_EXPLAINER.transcript.map((line) => (
                 <p key={line}>{line}</p>
               ))}
             </div>
           </details>
+          <p className="mt-4 text-base text-slate-700">
+            This video also has its own page, with a short quiz.{" "}
+            <Link
+              href={videoGuidePath(PLATFORM_EXPLAINER)}
+              className="font-semibold text-teal-800 underline underline-offset-4"
+            >
+              Open the video guide
+            </Link>
+          </p>
         </div>
       </section>
 

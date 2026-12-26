@@ -157,8 +157,7 @@ describe("explainer video: scope", () => {
 describe("video guides: sitemap", () => {
   test("the video is listed once, on its own page, with the index page alongside", () => {
     const xml = read(path.join(outDir, "sitemap.xml.body"));
-    // Seven videos now: the six guides, one <video:video> each on its own page, and the
-    // platform introduction on /compliance-platform. This test is about the first.
+    // Seven video guides, one <video:video> each on its own page. This test is about the first.
     assert.equal((xml.match(/<video:video>/g) ?? []).length, 7);
     const entry = xml.match(/<url>(?:(?!<\/url>)[\s\S])*?<loc>https:\/\/www\.lionrms\.uk\/knowledge\/videos\/what-happens-during-a-fire-risk-assessment<\/loc>[\s\S]*?<\/url>/);
     assert.ok(entry, "no <url> block holds the video");
@@ -169,9 +168,9 @@ describe("video guides: sitemap", () => {
   });
 });
 
-describe("platform introduction video: search data", () => {
-  test("the platform page emits one VideoObject and one matching sitemap entry", async () => {
-    const { PLATFORM_VIDEO: v } = await import("../lib/platform.ts");
+describe("platform video: search data", () => {
+  test("the platform page emits one VideoObject; the sitemap entry is on the watch page only", async () => {
+    const { PLATFORM_EXPLAINER: v } = await import("../lib/videos.ts");
     const videos = jsonLdBlocks(read(path.join(outDir, "compliance-platform.html"))).filter((b) => b["@type"] === "VideoObject");
     assert.equal(videos.length, 1);
     assert.equal(videos[0].contentUrl, `https://www.lionrms.uk${v.mp4}`);
@@ -180,7 +179,9 @@ describe("platform introduction video: search data", () => {
     const xml = read(path.join(outDir, "sitemap.xml.body"));
     const entry = xml.match(/<url>\s*<loc>https:\/\/www\.lionrms\.uk\/compliance-platform<\/loc>[\s\S]*?<\/url>/);
     assert.ok(entry, "the platform page is not in the sitemap");
-    assert.ok(entry[0].includes(`<video:content_loc>https://www.lionrms.uk${v.mp4}</video:content_loc>`));
+    assert.ok(!entry[0].includes("<video:video>"), "the video is listed on the platform page as well as its watch page");
+    assert.equal(xml.split(`<video:content_loc>https://www.lionrms.uk${v.mp4}</video:content_loc>`).length - 1, 1);
+    assert.ok(!xml.includes("platform-intro-v1"), "the replaced video is still in the sitemap");
   });
 });
 
