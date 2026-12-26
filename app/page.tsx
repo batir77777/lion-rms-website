@@ -205,14 +205,14 @@ export default function HomePage() {
       <section className="border-b border-slate-100 py-12 lg:py-20">
         <div className="mx-auto grid max-w-7xl gap-8 px-5 sm:px-6 lg:grid-cols-3 lg:gap-14">
           {[
-            ["01", "Led by a chartered practitioner", "", "/about", "About Batir"],
+            ["01", "Led by a chartered practitioner", "Health, safety and fire advice led by a chartered practitioner.", "/about", "About Batir"],
             ["02", "Reports you can act on", "Plain English, with actions prioritised so you know what to do first.", "/case-studies", "See case studies"],
             ["03", "Records kept in one place", "Findings, actions and evidence tracked in our digital compliance platform.", "/compliance-platform", "Explore the platform"],
           ].map(([n, t, b, href, link]) => (
             <div key={n}>
               <p className="text-sm font-bold text-teal-800">{n}</p>
               <h3 className="mt-2 text-2xl font-bold" style={{ color: "#0c1f3f" }}>{t}</h3>
-              {b && <p className="mt-3 text-lg leading-relaxed text-slate-700">{b}</p>}
+              <p className="mt-3 text-lg leading-relaxed text-slate-700">{b}</p>
               <Link href={href} className="mt-3 inline-block text-base font-bold text-teal-800 underline decoration-teal-800/30 underline-offset-4 hover:decoration-teal-800">
                 {link} &rarr;
               </Link>
