@@ -152,7 +152,7 @@ export const PLATFORM_FAQS = [
 export const PLATFORM_HOME = {
   eyebrow: "The Lion RMS Platform",
   heading: "Your risk, safety and compliance, managed in one place",
-  body: "The Lion RMS Compliance Platform is ready now, as part of the service we provide to our clients: digital risk, safety and compliance management for a single premises or many sites. Ask Lion, our AI-assisted support, is coming next and is not yet generally available.",
+  body: "The Lion RMS Compliance Platform is ready now, as part of the service we provide to our clients: digital risk, safety and compliance management for a single premises or many sites. Ask Lion, our AI-assisted support, is coming next.",
   points: [
     "Multiple premises and sites",
     "Risk assessments and inspections",
