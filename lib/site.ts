@@ -1554,15 +1554,15 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
         eyebrow: "Delivery",
         title: "How Training Is Delivered",
         intro:
-          "Training is delivered by our own competent consultant, with suitably qualified associates brought in only where that is specifically arranged with you.",
+          "Training is delivered by Batir or a suitably qualified member of our team.",
         items: [
           {
             name: "Delivered at your premises",
             desc: "Sessions run at your own site, office or project, around the hazards, equipment and working practices your people actually encounter — not a generic course delivered off site.",
           },
           {
-            name: "Delivered by a chartered practitioner",
-            desc: "Sessions are delivered personally by a chartered safety practitioner (CMIOSH) who also works as a fire engineer (MIFireE), so the training reflects current assessment practice rather than a fixed slide pack.",
+            name: "Led by a chartered practitioner",
+            desc: "Our training is led by a chartered safety practitioner (CMIOSH) who also works as a fire engineer (MIFireE), so it reflects current assessment practice rather than a fixed slide pack.",
           },
           {
             name: "Scoped with you before booking",
@@ -2325,12 +2325,13 @@ export const ASSESSOR = {
    * published the same week on the training and construction pages, which
    * say associates may be engaged where specifically arranged. It would also
    * have become false on seventy-eight pages at once the first time an
-   * associate did any of the work. The replacement keeps the real promise —
-   * Batir does the work — without the absolute, and must not drift back.
-   * It does NOT say associates are employed or in regular use, because they
-   * are not.
+   * associate did any of the work.
+   *
+   * 25 December 2026: the director confirmed that work may be carried out by
+   * members of the team, so the copy now says Batir or a suitably qualified
+   * member of the team. Do not restore wording that says Batir does it all.
    */
-  bio: "Batir Turakulov is a Chartered Health & Safety Professional (CMIOSH) and Fire Engineer (MIFireE), holding a Level 6 Diploma in Applied Health and Safety alongside Level 5 and Level 4 Diplomas in Fire Engineering Design and Fire Risk Assessment. He advises on workplace and construction health & safety, independent inspections and audits, CDM 2015 duties, manufacturing and industrial safety, and health & safety training, alongside fire risk assessments and fire strategies for commercial, residential and complex premises. Batir personally undertakes consultancy assignments, with suitably qualified associates engaged only where specifically agreed with the client in advance, so clients receive technically robust reports, practical recommendations and clear advice aligned with current UK legislation and recognised industry standards.",
+  bio: "Batir Turakulov is a Chartered Health & Safety Professional (CMIOSH) and Fire Engineer (MIFireE), holding a Level 6 Diploma in Applied Health and Safety alongside Level 5 and Level 4 Diplomas in Fire Engineering Design and Fire Risk Assessment. He advises on workplace and construction health & safety, independent inspections and audits, CDM 2015 duties, manufacturing and industrial safety, and health & safety training, alongside fire risk assessments and fire strategies for commercial, residential and complex premises. Assignments are carried out by Batir or by a suitably qualified member of the Lion RMS team, so clients receive technically robust reports, practical recommendations and clear advice aligned with current UK legislation and recognised industry standards.",
   credentials: CREDENTIALS,
 };
 
@@ -2403,7 +2404,7 @@ export const WHAT_CLIENTS_RECEIVE = [
   { title: "Prioritised recommendations", body: "Ranked by risk and written in plain English — what matters, why, and in what order to deal with it." },
   { title: "Corrective actions tracked to closure", body: "Each action carries an owner and a target date, with a dated history of what was closed and when." },
   { title: "Incident and near-miss investigation", body: "Structured, independent investigation when something goes wrong, with root causes identified rather than assumed." },
-  { title: "Reporting and ongoing support", body: "Reports issued as PDFs, review dates scheduled, and the same consultant available between visits as things change." },
+  { title: "Reporting and ongoing support", body: "Reports issued as PDFs, review dates scheduled, and a consultant available between visits as things change." },
 ];
 
 export const STANDARDS_ROW = [
