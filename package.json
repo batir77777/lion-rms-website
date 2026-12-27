@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "velite build --strict --clean && next build --webpack && node scripts/build-search-index.mjs",
+    "build": "velite build --strict --clean && node scripts/build-site.mjs",
     "start": "next start",
     "lint": "eslint .",
     "content:build": "velite build --strict --clean",

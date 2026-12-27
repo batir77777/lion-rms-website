@@ -288,3 +288,22 @@ describe("The build fails loudly rather than shipping a wrong index", () => {
     }
   });
 });
+
+describe("The index is in public/ before the host collects static files", () => {
+  // Vercel builds Next.js 16 through an adapter that copies public/ DURING
+  // `next build`. An index made only afterwards is never published, and the
+  // site goes live with a search box that finds nothing. See build-site.mjs.
+  const source = fs.readFileSync(path.join(repoRoot, "scripts/build-site.mjs"), "utf8");
+
+  test("npm run build goes through build-site.mjs", () => {
+    const { scripts } = JSON.parse(fs.readFileSync(path.join(repoRoot, "package.json"), "utf8"));
+    assert.match(scripts.build, /node scripts\/build-site\.mjs$/);
+  });
+
+  test("plain build, then the index, then the host's own build", () => {
+    const plain = source.indexOf('run("next build", NEXT_BUILD, withoutAdapter)');
+    const index = source.indexOf('["scripts/build-search-index.mjs"]');
+    const host = source.indexOf('run("next build with the host\'s adapter", NEXT_BUILD)');
+    assert.ok(plain > 0 && index > plain && host > index, "the build steps are missing or out of order");
+  });
+});
