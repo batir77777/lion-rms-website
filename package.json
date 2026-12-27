@@ -4,9 +4,9 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "velite build --strict --clean && next build && node scripts/build-search-index.mjs",
+    "build": "velite build --strict --clean && node scripts/build-site.mjs",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "eslint .",
     "content:build": "velite build --strict --clean",
     "content:validate": "velite build --strict --clean",
     "content:audit": "node scripts/content-audit.mjs",
@@ -18,9 +18,9 @@
     "@react-three/drei": "^10.7.7",
     "@react-three/fiber": "^9.6.1",
     "framer-motion": "^12.40.0",
-    "next": "15.5.29",
-    "react": "19.0.3",
-    "react-dom": "19.0.3",
+    "next": "16.5.3",
+    "react": "19.2.9",
+    "react-dom": "19.2.9",
     "three": "0.182.0"
   },
   "devDependencies": {
@@ -31,7 +31,7 @@
     "autoprefixer": "10.4.20",
     "axe-core": "^4.10.2",
     "eslint": "^9.39.5",
-    "eslint-config-next": "^15.5.19",
+    "eslint-config-next": "^16.5.3",
     "pagefind": "^1.5.2",
     "postcss": "^8.5.10",
     "puppeteer-core": "^25.1.0",
@@ -40,5 +40,10 @@
     "typescript": "5.7.3",
     "velite": "^0.4.0",
     "zod": "^4.4.3"
+  },
+  "overrides": {
+    "velite": {
+      "sharp": "0.35.6"
+    }
   }
 }

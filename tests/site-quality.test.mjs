@@ -26,11 +26,14 @@ const stripComments = (src) =>
 // regex it existed to feed. The replacement asserts on built HTML instead; see
 // the Twitter metadata suite for why source walking was the wrong tool here.)
 
+// Next.js 16 also writes _global-error.html: its own bare error document, shown
+// only if the root layout itself fails. It has no layout, footer or metadata, so
+// it is not one of the site's pages.
 const builtPages = (dir = outDir, out = []) => {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     const full = path.join(dir, e.name);
     if (e.isDirectory()) builtPages(full, out);
-    else if (e.name.endsWith(".html")) out.push(full);
+    else if (e.name.endsWith(".html") && e.name !== "_global-error.html") out.push(full);
   }
   return out;
 };

@@ -3,7 +3,9 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
+  /* Fallback only. :where() keeps it weaker than the next/font class on <html>,
+     whatever order the bundler puts the stylesheets in. */
+  :where(:root) {
     --font-sans: ui-sans-serif, system-ui, sans-serif;
     --font-display: var(--font-sans);
   }

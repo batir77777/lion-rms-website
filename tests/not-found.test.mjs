@@ -221,37 +221,37 @@ describe("The 404 stays out of the sitemap and out of search", () => {
      */
     const { AUTHORED_PAGE_DATES, AUTHORED_ROUTES } = await import("../lib/page-dates");
     const EXPECTED = {
-      "/": ["2026-12-25", "542105f35e318caf"],
-      "/about": ["2026-12-25", "5f39d4c82affce03"],
-      "/services": ["2026-12-25", "a42db98cd89cf4dd"],
-      "/services/fire-safety": ["2026-12-25", "d54548569841e785"],
+      "/": ["2026-12-25", "c3edca3cf5da7a3d"],
+      "/about": ["2026-12-25", "b367386c7c2c0b0a"],
+      "/services": ["2026-12-25", "2bb7ddbdfe051620"],
+      "/services/fire-safety": ["2026-12-25", "bfeffc29d1d4036c"],
       // Date moved 2026-12-17: new title, description, credentials, engagement steps, FAQs and links, now including Where we work.
-      "/services/fire-safety-consultancy": ["2026-12-25", "3d58068de3c2952a"],
+      "/services/fire-safety-consultancy": ["2026-12-25", "436bf9a4bc51aaac"],
       // Dates and hashes moved 2026-12-17 on these five pages: an explainer video was added to each (six-video library).
-      "/services/fire-engineering": ["2026-12-17", "2ab4a1be4ae334fe"],
-      "/services/health-safety": ["2026-12-25", "2dccb8ab848b62e2"],
-      "/services/construction-health-safety": ["2026-12-25", "baee2789b35de5c0"],
-      "/services/independent-health-safety-audits": ["2026-12-25", "29a77dc30696121e"],
+      "/services/fire-engineering": ["2026-12-17", "8253b275065be9f1"],
+      "/services/health-safety": ["2026-12-25", "c499e10c16fa8c1b"],
+      "/services/construction-health-safety": ["2026-12-25", "5c06b8682fe21a14"],
+      "/services/independent-health-safety-audits": ["2026-12-25", "bb7a217a60320c33"],
       // Date moved 2026-11-01: the warehousing and construction cards gained
       // images in place of plain teal bands. Two new pictures on the page is
       // something a reader notices, which is the test for moving a date.
-      "/services/manufacturing-industrial-safety": ["2026-12-25", "65ed4e37de179bcd"],
-      "/services/health-safety-training": ["2026-12-25", "d9ecce5a99a1f298"],
-      "/services/compliance-support": ["2026-12-25", "68be0b0e78d5d708"],
-      "/sectors": ["2026-12-16", "ee0db84e64784952"],
-      "/sectors/residential-blocks-hmos": ["2026-12-15", "c27cdfbc89f7c55a"],
-      "/sectors/offices-commercial-workplaces": ["2026-07-29", "2712484bc7a20746"],
-      "/sectors/education": ["2026-07-29", "dd62e0004ed75048"],
-      "/sectors/industrial-warehousing": ["2026-10-31", "7c97d9e41ac86993"],
-      "/case-studies": ["2026-11-01", "2fa42e8d856bef11"],
-      "/case-studies/residential-portfolio-fire-risk-assessment": ["2026-11-01", "a1959670e492ebf2"],
-      "/case-studies/mixed-use-fire-strategy-change-of-use": ["2026-11-01", "78ef1b447e4899ff"],
-      "/case-studies/multi-site-commercial-compliance-management": ["2026-11-01", "36ae594346de42ce"],
-      "/faq": ["2026-08-01", "c47997792b1e87cf"],
-      "/check": ["2026-08-01", "1304d2570a2843a5"],
-      "/contact": ["2026-12-25", "d63f868993ae395d"],
+      "/services/manufacturing-industrial-safety": ["2026-12-25", "438d29b9a84efc98"],
+      "/services/health-safety-training": ["2026-12-25", "e193159939d2d658"],
+      "/services/compliance-support": ["2026-12-25", "c27b123913695655"],
+      "/sectors": ["2026-12-16", "94d97931629144fe"],
+      "/sectors/residential-blocks-hmos": ["2026-12-15", "45e7dceb5cfd4377"],
+      "/sectors/offices-commercial-workplaces": ["2026-07-29", "a4a2bec2ffcabba9"],
+      "/sectors/education": ["2026-07-29", "278f776a47c6b694"],
+      "/sectors/industrial-warehousing": ["2026-10-31", "db9501d1e80ff088"],
+      "/case-studies": ["2026-11-01", "c3ae62ba38dd493b"],
+      "/case-studies/residential-portfolio-fire-risk-assessment": ["2026-11-01", "155087af89b8e2a7"],
+      "/case-studies/mixed-use-fire-strategy-change-of-use": ["2026-11-01", "c2036270f8d103d6"],
+      "/case-studies/multi-site-commercial-compliance-management": ["2026-11-01", "20a2f80080c9dfa0"],
+      "/faq": ["2026-08-01", "2341f0f78e20201b"],
+      "/check": ["2026-08-01", "d5fd0ebca853992c"],
+      "/contact": ["2026-12-25", "9c912470a4a49e10"],
       // Where we work page, 2026-12-17.
-      "/coverage": ["2026-12-17", "b1b4b443e3cdf5d8"],
+      "/coverage": ["2026-12-17", "4807ccf975f07853"],
       // IOSH Managing Safely® training section, 2026-12-12. The four date moves
       // above (/, health-safety, construction-health-safety, health-safety-
       // training) are reader-visible additions. Their hashes, and every other
@@ -260,14 +260,14 @@ describe("The 404 stays out of the sitemap and out of search", () => {
       // owner's Windows build in one step. The two new routes carry hashes from
       // the sandbox build and are subject to the same re-record.
       // Compliance Platform page, 2026-12-25. Hashes re-recorded for the new header item.
-      "/compliance-platform": ["2026-12-25", "ceefcfa116158cd5"],
-      "/training": ["2026-12-12", "c052086e3f0721b0"],
-      "/training/iosh-managing-safely": ["2026-12-17", "fd9e8f54b847983f"],
+      "/compliance-platform": ["2026-12-25", "c3d54651992c3320"],
+      "/training": ["2026-12-12", "c840f129633ca375"],
+      "/training/iosh-managing-safely": ["2026-12-17", "61fef7a2f71097a1"],
       // Legionella Risk Assessment page, 2026-12-14 (draft). The new route and
       // the health-safety card that links to it carry hashes from the sandbox
       // build; like every other recorded hash they are to be re-recorded from
       // the owner's Windows build in one step.
-      "/services/legionella-risk-assessment": ["2026-12-17", "3609cf58a4ec66de"],
+      "/services/legionella-risk-assessment": ["2026-12-17", "95e9e1e9ecfe680a"],
     };
     assert.equal(Object.keys(EXPECTED).length, 29);
     assert.equal(AUTHORED_ROUTES.length, 29);
