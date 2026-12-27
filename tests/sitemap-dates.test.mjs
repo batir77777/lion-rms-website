@@ -328,39 +328,42 @@ describe("Authored-page content hashes", () => {
 
   test("changing only the build ID does NOT move the hash", () => {
     const html = fs.readFileSync(routeFile("/about"), "utf8");
-    const id = html.match(/<!--([A-Za-z0-9_-]{16,})-->/)?.[1];
+    // Next.js 16 writes the build ID in the RSC payload only (see below).
+    const id = html.match(/\\"b\\":\\"([A-Za-z0-9_-]{16,})\\"/)?.[1];
     assert.ok(id, "no build ID found in the built HTML");
     const h = (s) => crypto.createHash("sha256").update(normalisePageHtml(s)).digest("hex");
     assert.equal(h(html), h(html.split(id).join("Zx9QwErTyUiOpAsDfGh")));
   });
 
-  test("the build ID is neutralised in BOTH the comment and the RSC payload", () => {
+  test("the build ID is neutralised in the RSC payload, and in the comment if there is one", () => {
     // This is the bug that made every page hash move on every build during
     // development of PR 10. Next.js SANITISES the build ID in the HTML comment
     // — an id of "1j7r7hqr_qW9raK5t-XLd" is written "...t_XLd" there — but
     // emits it verbatim inside the flight payload. Reading only the comment
     // therefore leaves the payload copy in place, and the hash is worthless.
+    //
+    // Next.js 16 no longer writes the comment. The payload copy must exist; a
+    // comment is still checked if a later version brings it back.
     const html = fs.readFileSync(routeFile("/about"), "utf8");
     const out = normalisePageHtml(html);
 
     const commentId = html.match(/<!--([A-Za-z0-9_-]{16,})-->/)?.[1];
     const payloadIds = [...html.matchAll(/\\"b\\":\\"([A-Za-z0-9_-]{16,})\\"/g)].map((m) => m[1]);
-    assert.ok(commentId, "no build ID in the HTML comment");
     assert.ok(payloadIds.length > 0, "no build ID in the RSC flight payload");
 
-    for (const id of [commentId, ...payloadIds]) {
+    for (const id of [commentId, ...payloadIds].filter(Boolean)) {
       assert.ok(!out.includes(id), `the build ID ${id} survived normalisation`);
     }
   });
 
   test("hashes are stable when only build-generated values differ", () => {
-    // Simulates a rebuild: same content, different build ID in both of its
-    // forms, different chunk hashes. The page hash must not move.
+    // Simulates a rebuild: same content, different build ID in every form it
+    // takes, different chunk hashes. The page hash must not move.
     const html = fs.readFileSync(routeFile("/about"), "utf8");
     const h = (s) => crypto.createHash("sha256").update(normalisePageHtml(s)).digest("hex");
 
-    const commentId = html.match(/<!--([A-Za-z0-9_-]{16,})-->/)[1];
-    const payloadId = html.match(/\\"b\\":\\"([A-Za-z0-9_-]{16,})\\"/)?.[1] ?? commentId;
+    const payloadId = html.match(/\\"b\\":\\"([A-Za-z0-9_-]{16,})\\"/)[1];
+    const commentId = html.match(/<!--([A-Za-z0-9_-]{16,})-->/)?.[1] ?? payloadId.replaceAll("-", "_");
     const rebuilt = html
       .split(commentId).join("aaaaBBBBccccDDDD_eeF")
       .split(payloadId).join("aaaaBBBBccccDDDD-eeF")

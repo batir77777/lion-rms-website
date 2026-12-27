@@ -306,19 +306,23 @@ export interface PageDate {
 export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   "/": {
     lastModified: "2026-12-25",
-    contentHash: "542105f35e318caf",
+    contentHash: "c3edca3cf5da7a3d",
     source: "0af6b97 \u2014 platform introduction section added",
   },
   "/about": {
     lastModified: "2026-12-25",
-    contentHash: "5f39d4c82affce03",
+    contentHash: "b367386c7c2c0b0a",
     source: "7eca1f4 \u2014 H1, metadata and prose reordered to lead with health & safety, the hero no longer repeats the biography, and the \u201cevery assessment personally undertaken\u201d absolute is replaced",
   },
   "/services": {
     lastModified: "2026-12-25",
-    contentHash: "a42db98cd89cf4dd",
+    contentHash: "2bb7ddbdfe051620",
     source: "4367fa8 \u2014 What clients receive moved here from the homepage",
   },
+  // Next.js 16 (27 December 2026): every hash moved because the framework writes
+  // the page scaffolding differently. The visible text, links, metadata and
+  // structured data of every sitemap page were compared with the live site and
+  // are identical, so no lastModified moved.
   // Hero layout fix and Knowledge Centre video guide (16 December 2026): every
   // authored hash moved because the new routes and client components renumber
   // webpack chunk ids in each page's Flight payload (checked by building the
@@ -341,37 +345,37 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   // visible content is unchanged. All nine hashes are from a real-font Linux CI run.
   "/services/fire-safety": {
     lastModified: "2026-12-25",
-    contentHash: "d54548569841e785",
+    contentHash: "bfeffc29d1d4036c",
     source: "0af6b97 \u2014 platform panel added",
   },
   "/services/fire-safety-consultancy": {
     lastModified: "2026-12-25",
-    contentHash: "3d58068de3c2952a",
+    contentHash: "436bf9a4bc51aaac",
     source: "0af6b97 \u2014 platform panel added",
   },
   "/services/fire-engineering": {
     lastModified: "2026-12-17",
-    contentHash: "2ab4a1be4ae334fe",
+    contentHash: "8253b275065be9f1",
     source: "e7ed63d \u2014 an explainer video added: What is a fire strategy?",
   },
   "/services/health-safety": {
     lastModified: "2026-12-25",
-    contentHash: "2dccb8ab848b62e2",
+    contentHash: "c499e10c16fa8c1b",
     source: "0af6b97 \u2014 platform panel added",
   },
   "/services/construction-health-safety": {
     lastModified: "2026-12-25",
-    contentHash: "baee2789b35de5c0",
+    contentHash: "5c06b8682fe21a14",
     source: "9affd28 \u2014 AI summaries described as being introduced",
   },
   "/services/independent-health-safety-audits": {
     lastModified: "2026-12-25",
-    contentHash: "29a77dc30696121e",
+    contentHash: "bb7a217a60320c33",
     source: "9affd28 \u2014 AI summaries described as being introduced",
   },
   "/services/manufacturing-industrial-safety": {
     lastModified: "2026-12-25",
-    contentHash: "65ed4e37de179bcd",
+    contentHash: "438d29b9a84efc98",
     source: "9affd28 \u2014 AI summaries described as being introduced",
   },
   // PROVISIONAL HASH — computed in a Linux sandbox where Google Fonts is
@@ -408,97 +412,97 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   // dishonesty this registry exists to prevent.
   "/services/health-safety-training": {
     lastModified: "2026-12-25",
-    contentHash: "d9ecce5a99a1f298",
+    contentHash: "e193159939d2d658",
     source: "490712a \u2014 IOSH Managing Safely\u00ae pointer added and the scope note now separates it from these sessions",
   },
   "/services/legionella-risk-assessment": {
     lastModified: "2026-12-17",
-    contentHash: "3609cf58a4ec66de",
+    contentHash: "95e9e1e9ecfe680a",
     source: "e7ed63d \u2014 an explainer video added: What is a Legionella risk assessment?; the hash is the one the CI gate's own build path (a folder named head) produces, because this page loads an extra shared script chunk whose id depends on the build directory",
   },
   "/services/compliance-support": {
     lastModified: "2026-12-25",
-    contentHash: "68be0b0e78d5d708",
+    contentHash: "c27b123913695655",
     source: "9affd28 \u2014 platform panel added; review reminder wording corrected",
   },
   "/sectors": {
     lastModified: "2026-12-16",
-    contentHash: "ee0db84e64784952",
+    contentHash: "94d97931629144fe",
     source: "4367fa8 \u2014 Who we help moved here from the homepage",
   },
   "/sectors/residential-blocks-hmos": {
     lastModified: "2026-12-15",
-    contentHash: "c27cdfbc89f7c55a",
+    contentHash: "45e7dceb5cfd4377",
     source: "b495010 \u2014 Legionella Risk Assessment added to the relevant services links",
   },
   "/sectors/offices-commercial-workplaces": {
     lastModified: "2026-07-29",
-    contentHash: "2712484bc7a20746",
+    contentHash: "a4a2bec2ffcabba9",
     source: "1e19d62 — sector pages link related guides",
   },
   "/sectors/education": {
     lastModified: "2026-07-29",
-    contentHash: "dd62e0004ed75048",
+    contentHash: "278f776a47c6b694",
     source: "1e19d62 — sector pages link related guides",
   },
   "/sectors/industrial-warehousing": {
     lastModified: "2026-10-31",
-    contentHash: "7c97d9e41ac86993",
+    contentHash: "db9501d1e80ff088",
     source: "aa35f69 — sector given a page; retitled Manufacturing, Industrial & Warehousing and rewritten to lead with health and safety",
   },
   "/case-studies": {
     lastModified: "2026-11-01",
-    contentHash: "2fa42e8d856bef11",
+    contentHash: "c3ae62ba38dd493b",
     source: "601ba29 \u2014 the mixed-use case-study summary no longer claims the fire strategy unlocked planning approval",
   },
   "/case-studies/residential-portfolio-fire-risk-assessment": {
     lastModified: "2026-11-01",
-    contentHash: "a1959670e492ebf2",
+    contentHash: "155087af89b8e2a7",
     source: "601ba29 \u2014 unverified testimonials removed from case-study detail pages",
   },
   "/case-studies/mixed-use-fire-strategy-change-of-use": {
     lastModified: "2026-11-01",
-    contentHash: "78ef1b447e4899ff",
+    contentHash: "c2036270f8d103d6",
     source: "601ba29 \u2014 unverified testimonials removed, and the outcome no longer claims the fire strategy unlocked planning approval",
   },
   "/case-studies/multi-site-commercial-compliance-management": {
     lastModified: "2026-11-01",
-    contentHash: "36ae594346de42ce",
+    contentHash: "20a2f80080c9dfa0",
     source: "601ba29 \u2014 unverified testimonials removed from case-study detail pages",
   },
   "/faq": {
     lastModified: "2026-08-01",
-    contentHash: "c47997792b1e87cf",
+    contentHash: "2341f0f78e20201b",
     source: "574519f — FAQS Type 1-4 answer rewritten in lib/site.ts",
   },
   "/check": {
     lastModified: "2026-08-01",
-    contentHash: "1304d2570a2843a5",
+    contentHash: "d5fd0ebca853992c",
     source: "8822620 — 'What this result is, and is not' disclaimer added",
   },
   "/training": {
     lastModified: "2026-12-12",
-    contentHash: "c052086e3f0721b0",
+    contentHash: "c840f129633ca375",
     source: "490712a \u2014 new Training index page added with the IOSH Managing Safely\u00ae training section",
   },
   "/training/iosh-managing-safely": {
     lastModified: "2026-12-17",
-    contentHash: "fd9e8f54b847983f",
+    contentHash: "61fef7a2f71097a1",
     source: "e7ed63d \u2014 an explainer video added: What is IOSH Managing Safely\u00ae?; the hash is the one the CI gate's own build path (a folder named head) produces, because this page loads an extra shared script chunk whose id depends on the build directory",
   },
   "/contact": {
     lastModified: "2026-12-25",
-    contentHash: "d63f868993ae395d",
+    contentHash: "9c912470a4a49e10",
     source: "change-record: 2026-12-09 \u2014 contact introduction rewritten, same-day and broad fire-engineering claims removed, Request a Quote added, Legionella enquiry option added; 2026-12-14 \u2014 \u201cwhat happens next\u201d panel and service-specific enquiry presets added; 2026-12-25 \u2014 introduction mentions a platform demonstration",
   },
   "/compliance-platform": {
     lastModified: "2026-12-25",
-    contentHash: "ceefcfa116158cd5",
+    contentHash: "c3d54651992c3320",
     source: "0af6b97 \u2014 new Compliance Platform page",
   },
   "/coverage": {
     lastModified: "2026-12-17",
-    contentHash: "b1b4b443e3cdf5d8",
+    contentHash: "4807ccf975f07853",
     source: "change-record: 2026-12-17 \u2014 new Where we work page for London and the Home Counties: enforcing authorities checked against each authority\u2019s website, article 25 exceptions, housing-authority note, no local-office wording",
   },
 };
