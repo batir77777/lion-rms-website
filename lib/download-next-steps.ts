@@ -137,4 +137,24 @@ export const DOWNLOAD_NEXT_STEPS: Record<string, DownloadNextSteps> = {
     enquiryService: "training",
     enquiryLabel: "Ask about health and safety support",
   },
+  "legionella-record-sheets": {
+    heading: "Record sheets show the checks were made. They do not show they are the right checks.",
+    lead: "A legionella risk assessment decides which outlets to check, how often, and what needs to change.",
+    steps: [
+      {
+        title: "Hot and cold water systems",
+        text: "Legionella risk assessments of domestic hot and cold water systems in residential, commercial and workplace premises, to HSE L8 and HSG274. Assessment and advice only.",
+        href: "/services/legionella-risk-assessment",
+        cta: "Legionella risk assessment",
+      },
+      {
+        title: "Health and safety consultancy",
+        text: "Risk assessments, audits and advice on workplace health and safety.",
+        href: "/services/health-safety",
+        cta: "Health and safety consultancy",
+      },
+    ],
+    enquiryService: "legionella-risk-assessment",
+    enquiryLabel: "Enquire about a legionella risk assessment",
+  },
 };
