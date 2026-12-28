@@ -481,9 +481,14 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
     source: "8822620 — 'What this result is, and is not' disclaimer added",
   },
   "/training": {
-    lastModified: "2026-12-12",
+    lastModified: "2026-12-28",
     contentHash: "c840f129633ca375",
-    source: "490712a \u2014 new Training index page added with the IOSH Managing Safely\u00ae training section",
+    source: "52b28fe — Online training course card added and the introduction rewritten to include it",
+  },
+  "/training/online-courses": {
+    lastModified: "2026-12-28",
+    contentHash: "0000000000000000",
+    source: "52b28fe — new Online training page with the client sign-in button",
   },
   "/training/iosh-managing-safely": {
     lastModified: "2026-12-17",

@@ -1,0 +1,271 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import ServiceHero from "@/components/ServiceHero";
+import EnquiryBand from "@/components/EnquiryBand";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
+import FaqAccordion from "@/components/FaqAccordion";
+import { DEFAULT_OG_IMAGE } from "@/lib/content-jsonld";
+import { trainingCoursePath, TRAINING_PATH } from "@/lib/training";
+
+/*
+ * Online training, four courses.
+ *
+ * Copy discipline:
+ *   - WEB_APP_OPEN shows the sign-in button. Set it to false to show
+ *     "Opening soon" instead.
+ *   - Prices were set by the director on 27 and 28 December 2026.
+ *   - It is awareness training. Never say it makes anyone ready to use an
+ *     extinguisher, or that it replaces a drill or a fire risk assessment.
+ *   - Each new course says what it leaves out. Keep that next to the course.
+ *   - It is not an IOSH course and has no outside approval; claim none.
+ */
+const WEB_APP_OPEN = true;
+const WEB_APP_URL = "https://learn.lionrms.uk";
+
+const PATH = trainingCoursePath("online-courses");
+const ENQUIRY_HREF = "/contact?service=training";
+const TITLE = "Online Fire, Health & Safety and Legionella Training";
+const DESCRIPTION =
+  "Online awareness courses for offices, shops and similar workplaces: fire marshal, fire safety for all staff, health and safety basics, and Legionella.";
+
+export const metadata: Metadata = {
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: PATH },
+  openGraph: { type: "website", title: TITLE, description: DESCRIPTION, url: PATH, images: [DEFAULT_OG_IMAGE] },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [DEFAULT_OG_IMAGE] },
+};
+
+const COURSES: { name: string; who: string; points: string[]; not?: string; where: string }[] = [
+  {
+    name: "Fire marshal and fire extinguisher awareness",
+    who: "For people who will act as fire marshals or wardens",
+    points: [
+      "Nine short lessons, each with a video",
+      "Practice decisions and an 18-question test",
+      "Optional virtual drill on your own floor plan",
+    ],
+    where: "On the web app, or on your own computers",
+  },
+  {
+    name: "Fire safety for all staff",
+    who: "For everyone at work, including new starters",
+    points: [
+      "Five short lessons, each with a video",
+      "A 10-question test",
+      "What to do when you find a fire or hear the alarm",
+    ],
+    where: "On the web app only",
+  },
+  {
+    name: "Health and safety basics",
+    who: "For everyone at work, including new starters",
+    points: [
+      "Five short lessons, each with a video",
+      "A 10-question test",
+      "Spotting hazards, slips and trips, everyday tasks, and what to do after an accident",
+    ],
+    not: "It has no lessons on asbestos, noise, vibration, machinery, driving for work or lifting people.",
+    where: "On the web app only",
+  },
+  {
+    name: "Legionella awareness",
+    who: "For people who help to look after a building’s hot and cold water",
+    points: [
+      "Five short lessons, each with a video",
+      "A 10-question test",
+      "Where legionella grows, simple checks and records, and when to report a problem",
+    ],
+    not: "It is not enough for cooling towers, spa pools, hospitals, care homes or dental surgeries.",
+    where: "On the web app only",
+  },
+];
+
+const PRICES = [
+  ["Fire marshal course, with certificate", "£20 plus VAT a person"],
+  ["Fire safety for all staff, with certificate", "£10 plus VAT a person"],
+  ["Health and safety basics, with certificate", "£10 plus VAT a person"],
+  ["Legionella awareness, with certificate", "£15 plus VAT a person"],
+  ["Your own floor plan and virtual drill for the fire marshal course: one floor of one building, including one check at the building", "£150 plus VAT"],
+  ["Larger buildings or more floors", "Ask us for a price"],
+];
+
+const SCREENS = [
+  { src: "/img/training/online-lesson.jpg", alt: "A lesson on a phone, with a video at the top and the same words written below", title: "Watch and read", text: "Everything said in the video is also written below it." },
+  { src: "/img/training/online-question.jpg", alt: "A practice question with the right answer marked in green and the reason below it", title: "Check what you know", text: "Each answer comes with a short reason." },
+  { src: "/img/training/online-drill.jpg", alt: "A virtual fire drill on the floor plan of an invented office, with choices to make", title: "Practise a drill", text: "Make decisions on your own floor plan, if you choose that option." },
+];
+
+const STEPS = [
+  { name: "Tell us what you need", desc: "How many people, which course, and whether you want your own floor plan." },
+  { name: "Agree and pay", desc: "You get a short written agreement and an invoice." },
+  { name: "We set it up", desc: "If you want your own plan, we draw it, check it at your building and ask you to confirm it." },
+  { name: "Your staff learn", desc: "They can stop and come back later. Everyone who finishes the course and passes the test gets a certificate." },
+];
+
+const LIMITS = [
+  "It does not replace your risk assessments, fire drills or your own instructions to staff.",
+  "It does not replace showing people their own job and workplace, or practical training for lifting, machinery, ladders or dangerous substances.",
+  "It does not make anyone ready to use a fire extinguisher. That needs practical training.",
+  "The Legionella course does not train anyone to do a legionella risk assessment, take samples, treat water or be the responsible person.",
+  "It is not for care homes, hospitals, high-rise or high-risk buildings.",
+];
+
+const FAQS = [
+  { q: "Do staff need to install anything?", a: "No. The web app opens in an ordinary web browser on a phone or computer. The version for your own computers is a set of files that opens in Microsoft Edge or Google Chrome." },
+  { q: "How long does the fire marshal course take?", a: "Allow about one hour for each person. This is our estimate, and people can stop and come back." },
+  { q: "Do people get a certificate?", a: "Yes, when they finish the course and pass the test. It is a Lion RMS certificate of completion for awareness training. It is not a qualification." },
+  { q: "Who checks the advice in the courses?", a: "It is checked by a chartered safety practitioner (CMIOSH) who also works as a fire engineer (MIFireE). The lessons were made with the help of AI tools, and the videos use a computer-generated voice." },
+  { q: "Can you train our staff in person instead?", a: "Yes. We also run practical workplace sessions at your premises, including fire marshal training. Tell us what you need when you enquire." },
+];
+
+const card = "h-full rounded-[18px] border border-slate-200 bg-white p-5 shadow-sm sm:p-7";
+const h2 = "text-2xl font-extrabold text-navy-900 sm:text-3xl";
+const para = "text-[17px] leading-relaxed text-slate-700";
+const ticks = "mt-4 space-y-2.5 text-[17px] leading-relaxed text-slate-700";
+
+function Tick({ children }: { children: React.ReactNode }) {
+  return (
+    <li className="flex gap-3">
+      <span aria-hidden className="mt-[0.6em] h-2 w-2 shrink-0 rounded-full bg-teal-500" />
+      <span>{children}</span>
+    </li>
+  );
+}
+
+export default function OnlineCoursesPage() {
+  return (
+    <>
+      <BreadcrumbJsonLd
+        items={[{ name: "Home", path: "/" }, { name: "Training", path: TRAINING_PATH }, { name: "Online training" }]}
+      />
+      <ServiceHero
+        eyebrow="Online training"
+        title="Online safety training for your staff"
+        body="Short video lessons, a test and a certificate, in fire safety, health and safety and Legionella awareness."
+        crumbs={[{ name: "Home", href: "/" }, { name: "Training", href: TRAINING_PATH }, { name: "Online training" }]}
+        primaryHref={ENQUIRY_HREF}
+        primaryLabel="Enquire about online training"
+        accent
+      />
+
+      <section className="bg-white py-14 lg:py-20">
+        <div className="mx-auto max-w-7xl space-y-16 px-5 sm:px-6">
+          <div id="courses" className="scroll-mt-28">
+            <h2 className={h2}>Choose a course</h2>
+            <p className={`mt-3 max-w-2xl ${para}`}>All four are written for offices, shops and similar workplaces in England and Wales.</p>
+            <div className="mt-7 grid gap-6 md:grid-cols-2">
+              {COURSES.map((c) => (
+                <div key={c.name} className={`${card} flex flex-col`}>
+                  <h3 className="text-xl font-bold leading-snug text-navy-900">{c.name}</h3>
+                  <p className="mt-1.5 font-semibold text-teal-800">{c.who}</p>
+                  <ul className={`${ticks} mb-5`}>{c.points.map((p) => <Tick key={p}>{p}</Tick>)}</ul>
+                  {c.not && <p className="mb-5 text-base leading-relaxed text-slate-700">{c.not}</p>}
+                  <p className="mt-auto border-t border-slate-100 pt-4 text-base text-slate-600">{c.where}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div id="how-it-looks" className="scroll-mt-28">
+            <h2 className={h2}>What your staff see</h2>
+            <p className={`mt-3 max-w-2xl ${para}`}>These are real screens from the fire marshal course. The people and the building in them are invented.</p>
+            <div className="mt-7 grid gap-8 sm:grid-cols-3">
+              {SCREENS.map((s) => (
+                <figure key={s.src} className="mx-auto w-full max-w-[300px]">
+                  <div className="overflow-hidden rounded-[22px] border-[6px] border-navy-900 bg-navy-900 shadow-lg">
+                    <Image src={s.src} alt={s.alt} width={585} height={930} sizes="300px" className="h-auto w-full rounded-[16px]" />
+                  </div>
+                  <figcaption className="mt-4">
+                    <span className="block text-lg font-bold text-navy-900">{s.title}</span>
+                    <span className="mt-1 block text-base leading-relaxed text-slate-700">{s.text}</span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+
+          <div id="ways-to-learn" className="scroll-mt-28">
+            <h2 className={h2}>Two ways to take it</h2>
+            <div className="mt-7 grid gap-6 md:grid-cols-2">
+              <div className="h-full rounded-[18px] border border-teal-200 bg-teal-50/60 p-5 sm:p-7">
+                <div className="flex flex-wrap items-center gap-3">
+                  <h3 className="text-xl font-bold text-navy-900">On our web app</h3>
+                  {!WEB_APP_OPEN && (
+                    <span className="rounded-full bg-navy-900 px-3 py-1 text-sm font-semibold text-white">Opening soon</span>
+                  )}
+                </div>
+                <ul className={ticks}>
+                  <Tick>Staff sign in on a phone or computer, with an emailed link or a personal code</Tick>
+                  <Tick>You see who has started, who has finished and who needs a reminder</Tick>
+                  <Tick>Anyone you show a certificate to can check its number online</Tick>
+                </ul>
+                {WEB_APP_OPEN ? (
+                  <a href={WEB_APP_URL} className="mt-6 inline-flex min-h-12 items-center rounded-full bg-teal-700 px-7 py-3 text-base font-semibold text-white transition hover:bg-teal-800">
+                    Sign in to training
+                  </a>
+                ) : (
+                  <p className="mt-5 text-base text-slate-700">Tell us if you would like to know when it opens.</p>
+                )}
+              </div>
+              <div className={card}>
+                <h3 className="text-xl font-bold text-navy-900">On your own computers</h3>
+                <ul className={ticks}>
+                  <Tick>We send you the fire marshal course as files, with simple instructions</Tick>
+                  <Tick>There is no sign-in, and the results stay with you</Tick>
+                  <Tick>You keep your own record of who has passed</Tick>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div id="prices" className="scroll-mt-28">
+            <h2 className={h2}>Prices</h2>
+            <dl className="mt-6 max-w-3xl divide-y divide-slate-200 border-y border-slate-200">
+              {PRICES.map(([k, v]) => (
+                <div key={k} className="grid gap-1 py-4 sm:grid-cols-[minmax(0,1fr)_220px] sm:gap-6">
+                  <dt className={para}>{k}</dt>
+                  <dd className="text-[17px] font-bold text-navy-900 sm:text-right">{v}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className={`mt-5 max-w-3xl ${para}`}>
+              <strong className="font-bold text-navy-900">Larger groups:</strong> 10% off the course prices when you buy 25 or more places in one order, in any mix of courses. This does not apply to the floor plan and virtual drill.
+            </p>
+          </div>
+
+          <div id="how-it-works" className="scroll-mt-28">
+            <h2 className={h2}>How to get started</h2>
+            <ol className="mt-7 grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
+              {STEPS.map((s, i) => (
+                <li key={s.name}>
+                  <span aria-hidden className="flex h-10 w-10 items-center justify-center rounded-full bg-navy-900 text-base font-bold text-white">{i + 1}</span>
+                  <h3 className="mt-3 text-lg font-bold text-navy-900">{s.name}</h3>
+                  <p className="mt-1.5 text-base leading-relaxed text-slate-700">{s.desc}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <div id="limits" className="scroll-mt-28 max-w-3xl">
+            <h2 className={h2}>What it does not do</h2>
+            <ul className={ticks}>{LIMITS.map((l) => <Tick key={l}>{l}</Tick>)}</ul>
+          </div>
+
+          <div id="faq" className="scroll-mt-28 max-w-3xl">
+            <h2 className={`${h2} mb-6`}>Common questions</h2>
+            <FaqAccordion items={FAQS} />
+          </div>
+        </div>
+      </section>
+
+      <EnquiryBand
+        id="enquiry"
+        heading="Ask about online training"
+        body="Tell us how many people need training and what your building is like. We will come back to you with the options and a price."
+        href={ENQUIRY_HREF}
+        label="Enquire about online training"
+      />
+    </>
+  );
+}

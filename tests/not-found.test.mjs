@@ -144,7 +144,7 @@ describe("The 404 stays out of the sitemap and out of search", () => {
 
   test("_not-found is not registered as an authored route", async () => {
     const { AUTHORED_ROUTES } = await import("../lib/page-dates");
-    assert.equal(AUTHORED_ROUTES.length, 29);
+    assert.equal(AUTHORED_ROUTES.length, 30);
     assert.equal(
       AUTHORED_ROUTES.some((r) => /not-found|404/.test(r)),
       false
@@ -261,7 +261,9 @@ describe("The 404 stays out of the sitemap and out of search", () => {
       // the sandbox build and are subject to the same re-record.
       // Compliance Platform page, 2026-12-25. Hashes re-recorded for the new header item.
       "/compliance-platform": ["2026-12-25", "c3d54651992c3320"],
-      "/training": ["2026-12-12", "c840f129633ca375"],
+      "/training": ["2026-12-28", "c840f129633ca375"],
+      // Online training page, 2026-12-28. Its hash and the /training hash are still to be recorded from CI.
+      "/training/online-courses": ["2026-12-28", "0000000000000000"],
       "/training/iosh-managing-safely": ["2026-12-17", "61fef7a2f71097a1"],
       // Legionella Risk Assessment page, 2026-12-14 (draft). The new route and
       // the health-safety card that links to it carry hashes from the sandbox
@@ -269,8 +271,8 @@ describe("The 404 stays out of the sitemap and out of search", () => {
       // the owner's Windows build in one step.
       "/services/legionella-risk-assessment": ["2026-12-17", "95e9e1e9ecfe680a"],
     };
-    assert.equal(Object.keys(EXPECTED).length, 29);
-    assert.equal(AUTHORED_ROUTES.length, 29);
+    assert.equal(Object.keys(EXPECTED).length, 30);
+    assert.equal(AUTHORED_ROUTES.length, 30);
 
     const wrong = [];
     for (const [route, [date, hash]] of Object.entries(EXPECTED)) {

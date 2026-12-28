@@ -27,7 +27,7 @@ export default function TrainingIndexPage() {
         crumbs={[{ name: "Home", href: "/" }, { name: "Training" }]} showCtas={false}
         eyebrow="Training"
         title="Health & safety training"
-        body="Courses set by IOSH, and practical sessions built around your own workplace. The two are kept separate so you always know which you are booking."
+        body="Courses set by IOSH, our own online courses, and practical sessions built around your workplace. They are kept separate so you always know which you are booking."
       />
 
       <section className="bg-white py-12 lg:py-20">

@@ -77,6 +77,17 @@ export const TRAINING_COURSES: readonly TrainingCourse[] = [
     metaDescription:
       "IOSH Managing Safely® for managers: live tutor-led online across the UK, classroom and in-house in London and the Home Counties. Enquire about group courses.",
   },
+  {
+    slug: "online-courses",
+    title: "Online training",
+    shortTitle: "Online training",
+    setBy: "Lion RMS courses",
+    summary:
+      "Short video lessons, a test and a certificate in fire safety, health and safety and Legionella awareness. Clients sign in from this page.",
+    metaTitle: "Online Fire, Health & Safety and Legionella Training",
+    metaDescription:
+      "Online awareness courses for offices, shops and similar workplaces: fire marshal, fire safety for all staff, health and safety basics, and Legionella.",
+  },
 ];
 
 export function getTrainingCourse(slug: string): TrainingCourse | undefined {
