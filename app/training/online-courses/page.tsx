@@ -112,7 +112,7 @@ const LIMITS = [
 ];
 
 const FAQS = [
-  { q: "Do staff need to install anything?", a: "No. The web app opens in an ordinary web browser on a phone or computer, and can be added to a phone’s home screen. The version for your own computers is a set of files that opens in Microsoft Edge or Google Chrome." },
+  { q: "Do staff need to install anything?", a: "No. The web app opens in an ordinary web browser on a phone or computer. The version for your own computers is a set of files that opens in Microsoft Edge or Google Chrome." },
   { q: "How long does the fire marshal course take?", a: "Allow about one hour for each person. This is our estimate, and people can stop and come back." },
   { q: "Do people get a certificate?", a: "Yes, when they finish the course and pass the test. It is a Lion RMS certificate of completion for awareness training. It is not a qualification." },
   { q: "Who checks the advice in the courses?", a: "It is checked by a chartered safety practitioner (CMIOSH) who also works as a fire engineer (MIFireE). The lessons were made with the help of AI tools, and the videos use a computer-generated voice." },
