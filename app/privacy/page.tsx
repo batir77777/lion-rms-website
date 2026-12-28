@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   },
 };
 
-const LAST_UPDATED = "14 December 2026";
+const LAST_UPDATED = "28 December 2026";
 
 export default function PrivacyPage() {
   return (
@@ -225,7 +225,7 @@ export default function PrivacyPage() {
               You also have the right to lodge a complaint with the UK supervisory authority:
             </p>
             <div className="mt-3 rounded-xl border border-slate-100 bg-slate-50 p-4 text-sm">
-              <strong>Information Commissioner&rsquo;s Office (ICO)</strong><br />
+              <strong>Information Commission (formerly the Information Commissioner&rsquo;s Office, ICO)</strong><br />
               Website: <a href="https://ico.org.uk" target="_blank" rel="noopener noreferrer" className="text-teal-700 underline underline-offset-2 hover:text-teal-800">ico.org.uk</a><br />
               Helpline: 0303 123 1113
             </div>
