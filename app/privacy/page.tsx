@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   },
 };
 
-const LAST_UPDATED = "14 December 2026";
+const LAST_UPDATED = "29 December 2026";
 
 export default function PrivacyPage() {
   return (
@@ -82,6 +82,7 @@ export default function PrivacyPage() {
               <li><strong>Business data:</strong> company name, job title, premises address</li>
               <li><strong>Enquiry data:</strong> the content of messages you send us via our contact form or email, the page of this website you used the form from and, if you came to the form from one of our free templates, a tag that says which one</li>
               <li><strong>Self-check data:</strong> if you ask for your Free Compliance Self-Check result to be emailed to you, your email address, your score and the questions you answered &ldquo;no&rdquo; to</li>
+              <li><strong>Order data:</strong> if you buy training online, your name, work email address, business name, invoice address and what you bought. You type your card details on a page run by Stripe, and we never see your card number</li>
               <li><strong>Technical data:</strong> when you visit this website, our hosting provider, Vercel, processes your IP address and browser details in its server logs so that pages can be delivered and the site kept secure. We do not use this to identify you</li>
               <li><strong>Communication data:</strong> records of emails and calls between us</li>
             </ul>
@@ -95,6 +96,7 @@ export default function PrivacyPage() {
               <li>When you fill in our contact form</li>
               <li>When you email or call us directly</li>
               <li>When you ask for your Free Compliance Self-Check result to be emailed to you</li>
+              <li>When you buy training on our training web app, learn.lionrms.uk</li>
               <li>Automatically when you visit our website (hosting server logs only; see section 10)</li>
               <li>When we carry out a site visit or assessment and you provide us with information</li>
             </ul>
@@ -113,6 +115,7 @@ export default function PrivacyPage() {
                 {[
                   ["Responding to your enquiry", "Legitimate interests / Contract"],
                   ["Providing consultancy services", "Contract"],
+                  ["Taking your online order and payment, opening the training and giving you an invoice", "Contract / Legal obligation"],
                   ["Sending you a quote or proposal", "Contract / Legitimate interests"],
                   ["Maintaining a record of assessments carried out", "Legal obligation / Legitimate interests"],
                   ["Sending service-related updates (non-marketing)", "Legitimate interests"],
@@ -144,6 +147,7 @@ export default function PrivacyPage() {
             <p>We do not sell your personal data. We may share it with:</p>
             <ul className="mt-3 space-y-1.5 list-disc pl-5">
               <li><strong>Service providers:</strong> email tools, website hosting (Vercel) and form processing (Formspree), which handles what you send through our contact form and the self-check email option</li>
+              <li><strong>Stripe:</strong> takes card payments for online training orders. It receives your card details, your email address and what you bought, and also uses some of these for its own legal duties and to prevent fraud</li>
               <li><strong>Professional advisors:</strong> accountants, insurers, legal advisors where necessary</li>
               <li><strong>Regulators or authorities:</strong> where required by law (e.g. HSE, local fire authority)</li>
             </ul>
@@ -171,6 +175,8 @@ export default function PrivacyPage() {
                   ["Enquiries, contact form and self-check submissions that do not lead to a contract", "Only as long as needed to reply and deal with any follow-up (see the note below)"],
                   ["Client records and assessment reports", "7 years from end of contract"],
                   ["Invoices and financial records", "6 years from the end of the financial year they relate to (HMRC requirement), longer where the law requires"],
+                  ["Online training orders that were paid", "7 years from payment"],
+                  ["Online training orders that were started but not paid", "Up to about 30 days"],
                   ["Email correspondence with clients", "7 years"],
                   ["Search Console performance data (aggregate, held by Google)", "16 months, as set by Google"],
                   ["Website server logs (held by Vercel)", "A short period set by Vercel, typically between one hour and a few days"],
@@ -231,7 +237,24 @@ export default function PrivacyPage() {
             </div>
           </Section>
 
-          <Section title="12. Changes to this policy">
+          <Section title="12. Staff who take our online training">
+            <p>
+              This section is about our training web app, learn.lionrms.uk. Your employer, or the organisation that gave you the course, decides who takes the training and is the data controller for your training records. We keep the records for them and use them to run the training.
+            </p>
+            <ul className="mt-3 space-y-1.5 list-disc pl-5">
+              <li><strong>What we keep:</strong> your name, your work email address if we are given one, the courses you were given, your progress, test and drill scores, dates, your certificate, the emails we send you, and when you sign in. For managers, we also keep what is needed to check their authenticator app</li>
+              <li><strong>Who can see it:</strong> the managers your employer chooses, and Lion RMS</li>
+              <li><strong>Checking a certificate:</strong> anyone who has your certificate number can check it online. They see your initials, your employer, the course and the date you finished, but not your full name or score</li>
+              <li><strong>Companies that help us:</strong> Vercel runs the web app, Supabase holds the records in London, and Resend sends the emails</li>
+              <li><strong>How long we keep it:</strong> we delete a learner&rsquo;s records 12 months after their last course, once their employer has had at least 28 days&rsquo; notice. We delete a manager&rsquo;s account 30 days after their sign-in is turned off. Backups made earlier can hold a copy for longer, and your employer may keep its own copy of your results</li>
+              <li><strong>Cookie:</strong> the web app uses one cookie, to keep you signed in for up to 12 hours. It is not used for tracking or advertising</li>
+            </ul>
+            <p className="mt-3">
+              To see, correct or delete your training records, ask your employer first. You can also email us, and we will help your employer to deal with it.
+            </p>
+          </Section>
+
+          <Section title="13. Changes to this policy">
             <p>
               We may update this policy from time to time. The &ldquo;Last updated&rdquo; date at the top of this page will reflect any changes. We will notify existing clients of material changes by email.
             </p>
