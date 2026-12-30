@@ -151,6 +151,7 @@ const FAQS = [
 ];
 
 const RELATED = [
+  { label: "Legionella awareness training online", href: "/training/online-courses/legionella-awareness-training" },
   { label: "Health & safety consultancy", href: "/services/health-safety" },
   { label: "Fire risk assessments in London", href: "/services/fire-safety" },
   { label: "Residential blocks and HMOs", href: "/sectors/residential-blocks-hmos" },

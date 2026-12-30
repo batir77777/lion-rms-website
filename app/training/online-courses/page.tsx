@@ -7,6 +7,7 @@ import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import FaqAccordion from "@/components/FaqAccordion";
 import { DEFAULT_OG_IMAGE } from "@/lib/content-jsonld";
 import { trainingCoursePath, TRAINING_PATH } from "@/lib/training";
+import { onlineCoursePath } from "@/lib/online-courses";
 
 /*
  * Online training, four courses.
@@ -42,9 +43,10 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [DEFAULT_OG_IMAGE] },
 };
 
-const COURSES: { name: string; who: string; points: string[]; not?: string; where: string }[] = [
+const COURSES: { name: string; slug: string; who: string; points: string[]; not?: string; where: string }[] = [
   {
     name: "Fire marshal and fire extinguisher awareness",
+    slug: "fire-marshal-training",
     who: "For people who will act as fire marshals or wardens",
     points: [
       "Nine short lessons, each with a video",
@@ -55,6 +57,7 @@ const COURSES: { name: string; who: string; points: string[]; not?: string; wher
   },
   {
     name: "Fire safety for all staff",
+    slug: "fire-safety-training",
     who: "For everyone at work, including new starters",
     points: [
       "Five short lessons, each with a video",
@@ -65,6 +68,7 @@ const COURSES: { name: string; who: string; points: string[]; not?: string; wher
   },
   {
     name: "Health and safety basics",
+    slug: "health-and-safety-training",
     who: "For everyone at work, including new starters",
     points: [
       "Five short lessons, each with a video",
@@ -76,6 +80,7 @@ const COURSES: { name: string; who: string; points: string[]; not?: string; wher
   },
   {
     name: "Legionella awareness",
+    slug: "legionella-awareness-training",
     who: "For people who help to look after a building’s hot and cold water",
     points: [
       "Five short lessons, each with a video",
@@ -165,7 +170,9 @@ export default function OnlineCoursesPage() {
             <div className="mt-7 grid gap-6 md:grid-cols-2">
               {COURSES.map((c) => (
                 <div key={c.name} className={`${card} flex flex-col`}>
-                  <h3 className="text-xl font-bold leading-snug text-navy-900">{c.name}</h3>
+                  <h3 className="text-xl font-bold leading-snug text-navy-900">
+                    <Link href={onlineCoursePath(c.slug)} className="underline decoration-slate-300 underline-offset-4 hover:decoration-teal-600">{c.name}</Link>
+                  </h3>
                   <p className="mt-1.5 font-semibold text-teal-800">{c.who}</p>
                   <ul className={`${ticks} mb-5`}>{c.points.map((p) => <Tick key={p}>{p}</Tick>)}</ul>
                   {c.not && <p className="mb-5 text-base leading-relaxed text-slate-700">{c.not}</p>}
@@ -269,6 +276,16 @@ export default function OnlineCoursesPage() {
                 </li>
               ))}
             </ol>
+          </div>
+
+          <div id="free-templates" className="scroll-mt-28 max-w-3xl">
+            <h2 className={h2}>Free checklists and records</h2>
+            <p className={`mt-3 ${para}`}>
+              Fire drill records, alarm test records, a workplace inspection checklist, Legionella record sheets and more. They are free for everyone, whether you buy a course or not.
+            </p>
+            <Link href="/downloads" className="mt-3 inline-flex min-h-12 items-center text-base font-semibold text-navy-900 underline decoration-slate-400 underline-offset-4">
+              See the free downloads
+            </Link>
           </div>
 
           <div id="limits" className="scroll-mt-28 max-w-3xl">

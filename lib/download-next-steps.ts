@@ -53,6 +53,13 @@ const CONSULT: NextStep = {
   cta: "Fire safety consultancy",
 };
 
+const FIRE_TRAINING: NextStep = {
+  title: "Do your fire marshals know what to do?",
+  text: "Online awareness training for fire marshals and wardens in offices, shops and similar workplaces, with a test and a certificate.",
+  href: "/training/online-courses/fire-marshal-training",
+  cta: "Fire marshal training online",
+};
+
 const CHECK: NextStep = {
   title: "Not sure where you stand?",
   text: "Ten yes/no questions on your fire safety and health & safety duties, with a red/amber/green result. Free, no sign-up.",
@@ -71,7 +78,7 @@ export const DOWNLOAD_NEXT_STEPS: Record<string, DownloadNextSteps> = {
   "fire-drill-record": {
     heading: "A drill record shows people got out. It does not show the plan is right.",
     lead: "Drills test the procedure; the fire risk assessment is where the procedure, the people at risk and the building are judged together.",
-    steps: [FRA, CONSULT, CHECK],
+    steps: [FRA, FIRE_TRAINING, CHECK],
     enquiryService: "fire-risk-assessment",
     enquiryLabel: "Enquire about a fire risk assessment",
   },
@@ -146,6 +153,12 @@ export const DOWNLOAD_NEXT_STEPS: Record<string, DownloadNextSteps> = {
         text: "Legionella risk assessments of domestic hot and cold water systems in residential, commercial and workplace premises, to HSE L8 and HSG274. Assessment and advice only.",
         href: "/services/legionella-risk-assessment",
         cta: "Legionella risk assessment",
+      },
+      {
+        title: "Do the people doing the checks understand them?",
+        text: "Online Legionella awareness training for people who help to look after hot and cold water in offices, shops and similar buildings.",
+        href: "/training/online-courses/legionella-awareness-training",
+        cta: "Legionella awareness training",
       },
       {
         title: "Health and safety consultancy",

@@ -28,6 +28,7 @@ import {
 } from "@/lib/news";
 import { KNOWLEDGE_PATH } from "@/lib/knowledge";
 import { authoredPageDate } from "@/lib/page-dates";
+import { ONLINE_COURSES, onlineCoursePath } from "@/lib/online-courses";
 import { TRAINING_PATH, TRAINING_COURSES, trainingCoursePath } from "@/lib/training";
 import { videoGuides, videoGuidePath, VIDEO_GUIDES_PATH } from "@/lib/videos";
 
@@ -105,6 +106,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/compliance-platform",
     TRAINING_PATH,
     ...TRAINING_COURSES.map((c) => trainingCoursePath(c.slug)),
+    ...ONLINE_COURSES.map((c) => onlineCoursePath(c.slug)),
     ...SERVICE_CATEGORIES.map((c) => `/services/${c.slug}`),
     // Standalone service page (app/services/legionella-risk-assessment), not a
     // SERVICE_CATEGORIES entry, so it is listed here by hand.
