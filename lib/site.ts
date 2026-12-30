@@ -1602,6 +1602,14 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
         linkLabel: "View IOSH Managing Safely® training",
       },
       {
+        id: "online-training",
+        eyebrow: "Training",
+        title: "Online Training for Staff",
+        body: "Short video courses that staff take on a phone or computer: fire marshal, fire safety, health and safety basics and Legionella awareness. They are awareness courses and do not replace practical training.",
+        href: "/training/online-courses",
+        linkLabel: "View online courses",
+      },
+      {
         id: "training-records",
         eyebrow: "Digital and AI",
         title: "Training and Competence Records",

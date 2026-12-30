@@ -83,7 +83,7 @@ export const TRAINING_COURSES: readonly TrainingCourse[] = [
     shortTitle: "Online training",
     setBy: "Lion RMS courses",
     summary:
-      "Short video lessons, a test and a certificate in fire safety, health and safety and Legionella awareness. Clients sign in from this page.",
+      "Short video lessons, a test and a certificate in fire safety, health and safety and Legionella awareness. Buy online for your staff.",
     metaTitle: "Online Fire, Health & Safety and Legionella Training",
     metaDescription:
       "Online awareness courses for offices, shops and similar workplaces: fire marshal, fire safety for all staff, health and safety basics, and Legionella.",

@@ -150,6 +150,11 @@ const ROUTES_ADDED_SINCE_PR10 = [
   "training/iosh-managing-safely",
   // Online training page (28 December 2026): BreadcrumbList.
   "training/online-courses",
+  // One page for each online course (30 December 2026): Course, FAQPage and BreadcrumbList.
+  "training/online-courses/fire-marshal-training",
+  "training/online-courses/fire-safety-training",
+  "training/online-courses/health-and-safety-training",
+  "training/online-courses/legionella-awareness-training",
   // Legionella record sheets download (28 December 2026).
   "downloads/legionella-record-sheets",
   "sectors/industrial-warehousing",
