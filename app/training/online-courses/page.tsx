@@ -118,7 +118,7 @@ const LIMITS = [
 ];
 
 const FAQS = [
-  { q: "What happens after I buy online?", a: "We email you when the payment has gone through. You sign in with your email address and an authenticator app on your phone, then add your staff. You have 12 months to use the places you buy." },
+  { q: "What happens after I buy online?", a: "We email you when the payment has gone through. Type your email address on the sign-in page and we send you a link, so you do not need a password. Then add your staff. You have 12 months to use the places you buy." },
   { q: "Can I buy a course for myself?", a: "Online buying is for businesses and other organisations. If you are a private person, please contact us instead." },
   { q: "Do staff need to install anything?", a: "No. The web app opens in an ordinary web browser on a phone or computer. The version for your own computers is a set of files that opens in Microsoft Edge or Google Chrome." },
   { q: "How long does the fire marshal course take?", a: "Allow about one hour for each person. This is our estimate, and people can stop and come back." },
