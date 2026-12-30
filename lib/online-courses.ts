@@ -59,9 +59,12 @@ const CERTIFICATE =
   "Yes, when they finish the course and pass the test. It is a Lion RMS certificate of completion for awareness training, with a number that anyone can check online. It is not a qualification.";
 const RIGHT = { q: "Is it right for our workplace?", a: "Yes, for most workplaces. The courses teach the basics that offices, shops, schools, cafés, hotels, workshops, warehouses and others share. Every workplace must also train staff in its own risks and procedures. In care homes, clinics and hospitals this matters even more, because the fire plan and water checks are often different. Ask us and we can help with that part too." };
 const BUY =
-  "Press Buy now, choose the course and the number of people, and pay by card. We email you when the payment has gone through. You then sign in with an emailed link and add your staff. Online buying is for businesses and other organisations.";
+  "Press Buy now and say if the training is for a business or for yourself. Choose the course and pay by card. We email you when the payment has gone through, and you sign in with an emailed link. A business then adds its staff. If you bought it for yourself, your course is ready to start.";
 const FIRE_LAW =
   "In England and Wales, the Regulatory Reform (Fire Safety) Order 2005 says employers must give employees adequate safety training when they start work and when they are exposed to new or increased risks. It must be repeated periodically where appropriate.";
+
+/** The full price a private buyer pays. The law asks for it wherever they can see a price. */
+export const withVat = (price: number) => (price * 120) / 100;
 
 export const ONLINE_COURSES: readonly OnlineCourse[] = [
   {

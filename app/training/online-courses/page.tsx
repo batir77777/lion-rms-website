@@ -8,7 +8,7 @@ import FaqAccordion from "@/components/FaqAccordion";
 import { DEFAULT_OG_IMAGE } from "@/lib/content-jsonld";
 import { trainingCoursePath, TRAINING_PATH } from "@/lib/training";
 import OnlineCourseArt from "@/components/OnlineCourseArt";
-import { BUY_ONLINE, BUY_URL, STARTER_PACK, getOnlineCourse, onlineCoursePath } from "@/lib/online-courses";
+import { BUY_ONLINE, BUY_URL, STARTER_PACK, getOnlineCourse, onlineCoursePath, withVat } from "@/lib/online-courses";
 
 /*
  * Online training, four courses.
@@ -92,10 +92,10 @@ const COURSES: { name: string; slug: string; who: string; points: string[]; wher
 ];
 
 const PRICES = [
-  ["Fire marshal course, with certificate", "£20 plus VAT a person"],
-  ["Fire safety for all staff, with certificate", "£10 plus VAT a person"],
-  ["Health and safety basics, with certificate", "£10 plus VAT a person"],
-  ["Legionella awareness, with certificate", "£15 plus VAT a person"],
+  ["Fire marshal course, with certificate", "£20 plus VAT a person (£24 including VAT)"],
+  ["Fire safety for all staff, with certificate", "£10 plus VAT a person (£12 including VAT)"],
+  ["Health and safety basics, with certificate", "£10 plus VAT a person (£12 including VAT)"],
+  ["Legionella awareness, with certificate", "£15 plus VAT a person (£18 including VAT)"],
   ["Your own floor plan and virtual drill for the fire marshal course: one floor of one building, including one check at the building", "£150 plus VAT"],
   ["Larger buildings or more floors", "Ask us for a price"],
 ];
@@ -114,8 +114,8 @@ const STEPS = [
 ];
 
 const FAQS = [
-  { q: "What happens after I buy online?", a: "We email you when the payment has gone through. Type your email address on the sign-in page and we send you a link, so you do not need a password. Then add your staff. You have 12 months to use the places you buy." },
-  { q: "Can I buy a course for myself?", a: "Online buying is for businesses and other organisations. If you are a private person, please contact us instead." },
+  { q: "What happens after I buy online?", a: "We email you when the payment has gone through. Type your email address on the sign-in page and we send you a link, so you do not need a password. If you bought for yourself, your course is ready to start. If you bought for a business, add your staff. You have 12 months to use the places you buy." },
+  { q: "Can I buy a course for myself?", a: "Yes, if you are 18 or over and live in the UK. Press Buy now and choose \"Myself\". You see the full price with VAT, and your course opens as soon as you have paid. You have 14 days to change your mind, as long as you have not started the course. If you need it for a job, ask the employer first what training they want." },
   { q: "Do staff need to install anything?", a: "No. The web app opens in an ordinary web browser on a phone or computer. The version for your own computers is a set of files that opens in Microsoft Edge or Google Chrome." },
   { q: "How long does the fire marshal course take?", a: "Allow about one hour for each person. This is our estimate, and people can stop and come back." },
   { q: "Is it right for our workplace?", a: "Yes, for most workplaces. The courses teach the basics that offices, shops, schools, cafés, hotels, workshops, warehouses and others share. Every workplace must also train staff in its own risks and procedures. In care homes, clinics and hospitals this matters even more, because the fire plan and water checks are often different. Ask us and we can help with that part too." },
@@ -171,7 +171,7 @@ export default function OnlineCoursesPage() {
                   <ul className={`${ticks} mb-5`}>{c.points.map((p) => <Tick key={p}>{p}</Tick>)}</ul>
                   <p className="mt-auto border-t border-slate-100 pt-4 text-navy-900">
                     <span className="text-4xl font-extrabold">£{getOnlineCourse(c.slug)?.price}</span>{" "}
-                    <span className="text-base text-slate-700">plus VAT a person</span>
+                    <span className="text-base text-slate-700">plus VAT a person (£{withVat(getOnlineCourse(c.slug)?.price ?? 0)} including VAT)</span>
                   </p>
                   <p className="mt-1 text-base text-slate-600">{c.where}</p>
                   <div className="mt-4 flex flex-wrap items-center gap-5">
@@ -253,7 +253,7 @@ export default function OnlineCoursesPage() {
               <div className="mt-7 max-w-3xl rounded-[18px] border border-teal-200 bg-teal-50/60 p-5 sm:p-7">
                 <h3 className="text-xl font-bold text-navy-900">Buy the courses online</h3>
                 <p className={`mt-2 ${para}`}>
-                  For businesses and other organisations. Choose the courses and the number of people, then pay by card. VAT is added before you pay.
+                  For businesses and other organisations, and for private people who want a course for themselves. Choose the courses and pay by card. You see the full price, with VAT, before you pay.
                 </p>
                 <p className={`mt-3 ${para}`}>
                   <strong className="font-bold text-navy-900">{STARTER_PACK.title}:</strong> a first-day checklist, training record, fire marshal cover chart, fire card for the wall, plan for the year and six short team talks.

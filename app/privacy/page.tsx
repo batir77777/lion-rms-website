@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   },
 };
 
-const LAST_UPDATED = "29 December 2026";
+const LAST_UPDATED = "30 December 2026";
 
 export default function PrivacyPage() {
   return (
@@ -82,7 +82,7 @@ export default function PrivacyPage() {
               <li><strong>Business data:</strong> company name, job title, premises address</li>
               <li><strong>Enquiry data:</strong> the content of messages you send us via our contact form or email, the page of this website you used the form from and, if you came to the form from one of our free templates, a tag that says which one</li>
               <li><strong>Self-check data:</strong> if you ask for your Free Compliance Self-Check result to be emailed to you, your email address, your score and the questions you answered &ldquo;no&rdquo; to</li>
-              <li><strong>Order data:</strong> if you buy training online, your name, work email address, business name, invoice address and what you bought. You type your card details on a page run by Stripe, and we never see your card number</li>
+              <li><strong>Order data:</strong> if you buy training online, your name, email address, invoice address, what you bought and, if you buy for a business, its name. You type your card details on a page run by Stripe, and we never see your card number</li>
               <li><strong>Technical data:</strong> when you visit this website, our hosting provider, Vercel, processes your IP address and browser details in its server logs so that pages can be delivered and the site kept secure. We do not use this to identify you</li>
               <li><strong>Communication data:</strong> records of emails and calls between us</li>
             </ul>
@@ -237,7 +237,7 @@ export default function PrivacyPage() {
             </div>
           </Section>
 
-          <Section title="12. Staff who take our online training">
+          <Section title="12. People who take our online training">
             <p>
               This section is about our training web app, learn.lionrms.uk. Your employer, or the organisation that gave you the course, decides who takes the training and is the data controller for your training records. We keep the records for them and use them to run the training.
             </p>
@@ -250,7 +250,10 @@ export default function PrivacyPage() {
               <li><strong>Cookie:</strong> the web app uses one cookie, to keep you signed in for up to 12 hours. It is not used for tracking or advertising</li>
             </ul>
             <p className="mt-3">
-              To see, correct or delete your training records, ask your employer first. You can also email us, and we will help your employer to deal with it.
+              <strong>If you bought a course for yourself:</strong> Lion RMS is the data controller for your training records. Nobody else is given them, and the online certificate check shows no employer. We email you at least 28 days before we delete them. To see, correct or delete them, email us.
+            </p>
+            <p className="mt-3">
+              If your employer gave you the course: to see, correct or delete your training records, ask your employer first. You can also email us, and we will help your employer to deal with it.
             </p>
           </Section>
 

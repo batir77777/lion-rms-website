@@ -9,7 +9,7 @@ import FaqAccordion from "@/components/FaqAccordion";
 import { DEFAULT_OG_IMAGE, buildFaqPageSchema } from "@/lib/content-jsonld";
 import { SITE, SITE_URL } from "@/lib/site";
 import { TRAINING_PATH } from "@/lib/training";
-import { BUY_ONLINE, BUY_URL, ONLINE_COURSES, STARTER_PACK, getOnlineCourse, onlineCoursePath } from "@/lib/online-courses";
+import { BUY_ONLINE, BUY_URL, ONLINE_COURSES, STARTER_PACK, getOnlineCourse, onlineCoursePath, withVat } from "@/lib/online-courses";
 
 /*
  * One page per online course. All the wording is in lib/online-courses.ts,
@@ -127,7 +127,7 @@ export default async function OnlineCoursePage({ params }: Props) {
               <div className="rounded-[18px] border border-teal-200 bg-teal-50/60 p-5 sm:p-7">
                 <h2 className="text-xl font-bold text-navy-900">Price</h2>
                 <p className="mt-2 text-3xl font-extrabold text-navy-900">£{c.price}</p>
-                <p className="mt-1 text-base text-slate-700">plus VAT a person, with the certificate</p>
+                <p className="mt-1 text-base text-slate-700">plus VAT a person, with the certificate (£{withVat(c.price)} including VAT)</p>
                 <p className="mt-4 text-base leading-relaxed text-slate-700">10% off when you buy 25 or more places in one order, in any mix of our online courses.</p>
                 <p className="mt-3 text-base leading-relaxed text-slate-700">
                   <a href="#starter-pack" className="font-semibold text-navy-900 underline decoration-slate-400 underline-offset-4">{STARTER_PACK.title}</a>
