@@ -7,7 +7,7 @@ import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import FaqAccordion from "@/components/FaqAccordion";
 import { DEFAULT_OG_IMAGE } from "@/lib/content-jsonld";
 import { trainingCoursePath, TRAINING_PATH } from "@/lib/training";
-import { onlineCoursePath } from "@/lib/online-courses";
+import { STARTER_PACK, onlineCoursePath } from "@/lib/online-courses";
 
 /*
  * Online training, four courses.
@@ -252,6 +252,9 @@ export default function OnlineCoursesPage() {
                 <h3 className="text-xl font-bold text-navy-900">Buy the courses online</h3>
                 <p className={`mt-2 ${para}`}>
                   For businesses and other organisations. Choose the courses and the number of people, then pay by card. VAT is added before you pay.
+                </p>
+                <p className={`mt-3 ${para}`}>
+                  <strong className="font-bold text-navy-900">{STARTER_PACK.title}:</strong> a first-day checklist, training record, fire marshal cover chart, fire card for the wall, plan for the year and six short team talks.
                 </p>
                 <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
                   <a href={BUY_URL} className="inline-flex min-h-12 items-center rounded-full bg-teal-700 px-8 py-3 text-base font-bold text-white transition hover:bg-teal-800">
