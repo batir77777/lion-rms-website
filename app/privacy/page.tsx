@@ -242,7 +242,7 @@ export default function PrivacyPage() {
               This section is about our training web app, learn.lionrms.uk. Your employer, or the organisation that gave you the course, decides who takes the training and is the data controller for your training records. We keep the records for them and use them to run the training.
             </p>
             <ul className="mt-3 space-y-1.5 list-disc pl-5">
-              <li><strong>What we keep:</strong> your name, your work email address if we are given one, the courses you were given, your progress, test and drill scores, dates, your certificate, the emails we send you, and when you sign in. For managers, we also keep what is needed to check their authenticator app</li>
+              <li><strong>What we keep:</strong> your name, your work email address if we are given one, the courses you were given, your progress, test and drill scores, dates, your certificate, the emails we send you, and when you sign in. If a manager chooses to use an authenticator app as well, we also keep what is needed to check it</li>
               <li><strong>Who can see it:</strong> the managers your employer chooses, and Lion RMS</li>
               <li><strong>Checking a certificate:</strong> anyone who has your certificate number can check it online. They see your initials, your employer, the course and the date you finished, but not your full name or score</li>
               <li><strong>Companies that help us:</strong> Vercel runs the web app, Supabase holds the records in London, and Resend sends the emails</li>

@@ -487,7 +487,7 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   },
   "/training/online-courses": {
     lastModified: "2026-12-29",
-    contentHash: "cccdf10d4152c9a4",
+    contentHash: "7679cd5e4b2d173d",
     source: "change-record: 2026-12-29 — Buy now buttons, a section about buying online and two new questions added; steps rewritten",
   },
   "/training/iosh-managing-safely": {
