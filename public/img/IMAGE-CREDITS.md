@@ -232,3 +232,14 @@ All five are from Unsplash, downloaded as "Free Photo" items under the Unsplash 
 | `sectors/mixed-use.jpg` | Samuel Regan-Asante (@reganography) | 3Vkg6s5Gvr4 | Mixed-use sector card |
 
 These are illustrative photographs, not images of Lion RMS projects. Case studies carry no photographs, because the site holds no project photographs with written permission to publish.
+
+## Online course photographs (added 29 December 2026)
+
+Unsplash "Free Photo" items under the Unsplash Licence, downloaded by the owner on 29 December 2026 and checked on each page as free (not Unsplash+). Cropped to 8:5 and resized to 1200px wide. Used on the online course cards as decoration, so the alt text is empty. None shows a Lion RMS project or a client’s premises.
+
+| File | Subject | Photographer | Source |
+|---|---|---|---|
+| `training/fire-marshal-training.jpg` | Foam fire extinguisher on a dark wall | Tak Kei Wong | [unsplash.com/photos/PWOV__8cRpw](https://unsplash.com/photos/PWOV__8cRpw) |
+| `training/fire-safety-training.jpg` | Lit green running-man exit sign | Andrew Teoh | [unsplash.com/photos/SKrgZQgYy2g](https://unsplash.com/photos/SKrgZQgYy2g) |
+| `training/health-and-safety-training.jpg` | Yellow wet floor sign on a wet walkway | T.H. Chia (@teckhonc) | [unsplash.com/photos/zkOg39koe80](https://unsplash.com/photos/zkOg39koe80) |
+| `training/legionella-awareness-training.jpg` | Water running from a chrome tap (basin maker’s name cropped out) | Tosab Photography | [unsplash.com/photos/hc8wUjr5S_Q](https://unsplash.com/photos/hc8wUjr5S_Q) |

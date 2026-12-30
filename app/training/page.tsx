@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import ServiceHero from "@/components/ServiceHero";
 import EnquiryBand from "@/components/EnquiryBand";
+import OnlineCourseCards from "@/components/OnlineCourseCards";
 import Reveal from "@/components/Reveal";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import { DEFAULT_OG_IMAGE } from "@/lib/content-jsonld";
@@ -32,6 +33,8 @@ export default function TrainingIndexPage() {
 
       <section className="bg-white py-12 lg:py-20">
         <div className="mx-auto max-w-7xl space-y-12 px-5 sm:px-6">
+          <OnlineCourseCards />
+
           {/*
            * One card per entry in TRAINING_COURSES. A new course appears here,
            * in the sitemap, on the homepage and in the header menu by being

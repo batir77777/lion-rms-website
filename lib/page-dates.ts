@@ -305,9 +305,9 @@ export interface PageDate {
 
 export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   "/": {
-    lastModified: "2026-12-25",
-    contentHash: "c3edca3cf5da7a3d",
-    source: "0af6b97 \u2014 platform introduction section added",
+    lastModified: "2026-12-29",
+    contentHash: "7fca942ed338b8ed",
+    source: "ac7272a — the four online courses shown as photo cards with prices",
   },
   "/about": {
     lastModified: "2026-12-25",
@@ -482,13 +482,13 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   },
   "/training": {
     lastModified: "2026-12-30",
-    contentHash: "886dbab4c12db34c",
-    source: "8991d08 — online training card now says courses can be bought online",
+    contentHash: "53d89095b71c52a2",
+    source: "ac7272a — the four online courses shown as photo cards with prices",
   },
   "/training/online-courses": {
     lastModified: "2026-12-30",
-    contentHash: "858533ad9308958d",
-    source: "8991d08 — links to a page for each course, and a free checklists section",
+    contentHash: "37db1c5bf03fb018",
+    source: "ac7272a — the four online courses shown as photo cards with prices",
   },
   "/training/online-courses/fire-marshal-training": {
     lastModified: "2026-12-30",
