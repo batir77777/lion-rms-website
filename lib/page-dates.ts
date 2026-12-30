@@ -412,8 +412,8 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   // dishonesty this registry exists to prevent.
   "/services/health-safety-training": {
     lastModified: "2026-12-30",
-    contentHash: "e9277874e0a4a4df",
-    source: "8991d08 — online training for staff added",
+    contentHash: "4e9ffd929dbfb2f0",
+    source: "20abf42 — lists of limits replaced with one question on fit",
   },
   "/services/legionella-risk-assessment": {
     lastModified: "2026-12-30",
@@ -487,28 +487,28 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   },
   "/training/online-courses": {
     lastModified: "2026-12-30",
-    contentHash: "37db1c5bf03fb018",
-    source: "ac7272a — the four online courses shown as photo cards with prices",
+    contentHash: "0641e607e0e9be0d",
+    source: "20abf42 — lists of limits replaced with one question on fit",
   },
   "/training/online-courses/fire-marshal-training": {
     lastModified: "2026-12-30",
-    contentHash: "47fd1ba03a57b632",
-    source: "8991d08 — new page",
+    contentHash: "01e5208a3f6a8b9e",
+    source: "20abf42 — lists of limits replaced with one question on fit",
   },
   "/training/online-courses/fire-safety-training": {
     lastModified: "2026-12-30",
-    contentHash: "b32099ff3ae55cc6",
-    source: "8991d08 — new page",
+    contentHash: "563ec13b95ca7854",
+    source: "20abf42 — lists of limits replaced with one question on fit",
   },
   "/training/online-courses/health-and-safety-training": {
     lastModified: "2026-12-30",
-    contentHash: "8514801760cc0463",
-    source: "8991d08 — new page",
+    contentHash: "735ea0cfabca3932",
+    source: "20abf42 — lists of limits replaced with one question on fit",
   },
   "/training/online-courses/legionella-awareness-training": {
     lastModified: "2026-12-30",
-    contentHash: "316d28aec39f29e6",
-    source: "8991d08 — new page",
+    contentHash: "515254dfa45f66ae",
+    source: "20abf42 — lists of limits replaced with one question on fit",
   },
   "/training/iosh-managing-safely": {
     lastModified: "2026-12-17",
