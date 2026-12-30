@@ -73,19 +73,12 @@ const ART: Record<string, { from: string; to: string; art: React.ReactNode }> = 
   },
 };
 
-export default function OnlineCourseArt({ slug }: { slug: string }) {
+export default function OnlineCourseArt({ slug, className = "" }: { slug: string; className?: string }) {
   const a = ART[slug];
   if (!a) return null;
   return (
-    <svg viewBox="0 0 320 200" className="block h-auto w-full" aria-hidden="true" focusable="false">
-      <defs>
-        <linearGradient id={`art-${slug}`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor={a.from} />
-          <stop offset="1" stopColor={a.to} />
-        </linearGradient>
-      </defs>
-      <rect width="320" height="200" fill={`url(#art-${slug})`} />
-      {a.art}
-    </svg>
+    <div aria-hidden="true" className={`flex items-center justify-center ${className}`} style={{ background: `linear-gradient(135deg, ${a.from}, ${a.to})` }}>
+      <svg viewBox="0 0 320 200" className="block h-full max-h-full w-full" focusable="false">{a.art}</svg>
+    </div>
   );
 }
