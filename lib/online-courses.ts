@@ -30,7 +30,6 @@ export interface OnlineCourse {
   who: string[];
   lessons: { title: string; learn: string }[];
   facts: string[];
-  notFor: string[];
   templates: { slug: string; title: string; use: string }[];
   faqs: { q: string; a: string }[];
   related: { label: string; href: string }[];
@@ -58,6 +57,7 @@ const CHECKED =
   "A chartered safety practitioner (CMIOSH) who also works as a fire engineer (MIFireE). The lessons were made with the help of AI tools, and the videos use a computer-generated voice.";
 const CERTIFICATE =
   "Yes, when they finish the course and pass the test. It is a Lion RMS certificate of completion for awareness training, with a number that anyone can check online. It is not a qualification.";
+const RIGHT = { q: "Is it right for our workplace?", a: "It suits offices, shops and similar workplaces. If you run a care home, clinic, hospital or another specialist building, please ask us. We can help you to choose training that fits." };
 const BUY =
   "Press Buy now, choose the course and the number of people, and pay by card. We email you when the payment has gone through. You then sign in with an emailed link and add your staff. Online buying is for businesses and other organisations.";
 const FIRE_LAW =
@@ -98,11 +98,6 @@ export const ONLINE_COURSES: readonly OnlineCourse[] = [
       "Extra lessons on batteries and e-bikes, alarms and signs, kitchens and hot work, fire drills, and real fires",
       "An optional virtual drill on your own floor plan, for an extra price",
     ],
-    notFor: [
-      "It does not make anyone ready to use a fire extinguisher. That needs practical training.",
-      "It does not replace fire drills, your fire risk assessment or showing marshals their own building.",
-      "It is not for care homes, hospitals, high-rise or high-risk buildings.",
-    ],
     templates: [
       { slug: "fire-drill-record", title: "Fire drill record", use: "Write down how each drill went and what to put right" },
       { slug: "weekly-fire-alarm-test-record", title: "Weekly fire alarm test record", use: "Twelve months of weekly tests in one place" },
@@ -114,6 +109,7 @@ export const ONLINE_COURSES: readonly OnlineCourse[] = [
       { q: "Is online fire marshal training enough on its own?", a: "It teaches what a marshal needs to know. Marshals also need to be shown your own building and evacuation plan, and to take part in drills. Anyone expected to use an extinguisher needs practical training." },
       { q: "How many fire marshals do we need?", a: "There is no single number for every workplace. Your fire risk assessment should decide it, looking at your building, the people in it, shifts, holidays and sickness." },
       { q: "Does the law require fire safety training?", a: FIRE_LAW },
+      RIGHT,
       { q: "Do people get a certificate?", a: CERTIFICATE },
       { q: "Can you train our marshals in person?", a: "Yes. We run practical fire marshal sessions at your premises. Please contact us and tell us how many people you have." },
       { q: "Who checks the course?", a: CHECKED },
@@ -149,11 +145,6 @@ export const ONLINE_COURSES: readonly OnlineCourse[] = [
       "Practice questions, then a 10-question test",
       "A workplace checklist to go through at your own building, which a manager confirms",
     ],
-    notFor: [
-      "It does not replace showing staff the exits, the alarm and the assembly point in your own building.",
-      "It does not train fire marshals or teach anyone to use an extinguisher.",
-      "It is not for care homes, hospitals, high-rise or high-risk buildings.",
-    ],
     templates: [
       { slug: "fire-safety-checklist", title: "Fire safety checklist", use: "Walk round your building and check the basics" },
       { slug: "fire-drill-record", title: "Fire drill record", use: "Write down how each drill went and what to put right" },
@@ -163,6 +154,7 @@ export const ONLINE_COURSES: readonly OnlineCourse[] = [
       { q: "Does the law require fire safety training for staff?", a: FIRE_LAW },
       { q: "How often should staff do fire safety training?", a: "The law does not give one fixed period. Train people when they start and when the risks change, and repeat it as often as your fire risk assessment says you need to." },
       { q: "Is this the same as the fire marshal course?", a: "No. This course is for everyone. People who help to clear the building should take the fire marshal course." },
+      RIGHT,
       { q: "Do people get a certificate?", a: CERTIFICATE },
       { q: "Can we use it for new starters?", a: "Yes. Buy the places you need and use them within 12 months. Each new starter must also be shown your own building." },
       { q: "Who checks the course?", a: CHECKED },
@@ -198,11 +190,6 @@ export const ONLINE_COURSES: readonly OnlineCourse[] = [
       "Practice questions, then a 10-question test",
       "A workplace checklist to go through with someone who knows the job, which a manager confirms",
     ],
-    notFor: [
-      "It has no lessons on asbestos, noise, vibration, machinery, driving for work or lifting people.",
-      "It does not replace your risk assessments, or showing people their own job and workplace.",
-      "It does not replace practical training for lifting, machinery, ladders or dangerous substances.",
-    ],
     templates: [
       { slug: "workplace-health-safety-inspection-checklist", title: "Workplace inspection checklist", use: "Check your workplace, with a plan for putting things right" },
       { slug: "fire-safety-checklist", title: "Fire safety checklist", use: "Walk round your building and check the basics" },
@@ -211,6 +198,7 @@ export const ONLINE_COURSES: readonly OnlineCourse[] = [
       { q: "Does the law require health and safety training?", a: "Yes. Employers in Great Britain must give employees the information, instruction and training they need to work safely, so far as is reasonably practicable. What each person needs depends on their job and its risks." },
       { q: "Is this an IOSH course?", a: "No. It is our own awareness course for staff. If you need training for managers, we offer IOSH Managing Safely® separately." },
       { q: "Is it enough for a new starter’s induction?", a: "It covers the general part. You also need to show each person their own job, workplace, hazards and emergency arrangements. The checklist at the end helps with this." },
+      RIGHT,
       { q: "Do people get a certificate?", a: CERTIFICATE },
       { q: "Who checks the course?", a: CHECKED },
       { q: "How do we buy it?", a: BUY },
@@ -245,11 +233,6 @@ export const ONLINE_COURSES: readonly OnlineCourse[] = [
       "Practice questions, then a 10-question test",
       "A building checklist to go through with someone who knows the water system, which a manager confirms",
     ],
-    notFor: [
-      "It does not train anyone to do a legionella risk assessment, take samples, treat water or be the responsible person.",
-      "It is not enough for cooling towers, spa pools, hospitals, care homes or dental surgeries.",
-      "It does not replace showing people their own building and their own jobs.",
-    ],
     templates: [
       { slug: "legionella-record-sheets", title: "Legionella record sheets", use: "Record flushing, temperature and cleaning checks" },
     ],
@@ -257,6 +240,7 @@ export const ONLINE_COURSES: readonly OnlineCourse[] = [
       { q: "Who needs legionella awareness training?", a: "People who help to look after a building’s water, for example by running taps, taking temperatures, cleaning shower heads or keeping records. They need to understand the job they have been given." },
       { q: "Does this course make someone the responsible person?", a: "No. The responsible person needs enough authority, skills, knowledge of the system and experience for your building. This course is awareness training for people who help." },
       { q: "Do we still need a legionella risk assessment?", a: "Yes. If you are an employer or in control of premises, you need to assess the risk from your water systems. The assessment decides which checks you need. We can do this for you as a separate service." },
+      RIGHT,
       { q: "Do people get a certificate?", a: CERTIFICATE },
       { q: "Who checks the course?", a: CHECKED },
       { q: "How do we buy it?", a: BUY },

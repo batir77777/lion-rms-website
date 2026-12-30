@@ -1605,7 +1605,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
         id: "online-training",
         eyebrow: "Training",
         title: "Online Training for Staff",
-        body: "Short video courses that staff take on a phone or computer: fire marshal, fire safety, health and safety basics and Legionella awareness. They are awareness courses and do not replace practical training.",
+        body: "Short video courses that staff take on a phone or computer: fire marshal, fire safety, health and safety basics and Legionella awareness. They are awareness courses, to use alongside practical training.",
         href: "/training/online-courses",
         linkLabel: "View online courses",
       },
