@@ -1,6 +1,6 @@
 import Link from "next/link";
 import OnlineCourseArt from "@/components/OnlineCourseArt";
-import { BUY_ONLINE, BUY_URL, ONLINE_COURSES, STARTER_PACK, onlineCoursePath } from "@/lib/online-courses";
+import { BUY_ONLINE, BUY_URL, ONLINE_COURSES, STARTER_PACK, onlineCoursePath, withVat } from "@/lib/online-courses";
 
 // The four online courses as picture cards with their prices. Used on the
 // homepage and on /training. Names and prices come from lib/online-courses.ts.
@@ -31,7 +31,7 @@ export default function OnlineCourseCards() {
               <div className="mt-auto flex items-center justify-between gap-3 pt-3 sm:block sm:pt-5">
               <p className="text-navy-900">
                 <span className="text-3xl font-extrabold sm:text-4xl">£{c.price}</span>{" "}
-                <span className="text-base text-slate-700">plus VAT a person</span>
+                <span className="text-base text-slate-700">plus VAT a person (£{withVat(c.price)} including VAT)</span>
               </p>
               <div className="flex shrink-0 items-center gap-4 sm:mt-4">
                 {BUY_ONLINE && (
