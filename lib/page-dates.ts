@@ -305,9 +305,9 @@ export interface PageDate {
 
 export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   "/": {
-    lastModified: "2026-12-29",
-    contentHash: "7fca942ed338b8ed",
-    source: "ac7272a — the four online courses shown as photo cards with prices",
+    lastModified: "2026-12-30",
+    contentHash: "11f2951e3f8721f1",
+    source: "f55ca24 — course prices also shown with VAT",
   },
   "/about": {
     lastModified: "2026-12-25",
@@ -482,32 +482,32 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   },
   "/training": {
     lastModified: "2026-12-30",
-    contentHash: "53d89095b71c52a2",
+    contentHash: "ec37f1e0661ce60e",
     source: "ac7272a — the four online courses shown as photo cards with prices",
   },
   "/training/online-courses": {
     lastModified: "2026-12-30",
-    contentHash: "b88b3585443eea59",
+    contentHash: "e83902516922a2ac",
     source: "920b5b9 — described for all kinds of workplaces, lists of limits replaced with one question on fit",
   },
   "/training/online-courses/fire-marshal-training": {
     lastModified: "2026-12-30",
-    contentHash: "0e3ec30308f3c467",
+    contentHash: "59b60ade59e2db35",
     source: "920b5b9 — described for all kinds of workplaces, lists of limits replaced with one question on fit",
   },
   "/training/online-courses/fire-safety-training": {
     lastModified: "2026-12-30",
-    contentHash: "9a4f9fc81b03f020",
+    contentHash: "e28023aa7aa7190a",
     source: "920b5b9 — described for all kinds of workplaces, lists of limits replaced with one question on fit",
   },
   "/training/online-courses/health-and-safety-training": {
     lastModified: "2026-12-30",
-    contentHash: "1159a658ee74410c",
+    contentHash: "eb63e115cde3f3c6",
     source: "920b5b9 — described for all kinds of workplaces, lists of limits replaced with one question on fit",
   },
   "/training/online-courses/legionella-awareness-training": {
     lastModified: "2026-12-30",
-    contentHash: "ea960d374e529840",
+    contentHash: "abc176c29d6bdf12",
     source: "920b5b9 — described for all kinds of workplaces, lists of limits replaced with one question on fit",
   },
   "/training/iosh-managing-safely": {
