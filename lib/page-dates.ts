@@ -411,14 +411,14 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   // the page changed; backdating the sitemap to say otherwise is the exact
   // dishonesty this registry exists to prevent.
   "/services/health-safety-training": {
-    lastModified: "2026-12-25",
+    lastModified: "2026-12-30",
     contentHash: "e193159939d2d658",
-    source: "490712a \u2014 IOSH Managing Safely\u00ae pointer added and the scope note now separates it from these sessions",
+    source: "8991d08 — online training for staff added",
   },
   "/services/legionella-risk-assessment": {
-    lastModified: "2026-12-17",
+    lastModified: "2026-12-30",
     contentHash: "95e9e1e9ecfe680a",
-    source: "e7ed63d \u2014 an explainer video added: What is a Legionella risk assessment?; the hash is the one the CI gate's own build path (a folder named head) produces, because this page loads an extra shared script chunk whose id depends on the build directory",
+    source: "8991d08 — link to the online Legionella awareness course added",
   },
   "/services/compliance-support": {
     lastModified: "2026-12-25",
@@ -481,14 +481,34 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
     source: "8822620 — 'What this result is, and is not' disclaimer added",
   },
   "/training": {
-    lastModified: "2026-12-28",
+    lastModified: "2026-12-30",
     contentHash: "c840f129633ca375",
-    source: "52b28fe — Online training course card added and the introduction rewritten to include it",
+    source: "8991d08 — online training card now says courses can be bought online",
   },
   "/training/online-courses": {
-    lastModified: "2026-12-29",
+    lastModified: "2026-12-30",
     contentHash: "7679cd5e4b2d173d",
-    source: "change-record: 2026-12-29 — Buy now buttons, a section about buying online and two new questions added; steps rewritten",
+    source: "8991d08 — links to a page for each course, and a free checklists section",
+  },
+  "/training/online-courses/fire-marshal-training": {
+    lastModified: "2026-12-30",
+    contentHash: "0000000000000000",
+    source: "8991d08 — new page",
+  },
+  "/training/online-courses/fire-safety-training": {
+    lastModified: "2026-12-30",
+    contentHash: "0000000000000000",
+    source: "8991d08 — new page",
+  },
+  "/training/online-courses/health-and-safety-training": {
+    lastModified: "2026-12-30",
+    contentHash: "0000000000000000",
+    source: "8991d08 — new page",
+  },
+  "/training/online-courses/legionella-awareness-training": {
+    lastModified: "2026-12-30",
+    contentHash: "0000000000000000",
+    source: "8991d08 — new page",
   },
   "/training/iosh-managing-safely": {
     lastModified: "2026-12-17",
