@@ -168,7 +168,7 @@ export default function OnlineCoursesPage() {
             <div className="mt-7 grid gap-6 md:grid-cols-2">
               {COURSES.map((c) => (
                 <div key={c.name} className="flex h-full flex-col overflow-hidden rounded-[18px] border border-slate-200 bg-white shadow-sm">
-                  <OnlineCourseArt slug={c.slug} className="h-44 sm:h-56" />
+                  <OnlineCourseArt slug={c.slug} sizes="(min-width: 768px) 50vw, 100vw" className="h-44 sm:h-56" />
                   <div className="flex flex-1 flex-col p-5 sm:p-7">
                   <h3 className="text-xl font-bold leading-snug text-navy-900">
                     <Link href={onlineCoursePath(c.slug)} className="underline decoration-slate-300 underline-offset-4 hover:decoration-teal-600">{c.name}</Link>
