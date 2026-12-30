@@ -487,27 +487,27 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   },
   "/training/online-courses": {
     lastModified: "2026-12-30",
-    contentHash: "ea66c848aea5bac1",
+    contentHash: "858533ad9308958d",
     source: "8991d08 — links to a page for each course, and a free checklists section",
   },
   "/training/online-courses/fire-marshal-training": {
     lastModified: "2026-12-30",
-    contentHash: "262859b83e558f6e",
+    contentHash: "47fd1ba03a57b632",
     source: "8991d08 — new page",
   },
   "/training/online-courses/fire-safety-training": {
     lastModified: "2026-12-30",
-    contentHash: "7f2e90034aecd546",
+    contentHash: "b32099ff3ae55cc6",
     source: "8991d08 — new page",
   },
   "/training/online-courses/health-and-safety-training": {
     lastModified: "2026-12-30",
-    contentHash: "36eb02308b8483d6",
+    contentHash: "8514801760cc0463",
     source: "8991d08 — new page",
   },
   "/training/online-courses/legionella-awareness-training": {
     lastModified: "2026-12-30",
-    contentHash: "3936c5f4ab49351e",
+    contentHash: "316d28aec39f29e6",
     source: "8991d08 — new page",
   },
   "/training/iosh-managing-safely": {

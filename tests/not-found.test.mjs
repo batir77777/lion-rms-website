@@ -263,12 +263,12 @@ describe("The 404 stays out of the sitemap and out of search", () => {
       "/compliance-platform": ["2026-12-25", "c3d54651992c3320"],
       "/training": ["2026-12-30", "886dbab4c12db34c"],
       // Online training page, 2026-12-28; Buy now added 2026-12-29.
-      "/training/online-courses": ["2026-12-30", "ea66c848aea5bac1"],
+      "/training/online-courses": ["2026-12-30", "858533ad9308958d"],
       // One page for each online course, 2026-12-30.
-      "/training/online-courses/fire-marshal-training": ["2026-12-30", "262859b83e558f6e"],
-      "/training/online-courses/fire-safety-training": ["2026-12-30", "7f2e90034aecd546"],
-      "/training/online-courses/health-and-safety-training": ["2026-12-30", "36eb02308b8483d6"],
-      "/training/online-courses/legionella-awareness-training": ["2026-12-30", "3936c5f4ab49351e"],
+      "/training/online-courses/fire-marshal-training": ["2026-12-30", "47fd1ba03a57b632"],
+      "/training/online-courses/fire-safety-training": ["2026-12-30", "b32099ff3ae55cc6"],
+      "/training/online-courses/health-and-safety-training": ["2026-12-30", "8514801760cc0463"],
+      "/training/online-courses/legionella-awareness-training": ["2026-12-30", "316d28aec39f29e6"],
       "/training/iosh-managing-safely": ["2026-12-17", "61fef7a2f71097a1"],
       // Legionella Risk Assessment page, 2026-12-14 (draft). The new route and
       // the health-safety card that links to it carry hashes from the sandbox
