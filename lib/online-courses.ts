@@ -8,7 +8,8 @@
 //   - Lesson titles, question counts and video minutes come from the courses
 //     themselves (the training app). Change them together.
 //   - Prices are also in lib/prices.js in the training app and on
-//     /training/online-courses. Change all three.
+//     /training/online-courses. Change all three. The picture cards on the
+//     homepage and /training read them from here.
 //   - Awareness training only. Never claim outside approval, a qualification,
 //     or that anyone is ready to use an extinguisher.
 //   - STARTER_PACK is for clients on the paid version of the web app, which
@@ -34,6 +35,11 @@ export interface OnlineCourse {
   faqs: { q: string; a: string }[];
   related: { label: string; href: string }[];
 }
+
+// Shows every "Buy now" button on the site. Set it to false whenever the shop on
+// the web app is shut, because the buy page is not there then.
+export const BUY_ONLINE = true;
+export const BUY_URL = "https://learn.lionrms.uk/buy";
 
 export const STARTER_PACK = {
   title: "Free starter pack with every order",

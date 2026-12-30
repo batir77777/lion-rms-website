@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import ComplianceCheckBand from "@/components/ComplianceCheckBand";
+import OnlineCourseCards from "@/components/OnlineCourseCards";
 import PlatformHomeSection from "@/components/PlatformHomeSection";
 import { SECTORS, CTA_PRIMARY_LABEL, CTA_SECONDARY_LABEL, CTA_SECONDARY_HREF, HOMEPAGE_SERVICE_CLUSTERS, HOMEPAGE_FEATURED_SERVICES, SITE } from "@/lib/site";
 import { DEFAULT_OG_IMAGE } from "@/lib/content-jsonld";
@@ -134,6 +135,13 @@ export default function HomePage() {
           <li>Level 4 Diploma in Fire Risk Assessment</li>
           <li>Level 5 Diploma in Fire Engineering Design</li>
         </ul>
+      </section>
+
+      {/* ── ONLINE TRAINING ── the four courses with prices, near the top at the director's request (29 December 2026). */}
+      <section className="border-b border-slate-100 bg-white py-14 lg:py-20">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6">
+          <OnlineCourseCards />
+        </div>
       </section>
 
       {/* ── LION RMS PLATFORM ── */}

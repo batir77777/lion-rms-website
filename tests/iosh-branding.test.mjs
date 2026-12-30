@@ -15,6 +15,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { ONLINE_COURSES } from "../lib/online-courses.ts";
+
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, "..");
 const outDir = path.join(repoRoot, ".next/server/app");
@@ -107,8 +109,12 @@ describe("Terminology and claims", () => {
 
   test("no price, date, duration or same-day claim is invented on the training pages", () => {
     const banned = [/£\s?\d/, /\b\d+\s?(day|days|hour|hours)\b/i, /same[- ]day/i, /\b(January|February|March|April|May|June|July|August|September|October|November|December) 20\d\d\b/];
+    // The director asked on 29 December 2026 for our own online courses to show
+    // their prices on /training. Only those cards may, and only the real prices.
+    const cards = ONLINE_COURSES.map((c) => `£${c.price} plus VAT a person`);
     for (const route of TRAINING_ROUTES) {
-      const text = visibleText(html(route));
+      let text = visibleText(html(route)).replace(/\s+/g, " ").replace(/£ (?=\d)/g, "£");
+      if (route === "training") for (const c of cards) { assert.ok(text.includes(c), `${route} is missing ${c}`); text = text.replace(c, " "); }
       for (const re of banned) assert.ok(!re.test(text), `${route} matches ${re}`);
     }
   });

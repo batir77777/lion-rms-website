@@ -7,7 +7,8 @@ import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import FaqAccordion from "@/components/FaqAccordion";
 import { DEFAULT_OG_IMAGE } from "@/lib/content-jsonld";
 import { trainingCoursePath, TRAINING_PATH } from "@/lib/training";
-import { STARTER_PACK, onlineCoursePath } from "@/lib/online-courses";
+import OnlineCourseArt from "@/components/OnlineCourseArt";
+import { BUY_ONLINE, BUY_URL, STARTER_PACK, getOnlineCourse, onlineCoursePath } from "@/lib/online-courses";
 
 /*
  * Online training, four courses.
@@ -15,8 +16,7 @@ import { STARTER_PACK, onlineCoursePath } from "@/lib/online-courses";
  * Copy discipline:
  *   - WEB_APP_OPEN shows the sign-in button. Set it to false to show
  *     "Opening soon" instead.
- *   - BUY_ONLINE shows the "Buy now" buttons. Set it to false whenever the
- *     shop on the web app is shut, because the buy page is not there then.
+ *   - BUY_ONLINE, in lib/online-courses.ts, shows the "Buy now" buttons.
  *   - Prices are also in lib/prices.js in the training app. Change both.
  *   - Prices were set by the director on 27 and 28 December 2026.
  *   - It is awareness training. Never say it makes anyone ready to use an
@@ -26,8 +26,6 @@ import { STARTER_PACK, onlineCoursePath } from "@/lib/online-courses";
  */
 const WEB_APP_OPEN = true;
 const WEB_APP_URL = "https://learn.lionrms.uk";
-const BUY_ONLINE = true;
-const BUY_URL = `${WEB_APP_URL}/buy`;
 
 const PATH = trainingCoursePath("online-courses");
 const ENQUIRY_HREF = "/contact?service=training";
@@ -169,14 +167,25 @@ export default function OnlineCoursesPage() {
             <p className={`mt-3 max-w-2xl ${para}`}>All four are written for offices, shops and similar workplaces in England and Wales.</p>
             <div className="mt-7 grid gap-6 md:grid-cols-2">
               {COURSES.map((c) => (
-                <div key={c.name} className={`${card} flex flex-col`}>
+                <div key={c.name} className="flex h-full flex-col overflow-hidden rounded-[18px] border border-slate-200 bg-white shadow-sm">
+                  <div className="aspect-[16/7] overflow-hidden [&>svg]:h-full"><OnlineCourseArt slug={c.slug} /></div>
+                  <div className="flex flex-1 flex-col p-5 sm:p-7">
                   <h3 className="text-xl font-bold leading-snug text-navy-900">
                     <Link href={onlineCoursePath(c.slug)} className="underline decoration-slate-300 underline-offset-4 hover:decoration-teal-600">{c.name}</Link>
                   </h3>
                   <p className="mt-1.5 font-semibold text-teal-800">{c.who}</p>
                   <ul className={`${ticks} mb-5`}>{c.points.map((p) => <Tick key={p}>{p}</Tick>)}</ul>
                   {c.not && <p className="mb-5 text-base leading-relaxed text-slate-700">{c.not}</p>}
-                  <p className="mt-auto border-t border-slate-100 pt-4 text-base text-slate-600">{c.where}</p>
+                  <p className="mt-auto border-t border-slate-100 pt-4 text-navy-900">
+                    <span className="text-4xl font-extrabold">£{getOnlineCourse(c.slug)?.price}</span>{" "}
+                    <span className="text-base text-slate-700">plus VAT a person</span>
+                  </p>
+                  <p className="mt-1 text-base text-slate-600">{c.where}</p>
+                  <div className="mt-4 flex flex-wrap items-center gap-5">
+                    {BUY_ONLINE && <a href={BUY_URL} aria-label={`Buy now: ${c.name}`} className="inline-flex min-h-11 items-center rounded-full bg-teal-700 px-6 py-2.5 text-base font-bold text-white transition hover:bg-teal-800">Buy now</a>}
+                    <Link href={onlineCoursePath(c.slug)} aria-label={`See the course: ${c.name}`} className="text-base font-bold text-teal-800 underline decoration-teal-800/30 underline-offset-4 hover:decoration-teal-800">See the course</Link>
+                  </div>
+                  </div>
                 </div>
               ))}
             </div>

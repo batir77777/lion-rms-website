@@ -9,17 +9,15 @@ import FaqAccordion from "@/components/FaqAccordion";
 import { DEFAULT_OG_IMAGE, buildFaqPageSchema } from "@/lib/content-jsonld";
 import { SITE, SITE_URL } from "@/lib/site";
 import { TRAINING_PATH } from "@/lib/training";
-import { ONLINE_COURSES, STARTER_PACK, getOnlineCourse, onlineCoursePath } from "@/lib/online-courses";
+import { BUY_ONLINE, BUY_URL, ONLINE_COURSES, STARTER_PACK, getOnlineCourse, onlineCoursePath } from "@/lib/online-courses";
 
 /*
  * One page per online course. All the wording is in lib/online-courses.ts,
  * with the rules for editing it.
  *
- * If the shop on the web app is ever shut, set BUY_ONLINE to false here and in
- * app/training/online-courses/page.tsx: the buy page is not there then.
+ * If the shop on the web app is ever shut, set BUY_ONLINE to false in
+ * lib/online-courses.ts.
  */
-const BUY_ONLINE = true;
-const BUY_URL = "https://learn.lionrms.uk/buy";
 const ENQUIRY_HREF = "/contact?service=training";
 const HUB = "/training/online-courses";
 
