@@ -34,7 +34,7 @@ const PATH = trainingCoursePath("online-courses");
 const ENQUIRY_HREF = "/contact?service=training";
 const TITLE = "Online Fire, Health & Safety and Legionella Training";
 const DESCRIPTION =
-  "Online awareness courses for offices, shops and similar workplaces: fire marshal, fire safety for all staff, health and safety basics, and Legionella.";
+  "Online awareness courses for all kinds of workplaces: fire marshal, fire safety for all staff, health and safety basics, and Legionella.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -118,7 +118,7 @@ const FAQS = [
   { q: "Can I buy a course for myself?", a: "Online buying is for businesses and other organisations. If you are a private person, please contact us instead." },
   { q: "Do staff need to install anything?", a: "No. The web app opens in an ordinary web browser on a phone or computer. The version for your own computers is a set of files that opens in Microsoft Edge or Google Chrome." },
   { q: "How long does the fire marshal course take?", a: "Allow about one hour for each person. This is our estimate, and people can stop and come back." },
-  { q: "Is it right for our workplace?", a: "It suits offices, shops and similar workplaces. If you run a care home, clinic, hospital or another specialist building, please ask us. We can help you to choose training that fits." },
+  { q: "Is it right for our workplace?", a: "Yes, for most workplaces. The courses teach the basics that offices, shops, schools, cafés, hotels, workshops, warehouses and others share. Every workplace must also train staff in its own risks and procedures. In care homes, clinics and hospitals this matters even more, because the fire plan and water checks are often different. Ask us and we can help with that part too." },
   { q: "Do people get a certificate?", a: "Yes, when they finish the course and pass the test. It is a Lion RMS certificate of completion for awareness training. It is not a qualification." },
   { q: "Who checks the advice in the courses?", a: "It is checked by a chartered safety practitioner (CMIOSH) who also works as a fire engineer (MIFireE). The lessons were made with the help of AI tools, and the videos use a computer-generated voice." },
   { q: "Can you train our staff in person instead?", a: "Yes. We also run practical workplace sessions at your premises, including fire marshal training. Tell us what you need when you enquire." },
@@ -158,7 +158,7 @@ export default function OnlineCoursesPage() {
         <div className="mx-auto max-w-7xl space-y-16 px-5 sm:px-6">
           <div id="courses" className="scroll-mt-28">
             <h2 className={h2}>Choose a course</h2>
-            <p className={`mt-3 max-w-2xl ${para}`}>All four are written for offices, shops and similar workplaces in England and Wales. They are awareness courses, to use alongside your own fire drills, practical training and risk assessments.</p>
+            <p className={`mt-3 max-w-2xl ${para}`}>For all kinds of workplaces in England and Wales, and for everyone from new starters to managers. They are awareness courses, to use alongside your own fire drills, practical training and risk assessments.</p>
             <div className="mt-7 grid gap-6 md:grid-cols-2">
               {COURSES.map((c) => (
                 <div key={c.name} className="flex h-full flex-col overflow-hidden rounded-[18px] border border-slate-200 bg-white shadow-sm">

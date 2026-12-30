@@ -57,7 +57,7 @@ const CHECKED =
   "A chartered safety practitioner (CMIOSH) who also works as a fire engineer (MIFireE). The lessons were made with the help of AI tools, and the videos use a computer-generated voice.";
 const CERTIFICATE =
   "Yes, when they finish the course and pass the test. It is a Lion RMS certificate of completion for awareness training, with a number that anyone can check online. It is not a qualification.";
-const RIGHT = { q: "Is it right for our workplace?", a: "It suits offices, shops and similar workplaces. If you run a care home, clinic, hospital or another specialist building, please ask us. We can help you to choose training that fits." };
+const RIGHT = { q: "Is it right for our workplace?", a: "Yes, for most workplaces. The courses teach the basics that offices, shops, schools, cafés, hotels, workshops, warehouses and others share. Every workplace must also train staff in its own risks and procedures. In care homes, clinics and hospitals this matters even more, because the fire plan and water checks are often different. Ask us and we can help with that part too." };
 const BUY =
   "Press Buy now, choose the course and the number of people, and pay by card. We email you when the payment has gone through. You then sign in with an emailed link and add your staff. Online buying is for businesses and other organisations.";
 const FIRE_LAW =
@@ -70,9 +70,9 @@ export const ONLINE_COURSES: readonly OnlineCourse[] = [
     heading: "Fire marshal training online",
     metaTitle: "Fire Marshal Training Online, £20 + VAT",
     metaDescription:
-      "Online fire marshal and fire warden awareness training for offices and shops. Nine video lessons, a test and a certificate. £20 plus VAT a person.",
+      "Online fire marshal and fire warden awareness training for all kinds of workplaces. Nine video lessons, a test and a certificate. £20 plus VAT a person.",
     intro:
-      "Awareness training for fire marshals and fire wardens in offices, shops and similar workplaces. Your staff learn on a phone or computer, at a time that suits you.",
+      "Awareness training for fire marshals and fire wardens in all kinds of workplaces. Your staff learn on a phone or computer, at a time that suits you.",
     price: 20,
     audience: "Fire marshals and fire wardens",
     who: [
@@ -127,12 +127,12 @@ export const ONLINE_COURSES: readonly OnlineCourse[] = [
     heading: "Fire safety training for staff, online",
     metaTitle: "Online Fire Safety Training for Staff, £10 + VAT",
     metaDescription:
-      "Online fire safety awareness training for all staff and new starters in offices and shops. Five video lessons, a test and a certificate. £10 plus VAT a person.",
+      "Online fire safety awareness training for all staff, in all kinds of workplaces. Five video lessons, a test and a certificate. £10 plus VAT a person.",
     intro:
       "Fire safety awareness for everyone at work, including new starters. Five short lessons on preventing a fire, and on what to do if one starts.",
     price: 10,
     audience: "All employees, including new starters",
-    who: ["New starters, as part of their induction", "All staff in offices, shops and similar workplaces", "People who need a refresher"],
+    who: ["New starters, as part of their induction", "All staff, in all kinds of workplaces", "People who need a refresher"],
     lessons: [
       { title: "Your part in fire safety", learn: "What is expected of you, and what to find out at your workplace" },
       { title: "Stopping a fire before it starts", learn: "Everyday things that cause fires, and how to put them right" },
@@ -172,12 +172,12 @@ export const ONLINE_COURSES: readonly OnlineCourse[] = [
     heading: "Health and safety training for staff, online",
     metaTitle: "Online Health & Safety Training for Staff, £10 + VAT",
     metaDescription:
-      "Online health and safety awareness training for staff and new starters in offices and shops. Five video lessons, a test and a certificate. £10 plus VAT a person.",
+      "Online health and safety awareness training for staff in all kinds of workplaces. Five video lessons, a test and a certificate. £10 plus VAT a person.",
     intro:
       "Health and safety awareness for everyone at work, including new starters. Five short lessons on spotting hazards, working safely and getting help.",
     price: 10,
     audience: "All employees, including new starters",
-    who: ["New starters, as part of their induction", "All staff in offices, shops and similar workplaces", "People who need a refresher"],
+    who: ["New starters, as part of their induction", "All staff, in all kinds of workplaces", "People who need a refresher"],
     lessons: [
       { title: "Your part, and your employer’s part", learn: "Who must do what, and when to stop and ask" },
       { title: "Spot it, sort it, report it", learn: "Noticing what could cause harm, and what to do about it" },
@@ -217,10 +217,10 @@ export const ONLINE_COURSES: readonly OnlineCourse[] = [
     metaDescription:
       "Online Legionella awareness training for people who help look after hot and cold water. Five video lessons, a test and a certificate. £15 plus VAT a person.",
     intro:
-      "For people who help to look after the hot and cold water in offices, shops and similar buildings. Learn where legionella grows, which simple checks matter, and when to report a problem.",
+      "For people who help to look after the hot and cold water in a building. Learn where legionella grows, which simple checks matter, and when to report a problem.",
     price: 15,
     audience: "Caretakers, facilities staff and others who help to look after hot and cold water",
-    who: ["Caretakers and facilities staff", "Office and shop managers", "Anyone who runs taps, takes temperatures or keeps the water records"],
+    who: ["Caretakers and facilities staff", "Building, office and shop managers", "Anyone who runs taps, takes temperatures or keeps the water records"],
     lessons: [
       { title: "What legionella is", learn: "How people become ill, and who is more at risk" },
       { title: "Where it grows", learn: "Places and conditions that help it to grow and spread" },
