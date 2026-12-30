@@ -119,10 +119,7 @@ export default async function OnlineCoursePage({ params }: Props) {
               <div id="who-it-is-for" className="scroll-mt-28">
                 <h2 className={h2}>Who it is for</h2>
                 <Ticks items={c.who} />
-              </div>
-              <div id="limits" className="scroll-mt-28">
-                <h2 className={h2}>What it does not do</h2>
-                <Ticks items={c.notFor} />
+                <p className={`mt-4 ${para}`}>This is an awareness course, to use alongside your own workplace instructions, practical training and risk assessments.</p>
               </div>
             </div>
 

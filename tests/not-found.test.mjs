@@ -236,7 +236,7 @@ describe("The 404 stays out of the sitemap and out of search", () => {
       // images in place of plain teal bands. Two new pictures on the page is
       // something a reader notices, which is the test for moving a date.
       "/services/manufacturing-industrial-safety": ["2026-12-25", "438d29b9a84efc98"],
-      "/services/health-safety-training": ["2026-12-30", "e9277874e0a4a4df"],
+      "/services/health-safety-training": ["2026-12-30", "4e9ffd929dbfb2f0"],
       "/services/compliance-support": ["2026-12-25", "c27b123913695655"],
       "/sectors": ["2026-12-16", "94d97931629144fe"],
       "/sectors/residential-blocks-hmos": ["2026-12-15", "45e7dceb5cfd4377"],
@@ -263,12 +263,12 @@ describe("The 404 stays out of the sitemap and out of search", () => {
       "/compliance-platform": ["2026-12-25", "c3d54651992c3320"],
       "/training": ["2026-12-30", "53d89095b71c52a2"],
       // Online training page, 2026-12-28; Buy now added 2026-12-29.
-      "/training/online-courses": ["2026-12-30", "37db1c5bf03fb018"],
+      "/training/online-courses": ["2026-12-30", "b88b3585443eea59"],
       // One page for each online course, 2026-12-30.
-      "/training/online-courses/fire-marshal-training": ["2026-12-30", "47fd1ba03a57b632"],
-      "/training/online-courses/fire-safety-training": ["2026-12-30", "b32099ff3ae55cc6"],
-      "/training/online-courses/health-and-safety-training": ["2026-12-30", "8514801760cc0463"],
-      "/training/online-courses/legionella-awareness-training": ["2026-12-30", "316d28aec39f29e6"],
+      "/training/online-courses/fire-marshal-training": ["2026-12-30", "0e3ec30308f3c467"],
+      "/training/online-courses/fire-safety-training": ["2026-12-30", "9a4f9fc81b03f020"],
+      "/training/online-courses/health-and-safety-training": ["2026-12-30", "1159a658ee74410c"],
+      "/training/online-courses/legionella-awareness-training": ["2026-12-30", "ea960d374e529840"],
       "/training/iosh-managing-safely": ["2026-12-17", "61fef7a2f71097a1"],
       // Legionella Risk Assessment page, 2026-12-14 (draft). The new route and
       // the health-safety card that links to it carry hashes from the sandbox

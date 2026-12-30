@@ -21,7 +21,10 @@ import { BUY_ONLINE, BUY_URL, STARTER_PACK, getOnlineCourse, onlineCoursePath } 
  *   - Prices were set by the director on 27 and 28 December 2026.
  *   - It is awareness training. Never say it makes anyone ready to use an
  *     extinguisher, or that it replaces a drill or a fire risk assessment.
- *   - Each new course says what it leaves out. Keep that next to the course.
+ *   - The director asked on 30 December 2026 for the lists of what the courses
+ *     leave out to come off these pages. The terms of sale in the training app
+ *     keep them. Keep the "alongside" line and the "right for our workplace"
+ *     question here.
  *   - It is not an IOSH course and has no outside approval; claim none.
  */
 const WEB_APP_OPEN = true;
@@ -31,7 +34,7 @@ const PATH = trainingCoursePath("online-courses");
 const ENQUIRY_HREF = "/contact?service=training";
 const TITLE = "Online Fire, Health & Safety and Legionella Training";
 const DESCRIPTION =
-  "Online awareness courses for offices, shops and similar workplaces: fire marshal, fire safety for all staff, health and safety basics, and Legionella.";
+  "Online awareness courses for all kinds of workplaces: fire marshal, fire safety for all staff, health and safety basics, and Legionella.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -41,7 +44,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [DEFAULT_OG_IMAGE] },
 };
 
-const COURSES: { name: string; slug: string; who: string; points: string[]; not?: string; where: string }[] = [
+const COURSES: { name: string; slug: string; who: string; points: string[]; where: string }[] = [
   {
     name: "Fire marshal and fire extinguisher awareness",
     slug: "fire-marshal-training",
@@ -73,7 +76,6 @@ const COURSES: { name: string; slug: string; who: string; points: string[]; not?
       "A 10-question test",
       "Spotting hazards, slips and trips, everyday tasks, and what to do after an accident",
     ],
-    not: "It has no lessons on asbestos, noise, vibration, machinery, driving for work or lifting people.",
     where: "On the web app only",
   },
   {
@@ -85,7 +87,6 @@ const COURSES: { name: string; slug: string; who: string; points: string[]; not?
       "A 10-question test",
       "Where legionella grows, simple checks and records, and when to report a problem",
     ],
-    not: "It is not enough for cooling towers, spa pools, hospitals, care homes or dental surgeries.",
     where: "On the web app only",
   },
 ];
@@ -112,19 +113,12 @@ const STEPS = [
   { name: "Your staff learn", desc: "They can stop and come back later. Everyone who finishes the course and passes the test gets a certificate." },
 ];
 
-const LIMITS = [
-  "It does not replace your risk assessments, fire drills or your own instructions to staff.",
-  "It does not replace showing people their own job and workplace, or practical training for lifting, machinery, ladders or dangerous substances.",
-  "It does not make anyone ready to use a fire extinguisher. That needs practical training.",
-  "The Legionella course does not train anyone to do a legionella risk assessment, take samples, treat water or be the responsible person.",
-  "It is not for care homes, hospitals, high-rise or high-risk buildings.",
-];
-
 const FAQS = [
   { q: "What happens after I buy online?", a: "We email you when the payment has gone through. Type your email address on the sign-in page and we send you a link, so you do not need a password. Then add your staff. You have 12 months to use the places you buy." },
   { q: "Can I buy a course for myself?", a: "Online buying is for businesses and other organisations. If you are a private person, please contact us instead." },
   { q: "Do staff need to install anything?", a: "No. The web app opens in an ordinary web browser on a phone or computer. The version for your own computers is a set of files that opens in Microsoft Edge or Google Chrome." },
   { q: "How long does the fire marshal course take?", a: "Allow about one hour for each person. This is our estimate, and people can stop and come back." },
+  { q: "Is it right for our workplace?", a: "Yes, for most workplaces. The courses teach the basics that offices, shops, schools, cafés, hotels, workshops, warehouses and others share. Every workplace must also train staff in its own risks and procedures. In care homes, clinics and hospitals this matters even more, because the fire plan and water checks are often different. Ask us and we can help with that part too." },
   { q: "Do people get a certificate?", a: "Yes, when they finish the course and pass the test. It is a Lion RMS certificate of completion for awareness training. It is not a qualification." },
   { q: "Who checks the advice in the courses?", a: "It is checked by a chartered safety practitioner (CMIOSH) who also works as a fire engineer (MIFireE). The lessons were made with the help of AI tools, and the videos use a computer-generated voice." },
   { q: "Can you train our staff in person instead?", a: "Yes. We also run practical workplace sessions at your premises, including fire marshal training. Tell us what you need when you enquire." },
@@ -164,7 +158,7 @@ export default function OnlineCoursesPage() {
         <div className="mx-auto max-w-7xl space-y-16 px-5 sm:px-6">
           <div id="courses" className="scroll-mt-28">
             <h2 className={h2}>Choose a course</h2>
-            <p className={`mt-3 max-w-2xl ${para}`}>All four are written for offices, shops and similar workplaces in England and Wales.</p>
+            <p className={`mt-3 max-w-2xl ${para}`}>For all kinds of workplaces in England and Wales, and for everyone from new starters to managers. They are awareness courses, to use alongside your own fire drills, practical training and risk assessments.</p>
             <div className="mt-7 grid gap-6 md:grid-cols-2">
               {COURSES.map((c) => (
                 <div key={c.name} className="flex h-full flex-col overflow-hidden rounded-[18px] border border-slate-200 bg-white shadow-sm">
@@ -175,7 +169,6 @@ export default function OnlineCoursesPage() {
                   </h3>
                   <p className="mt-1.5 font-semibold text-teal-800">{c.who}</p>
                   <ul className={`${ticks} mb-5`}>{c.points.map((p) => <Tick key={p}>{p}</Tick>)}</ul>
-                  {c.not && <p className="mb-5 text-base leading-relaxed text-slate-700">{c.not}</p>}
                   <p className="mt-auto border-t border-slate-100 pt-4 text-navy-900">
                     <span className="text-4xl font-extrabold">£{getOnlineCourse(c.slug)?.price}</span>{" "}
                     <span className="text-base text-slate-700">plus VAT a person</span>
@@ -298,11 +291,6 @@ export default function OnlineCoursesPage() {
             <Link href="/downloads" className="mt-3 inline-flex min-h-12 items-center text-base font-semibold text-navy-900 underline decoration-slate-400 underline-offset-4">
               See the free downloads
             </Link>
-          </div>
-
-          <div id="limits" className="scroll-mt-28 max-w-3xl">
-            <h2 className={h2}>What it does not do</h2>
-            <ul className={ticks}>{LIMITS.map((l) => <Tick key={l}>{l}</Tick>)}</ul>
           </div>
 
           <div id="faq" className="scroll-mt-28 max-w-3xl">

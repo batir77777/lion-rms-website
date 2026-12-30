@@ -55,7 +55,7 @@ const CONSULT: NextStep = {
 
 const FIRE_TRAINING: NextStep = {
   title: "Do your fire marshals know what to do?",
-  text: "Online awareness training for fire marshals and wardens in offices, shops and similar workplaces, with a test and a certificate.",
+  text: "Online awareness training for fire marshals and wardens in all kinds of workplaces, with a test and a certificate.",
   href: "/training/online-courses/fire-marshal-training",
   cta: "Fire marshal training online",
 };
