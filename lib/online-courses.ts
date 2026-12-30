@@ -11,6 +11,8 @@
 //     /training/online-courses. Change all three.
 //   - Awareness training only. Never claim outside approval, a qualification,
 //     or that anyone is ready to use an extinguisher.
+//   - STARTER_PACK is for clients on the paid version of the web app, which
+//     includes everyone who buys online. It is on the manager's page there.
 //   - The templates are free to everyone. Never call them a gift for buyers.
 
 export interface OnlineCourse {
@@ -32,6 +34,19 @@ export interface OnlineCourse {
   faqs: { q: string; a: string }[];
   related: { label: string; href: string }[];
 }
+
+export const STARTER_PACK = {
+  title: "Free starter pack with every order",
+  body: "Your manager can download it after signing in, to print or to change in Word.",
+  items: [
+    "A first-day checklist for new staff",
+    "A training record, and a chart of who needs which training",
+    "A fire marshal cover chart",
+    "A fire card to fill in and put on the wall",
+    "A training plan for the year",
+    "Six five-minute team talks",
+  ],
+};
 
 const CHECKED =
   "A chartered safety practitioner (CMIOSH) who also works as a fire engineer (MIFireE). The lessons were made with the help of AI tools, and the videos use a computer-generated voice.";

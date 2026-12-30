@@ -9,7 +9,7 @@ import FaqAccordion from "@/components/FaqAccordion";
 import { DEFAULT_OG_IMAGE, buildFaqPageSchema } from "@/lib/content-jsonld";
 import { SITE, SITE_URL } from "@/lib/site";
 import { TRAINING_PATH } from "@/lib/training";
-import { ONLINE_COURSES, getOnlineCourse, onlineCoursePath } from "@/lib/online-courses";
+import { ONLINE_COURSES, STARTER_PACK, getOnlineCourse, onlineCoursePath } from "@/lib/online-courses";
 
 /*
  * One page per online course. All the wording is in lib/online-courses.ts,
@@ -134,6 +134,9 @@ export default async function OnlineCoursePage({ params }: Props) {
                 <p className="mt-2 text-3xl font-extrabold text-navy-900">£{c.price}</p>
                 <p className="mt-1 text-base text-slate-700">plus VAT a person, with the certificate</p>
                 <p className="mt-4 text-base leading-relaxed text-slate-700">10% off when you buy 25 or more places in one order, in any mix of our online courses.</p>
+                <p className="mt-3 text-base leading-relaxed text-slate-700">
+                  <a href="#starter-pack" className="font-semibold text-navy-900 underline decoration-slate-400 underline-offset-4">{STARTER_PACK.title}</a>
+                </p>
                 <div className="mt-5 flex flex-col items-start gap-1">
                   {BUY_ONLINE && <a href={BUY_URL} className={buyButton}>Buy now</a>}
                   <Link href={ENQUIRY_HREF} className={textLink}>Ask a question first</Link>
@@ -150,6 +153,12 @@ export default async function OnlineCoursePage({ params }: Props) {
                 <figcaption className="mt-3 text-base text-slate-700">A lesson from the fire marshal course on a phone.</figcaption>
               </figure>
             </aside>
+          </div>
+
+          <div id="starter-pack" className="scroll-mt-28 max-w-3xl">
+            <h2 className={h2}>{STARTER_PACK.title}</h2>
+            <p className={`mt-3 ${para}`}>{STARTER_PACK.body}</p>
+            <Ticks items={STARTER_PACK.items} />
           </div>
 
           <div id="free-templates" className="scroll-mt-28">
