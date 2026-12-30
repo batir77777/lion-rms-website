@@ -221,7 +221,7 @@ describe("The 404 stays out of the sitemap and out of search", () => {
      */
     const { AUTHORED_PAGE_DATES, AUTHORED_ROUTES } = await import("../lib/page-dates");
     const EXPECTED = {
-      "/": ["2026-12-29", "012d7d6aaf934725"],
+      "/": ["2026-12-29", "7fca942ed338b8ed"],
       "/about": ["2026-12-25", "b367386c7c2c0b0a"],
       "/services": ["2026-12-25", "2bb7ddbdfe051620"],
       "/services/fire-safety": ["2026-12-25", "bfeffc29d1d4036c"],
@@ -261,9 +261,9 @@ describe("The 404 stays out of the sitemap and out of search", () => {
       // the sandbox build and are subject to the same re-record.
       // Compliance Platform page, 2026-12-25. Hashes re-recorded for the new header item.
       "/compliance-platform": ["2026-12-25", "c3d54651992c3320"],
-      "/training": ["2026-12-30", "aedfece61b0211a9"],
+      "/training": ["2026-12-30", "53d89095b71c52a2"],
       // Online training page, 2026-12-28; Buy now added 2026-12-29.
-      "/training/online-courses": ["2026-12-30", "7d9683d88cd6fd65"],
+      "/training/online-courses": ["2026-12-30", "37db1c5bf03fb018"],
       // One page for each online course, 2026-12-30.
       "/training/online-courses/fire-marshal-training": ["2026-12-30", "47fd1ba03a57b632"],
       "/training/online-courses/fire-safety-training": ["2026-12-30", "b32099ff3ae55cc6"],
