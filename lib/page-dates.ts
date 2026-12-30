@@ -482,7 +482,7 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   },
   "/training": {
     lastModified: "2026-12-30",
-    contentHash: "0d4a23488eeb5c06",
+    contentHash: "886dbab4c12db34c",
     source: "8991d08 — online training card now says courses can be bought online",
   },
   "/training/online-courses": {

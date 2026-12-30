@@ -261,7 +261,7 @@ describe("The 404 stays out of the sitemap and out of search", () => {
       // the sandbox build and are subject to the same re-record.
       // Compliance Platform page, 2026-12-25. Hashes re-recorded for the new header item.
       "/compliance-platform": ["2026-12-25", "c3d54651992c3320"],
-      "/training": ["2026-12-30", "0d4a23488eeb5c06"],
+      "/training": ["2026-12-30", "886dbab4c12db34c"],
       // Online training page, 2026-12-28; Buy now added 2026-12-29.
       "/training/online-courses": ["2026-12-30", "ea66c848aea5bac1"],
       // One page for each online course, 2026-12-30.
