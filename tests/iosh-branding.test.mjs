@@ -111,7 +111,8 @@ describe("Terminology and claims", () => {
     const banned = [/£\s?\d/, /\b\d+\s?(day|days|hour|hours)\b/i, /same[- ]day/i, /\b(January|February|March|April|May|June|July|August|September|October|November|December) 20\d\d\b/];
     // The director asked on 29 December 2026 for our own online courses to show
     // their prices on /training. Only those cards may, and only the real prices.
-    const cards = ONLINE_COURSES.map((c) => `£${c.price} plus VAT a person`);
+    // Private people can buy since 30 December 2026, so the price with VAT is there too.
+    const cards = ONLINE_COURSES.map((c) => `£${c.price} plus VAT a person (£${(c.price * 120) / 100} including VAT)`);
     for (const route of TRAINING_ROUTES) {
       let text = visibleText(html(route)).replace(/\s+/g, " ").replace(/£ (?=\d)/g, "£");
       if (route === "training") for (const c of cards) { assert.ok(text.includes(c), `${route} is missing ${c}`); text = text.replace(c, " "); }
