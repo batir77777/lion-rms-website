@@ -262,8 +262,8 @@ describe("The 404 stays out of the sitemap and out of search", () => {
       // Compliance Platform page, 2026-12-25. Hashes re-recorded for the new header item.
       "/compliance-platform": ["2026-12-25", "c3d54651992c3320"],
       "/training": ["2026-12-28", "c840f129633ca375"],
-      // Online training page, 2026-12-28. Its hash and the /training hash are still to be recorded from CI.
-      "/training/online-courses": ["2026-12-28", "0000000000000000"],
+      // Online training page, 2026-12-28; Buy now added 2026-12-29. The /training hash is still to be recorded from CI.
+      "/training/online-courses": ["2026-12-29", "cccdf10d4152c9a4"],
       "/training/iosh-managing-safely": ["2026-12-17", "61fef7a2f71097a1"],
       // Legionella Risk Assessment page, 2026-12-14 (draft). The new route and
       // the health-safety card that links to it carry hashes from the sandbox

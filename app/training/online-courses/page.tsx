@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import ServiceHero from "@/components/ServiceHero";
 import EnquiryBand from "@/components/EnquiryBand";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
@@ -13,6 +14,9 @@ import { trainingCoursePath, TRAINING_PATH } from "@/lib/training";
  * Copy discipline:
  *   - WEB_APP_OPEN shows the sign-in button. Set it to false to show
  *     "Opening soon" instead.
+ *   - BUY_ONLINE shows the "Buy now" buttons. Set it to false whenever the
+ *     shop on the web app is shut, because the buy page is not there then.
+ *   - Prices are also in lib/prices.js in the training app. Change both.
  *   - Prices were set by the director on 27 and 28 December 2026.
  *   - It is awareness training. Never say it makes anyone ready to use an
  *     extinguisher, or that it replaces a drill or a fire risk assessment.
@@ -21,6 +25,8 @@ import { trainingCoursePath, TRAINING_PATH } from "@/lib/training";
  */
 const WEB_APP_OPEN = true;
 const WEB_APP_URL = "https://learn.lionrms.uk";
+const BUY_ONLINE = true;
+const BUY_URL = `${WEB_APP_URL}/buy`;
 
 const PATH = trainingCoursePath("online-courses");
 const ENQUIRY_HREF = "/contact?service=training";
@@ -97,9 +103,9 @@ const SCREENS = [
 ];
 
 const STEPS = [
-  { name: "Tell us what you need", desc: "How many people, which course, and whether you want your own floor plan." },
-  { name: "Agree and pay", desc: "You get a short written agreement and an invoice." },
-  { name: "We set it up", desc: "If you want your own plan, we draw it, check it at your building and ask you to confirm it." },
+  { name: "Choose your courses", desc: "Buy online now. If you want your own floor plan, or the course as files, ask us first." },
+  { name: "Pay", desc: "Pay online by card, or order through us with a short written agreement. You get an invoice either way." },
+  { name: "Add your staff", desc: "You add the people who need training. If you want your own plan, we draw it, check it at your building and ask you to confirm it." },
   { name: "Your staff learn", desc: "They can stop and come back later. Everyone who finishes the course and passes the test gets a certificate." },
 ];
 
@@ -112,6 +118,8 @@ const LIMITS = [
 ];
 
 const FAQS = [
+  { q: "What happens after I buy online?", a: "We email you when the payment has gone through. You sign in with your email address and an authenticator app on your phone, then add your staff. You have 12 months to use the places you buy." },
+  { q: "Can I buy a course for myself?", a: "Online buying is for businesses and other organisations. If you are a private person, please contact us instead." },
   { q: "Do staff need to install anything?", a: "No. The web app opens in an ordinary web browser on a phone or computer. The version for your own computers is a set of files that opens in Microsoft Edge or Google Chrome." },
   { q: "How long does the fire marshal course take?", a: "Allow about one hour for each person. This is our estimate, and people can stop and come back." },
   { q: "Do people get a certificate?", a: "Yes, when they finish the course and pass the test. It is a Lion RMS certificate of completion for awareness training. It is not a qualification." },
@@ -144,8 +152,8 @@ export default function OnlineCoursesPage() {
         title="Online safety training for your staff"
         body="Short video lessons, a test and a certificate, in fire safety, health and safety and Legionella awareness."
         crumbs={[{ name: "Home", href: "/" }, { name: "Training", href: TRAINING_PATH }, { name: "Online training" }]}
-        primaryHref={ENQUIRY_HREF}
-        primaryLabel="Enquire about online training"
+        primaryHref={BUY_ONLINE ? BUY_URL : ENQUIRY_HREF}
+        primaryLabel={BUY_ONLINE ? "Buy now" : "Enquire about online training"}
         accent
       />
 
@@ -232,6 +240,22 @@ export default function OnlineCoursesPage() {
             <p className={`mt-5 max-w-3xl ${para}`}>
               <strong className="font-bold text-navy-900">Larger groups:</strong> 10% off the course prices when you buy 25 or more places in one order, in any mix of courses. This does not apply to the floor plan and virtual drill.
             </p>
+            {BUY_ONLINE && (
+              <div className="mt-7 max-w-3xl rounded-[18px] border border-teal-200 bg-teal-50/60 p-5 sm:p-7">
+                <h3 className="text-xl font-bold text-navy-900">Buy the courses online</h3>
+                <p className={`mt-2 ${para}`}>
+                  For businesses and other organisations. Choose the courses and the number of people, then pay by card. VAT is added before you pay.
+                </p>
+                <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
+                  <a href={BUY_URL} className="inline-flex min-h-12 items-center rounded-full bg-teal-700 px-8 py-3 text-base font-bold text-white transition hover:bg-teal-800">
+                    Buy now
+                  </a>
+                  <Link href={ENQUIRY_HREF} className="inline-flex min-h-12 items-center text-base font-semibold text-navy-900 underline decoration-slate-400 underline-offset-4">
+                    Ask about a floor plan and drill
+                  </Link>
+                </div>
+              </div>
+            )}
           </div>
 
           <div id="how-it-works" className="scroll-mt-28">
