@@ -412,12 +412,12 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   // dishonesty this registry exists to prevent.
   "/services/health-safety-training": {
     lastModified: "2026-12-30",
-    contentHash: "e193159939d2d658",
+    contentHash: "e9277874e0a4a4df",
     source: "8991d08 — online training for staff added",
   },
   "/services/legionella-risk-assessment": {
     lastModified: "2026-12-30",
-    contentHash: "95e9e1e9ecfe680a",
+    contentHash: "5ce8f8639819fde0",
     source: "8991d08 — link to the online Legionella awareness course added",
   },
   "/services/compliance-support": {
@@ -482,32 +482,32 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   },
   "/training": {
     lastModified: "2026-12-30",
-    contentHash: "c840f129633ca375",
+    contentHash: "0d4a23488eeb5c06",
     source: "8991d08 — online training card now says courses can be bought online",
   },
   "/training/online-courses": {
     lastModified: "2026-12-30",
-    contentHash: "7679cd5e4b2d173d",
+    contentHash: "ea66c848aea5bac1",
     source: "8991d08 — links to a page for each course, and a free checklists section",
   },
   "/training/online-courses/fire-marshal-training": {
     lastModified: "2026-12-30",
-    contentHash: "0000000000000000",
+    contentHash: "262859b83e558f6e",
     source: "8991d08 — new page",
   },
   "/training/online-courses/fire-safety-training": {
     lastModified: "2026-12-30",
-    contentHash: "0000000000000000",
+    contentHash: "7f2e90034aecd546",
     source: "8991d08 — new page",
   },
   "/training/online-courses/health-and-safety-training": {
     lastModified: "2026-12-30",
-    contentHash: "0000000000000000",
+    contentHash: "36eb02308b8483d6",
     source: "8991d08 — new page",
   },
   "/training/online-courses/legionella-awareness-training": {
     lastModified: "2026-12-30",
-    contentHash: "0000000000000000",
+    contentHash: "3936c5f4ab49351e",
     source: "8991d08 — new page",
   },
   "/training/iosh-managing-safely": {

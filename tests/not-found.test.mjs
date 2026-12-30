@@ -236,7 +236,7 @@ describe("The 404 stays out of the sitemap and out of search", () => {
       // images in place of plain teal bands. Two new pictures on the page is
       // something a reader notices, which is the test for moving a date.
       "/services/manufacturing-industrial-safety": ["2026-12-25", "438d29b9a84efc98"],
-      "/services/health-safety-training": ["2026-12-30", "e193159939d2d658"],
+      "/services/health-safety-training": ["2026-12-30", "e9277874e0a4a4df"],
       "/services/compliance-support": ["2026-12-25", "c27b123913695655"],
       "/sectors": ["2026-12-16", "94d97931629144fe"],
       "/sectors/residential-blocks-hmos": ["2026-12-15", "45e7dceb5cfd4377"],
@@ -261,20 +261,20 @@ describe("The 404 stays out of the sitemap and out of search", () => {
       // the sandbox build and are subject to the same re-record.
       // Compliance Platform page, 2026-12-25. Hashes re-recorded for the new header item.
       "/compliance-platform": ["2026-12-25", "c3d54651992c3320"],
-      "/training": ["2026-12-30", "c840f129633ca375"],
-      // Online training page, 2026-12-28; Buy now added 2026-12-29. The /training hash is still to be recorded from CI.
-      "/training/online-courses": ["2026-12-30", "7679cd5e4b2d173d"],
+      "/training": ["2026-12-30", "0d4a23488eeb5c06"],
+      // Online training page, 2026-12-28; Buy now added 2026-12-29.
+      "/training/online-courses": ["2026-12-30", "ea66c848aea5bac1"],
       // One page for each online course, 2026-12-30.
-      "/training/online-courses/fire-marshal-training": ["2026-12-30", "0000000000000000"],
-      "/training/online-courses/fire-safety-training": ["2026-12-30", "0000000000000000"],
-      "/training/online-courses/health-and-safety-training": ["2026-12-30", "0000000000000000"],
-      "/training/online-courses/legionella-awareness-training": ["2026-12-30", "0000000000000000"],
+      "/training/online-courses/fire-marshal-training": ["2026-12-30", "262859b83e558f6e"],
+      "/training/online-courses/fire-safety-training": ["2026-12-30", "7f2e90034aecd546"],
+      "/training/online-courses/health-and-safety-training": ["2026-12-30", "36eb02308b8483d6"],
+      "/training/online-courses/legionella-awareness-training": ["2026-12-30", "3936c5f4ab49351e"],
       "/training/iosh-managing-safely": ["2026-12-17", "61fef7a2f71097a1"],
       // Legionella Risk Assessment page, 2026-12-14 (draft). The new route and
       // the health-safety card that links to it carry hashes from the sandbox
       // build; like every other recorded hash they are to be re-recorded from
       // the owner's Windows build in one step.
-      "/services/legionella-risk-assessment": ["2026-12-30", "95e9e1e9ecfe680a"],
+      "/services/legionella-risk-assessment": ["2026-12-30", "5ce8f8639819fde0"],
     };
     assert.equal(Object.keys(EXPECTED).length, 34);
     assert.equal(AUTHORED_ROUTES.length, 34);
