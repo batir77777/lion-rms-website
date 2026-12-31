@@ -167,7 +167,7 @@ export default function Footer() {
               <Link href={CTA_SECONDARY_HREF} className="block text-slate-400 transition hover:text-white">
                 {CTA_SECONDARY_LABEL} &rarr;
               </Link>
-              <a href={LINKEDIN_COMPANY_URL} target="_blank" rel="noopener noreferrer" className="block text-slate-400 transition hover:text-white">
+              <a href={LINKEDIN_COMPANY_URL} target="_blank" rel="noopener noreferrer" className="block text-slate-300 transition hover:text-white">
                 Follow us on LinkedIn &rarr;
               </a>
             </div>

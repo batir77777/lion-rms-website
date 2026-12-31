@@ -49,9 +49,9 @@ export const metadata: Metadata = {
       "Fire engineering, health & safety and fire risk assessment consultancy across London and the Home Counties.",
     images: [
       {
-        url: "/images/hero-banner.jpg",
-        width: 1536,
-        height: 1024,
+        url: "/images/share-card.jpg",
+        width: 1200,
+        height: 630,
         alt: "Lion Risk Management Solutions — Fire Engineering, Health & Safety and Fire Risk Assessment Consultancy in London.",
       },
     ],
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Fire Engineering & Fire Risk Assessment London — Lion RMS",
     description: "Fire engineering, health & safety and fire risk assessment consultancy in London. Book a consultation.",
-    images: ["/images/hero-banner.jpg"],
+    images: ["/images/share-card.jpg"],
   },
   robots: { index: true, follow: true },
 };
