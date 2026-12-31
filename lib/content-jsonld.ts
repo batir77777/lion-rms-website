@@ -27,7 +27,7 @@ import { NEWS_DESK_AUTHOR_ID, EDITORIAL_AUTHOR_ID, EDITORIAL_AUTHOR_NAME } from 
  * materially less likely to be clicked and the absence is invisible during
  * normal browsing.
  */
-export const DEFAULT_OG_IMAGE = "/images/hero-banner.jpg";
+export const DEFAULT_OG_IMAGE = "/images/share-card.jpg";
 
 const publisher = {
   "@type": "Organization",

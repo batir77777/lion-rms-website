@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Logo from "@/components/Logo";
-import { NAV, SITE, CREDENTIALS, COMPANY_INFO_PATH, COVERAGE_FULL, CTA_PRIMARY_LABEL, CTA_SECONDARY_LABEL, CTA_SECONDARY_HREF, FOOTER_SERVICE_LINKS, LION_DIGITAL_URL } from "@/lib/site";
+import { NAV, SITE, CREDENTIALS, COMPANY_INFO_PATH, COVERAGE_FULL, CTA_PRIMARY_LABEL, CTA_SECONDARY_LABEL, CTA_SECONDARY_HREF, FOOTER_SERVICE_LINKS, LINKEDIN_COMPANY_URL, LION_DIGITAL_URL } from "@/lib/site";
 import { KNOWLEDGE_SECTIONS } from "@/components/KnowledgeCentreNav";
 import { KNOWLEDGE_PATH, NEWS_PATH } from "@/lib/knowledge-sections";
 
@@ -167,6 +167,9 @@ export default function Footer() {
               <Link href={CTA_SECONDARY_HREF} className="block text-slate-400 transition hover:text-white">
                 {CTA_SECONDARY_LABEL} &rarr;
               </Link>
+              <a href={LINKEDIN_COMPANY_URL} target="_blank" rel="noopener noreferrer" className="block text-slate-300 transition hover:text-white">
+                Follow us on LinkedIn &rarr;
+              </a>
             </div>
           </div>
         </div>
