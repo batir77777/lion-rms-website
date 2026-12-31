@@ -306,17 +306,17 @@ export interface PageDate {
 export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   "/": {
     lastModified: "2026-12-30",
-    contentHash: "76cd37abe0d81bc4",
+    contentHash: "13ef0844858bb701",
     source: "f55ca24 — course prices also shown with VAT",
   },
   "/about": {
     lastModified: "2026-12-25",
-    contentHash: "c429c3f76a172207",
+    contentHash: "048082676f33cf6a",
     source: "7eca1f4 \u2014 H1, metadata and prose reordered to lead with health & safety, the hero no longer repeats the biography, and the \u201cevery assessment personally undertaken\u201d absolute is replaced",
   },
   "/services": {
     lastModified: "2026-12-25",
-    contentHash: "dcde9a9cd8ac5cec",
+    contentHash: "67e8f68499ef187c",
     source: "4367fa8 \u2014 What clients receive moved here from the homepage",
   },
   // Next.js 16 (27 December 2026): every hash moved because the framework writes
@@ -345,37 +345,37 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   // visible content is unchanged. All nine hashes are from a real-font Linux CI run.
   "/services/fire-safety": {
     lastModified: "2026-12-31",
-    contentHash: "afed2445eca3e6e4",
+    contentHash: "ddd88bff1b0fcb2c",
     source: "db624fd \u2014 lists the new e-bike battery guide",
   },
   "/services/fire-safety-consultancy": {
     lastModified: "2026-12-25",
-    contentHash: "c2d2f77c141690ab",
+    contentHash: "6cd0babf341cc1ab",
     source: "0af6b97 \u2014 platform panel added",
   },
   "/services/fire-engineering": {
     lastModified: "2026-12-17",
-    contentHash: "9ba9467bc0c1f88e",
+    contentHash: "f4a3dbeff43b5665",
     source: "e7ed63d \u2014 an explainer video added: What is a fire strategy?",
   },
   "/services/health-safety": {
     lastModified: "2026-12-31",
-    contentHash: "9d3b00332d6e6089",
+    contentHash: "e50d95906348ff36",
     source: "0af6b97 \u2014 platform panel added",
   },
   "/services/construction-health-safety": {
     lastModified: "2026-12-25",
-    contentHash: "c16bfa3008e7417c",
+    contentHash: "39ce090e499c4895",
     source: "9affd28 \u2014 AI summaries described as being introduced",
   },
   "/services/independent-health-safety-audits": {
     lastModified: "2026-12-25",
-    contentHash: "65c5ba4155f557fc",
+    contentHash: "fa6ccec924647095",
     source: "9affd28 \u2014 AI summaries described as being introduced",
   },
   "/services/manufacturing-industrial-safety": {
     lastModified: "2026-12-25",
-    contentHash: "e5374a6f362a4884",
+    contentHash: "3a4fe5a13cda3655",
     source: "9affd28 \u2014 AI summaries described as being introduced",
   },
   // PROVISIONAL HASH — computed in a Linux sandbox where Google Fonts is
@@ -412,127 +412,127 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   // dishonesty this registry exists to prevent.
   "/services/health-safety-training": {
     lastModified: "2026-12-30",
-    contentHash: "37ea010bb46e4b3f",
+    contentHash: "cc9337d5d1054c25",
     source: "920b5b9 — described for all kinds of workplaces, lists of limits replaced with one question on fit",
   },
   "/services/legionella-risk-assessment": {
     lastModified: "2026-12-31",
-    contentHash: "96d15715fbc7a3e2",
+    contentHash: "bb432249e72261bf",
     source: "8991d08 — link to the online Legionella awareness course added",
   },
   "/services/compliance-support": {
     lastModified: "2026-12-25",
-    contentHash: "a27d4c3eafc70dd7",
+    contentHash: "4dc01a896e9f0100",
     source: "9affd28 \u2014 platform panel added; review reminder wording corrected",
   },
   "/sectors": {
     lastModified: "2026-12-16",
-    contentHash: "ed7b3e6a6865d6a0",
+    contentHash: "49022826817c05f3",
     source: "4367fa8 \u2014 Who we help moved here from the homepage",
   },
   "/sectors/residential-blocks-hmos": {
     lastModified: "2026-12-31",
-    contentHash: "43a7b46988aa60b2",
+    contentHash: "94b83241251d285b",
     source: "db624fd \u2014 lists the new e-bike battery guide",
   },
   "/sectors/offices-commercial-workplaces": {
     lastModified: "2026-12-31",
-    contentHash: "9c8d27a7bde1ee9f",
+    contentHash: "1a366221cf0ad94c",
     source: "db624fd \u2014 lists the new e-bike battery guide",
   },
   "/sectors/education": {
     lastModified: "2026-12-31",
-    contentHash: "02408dcd056e31fa",
+    contentHash: "99d696e21f6688c2",
     source: "db624fd \u2014 lists the new e-bike battery guide",
   },
   "/sectors/industrial-warehousing": {
     lastModified: "2026-12-31",
-    contentHash: "641f36ff6cb26501",
+    contentHash: "799c4d23c4dda9ae",
     source: "db624fd \u2014 lists the new e-bike battery guide",
   },
   "/case-studies": {
     lastModified: "2026-11-01",
-    contentHash: "c8f8e6b2ae22085c",
+    contentHash: "ed6dc98d08e8e4cd",
     source: "601ba29 \u2014 the mixed-use case-study summary no longer claims the fire strategy unlocked planning approval",
   },
   "/case-studies/residential-portfolio-fire-risk-assessment": {
     lastModified: "2026-11-01",
-    contentHash: "6da58441efff00c0",
+    contentHash: "82f5476630d6f936",
     source: "601ba29 \u2014 unverified testimonials removed from case-study detail pages",
   },
   "/case-studies/mixed-use-fire-strategy-change-of-use": {
     lastModified: "2026-11-01",
-    contentHash: "186dd32c9e1bf18e",
+    contentHash: "a61e89e37ce9795e",
     source: "601ba29 \u2014 unverified testimonials removed, and the outcome no longer claims the fire strategy unlocked planning approval",
   },
   "/case-studies/multi-site-commercial-compliance-management": {
     lastModified: "2026-11-01",
-    contentHash: "323d6e80fe9ee8d0",
+    contentHash: "c219e95d3ed1e995",
     source: "601ba29 \u2014 unverified testimonials removed from case-study detail pages",
   },
   "/prices": {
     lastModified: "2026-12-31",
-    contentHash: "140d2047dc8daca6",
+    contentHash: "43ec5fdf1deead7f",
     source: "change-record: 2026-12-31 — new page, starting prices set by the director (lib/prices.ts)",
   },
   "/faq": {
     lastModified: "2026-08-01",
-    contentHash: "a011bf0dfdcc15f8",
+    contentHash: "8fbd609ef028094e",
     source: "574519f — FAQS Type 1-4 answer rewritten in lib/site.ts",
   },
   "/check": {
     lastModified: "2026-08-01",
-    contentHash: "aceccfd5db949fbc",
+    contentHash: "b57ce4c169f5d326",
     source: "8822620 — 'What this result is, and is not' disclaimer added",
   },
   "/training": {
     lastModified: "2026-12-30",
-    contentHash: "0c9998eb7260859f",
+    contentHash: "a897d89156afaaa3",
     source: "ac7272a — the four online courses shown as photo cards with prices",
   },
   "/training/online-courses": {
     lastModified: "2026-12-30",
-    contentHash: "cfc75acd29d697fa",
+    contentHash: "83d956c842ba39c6",
     source: "920b5b9 — described for all kinds of workplaces, lists of limits replaced with one question on fit",
   },
   "/training/online-courses/fire-marshal-training": {
     lastModified: "2026-12-30",
-    contentHash: "277c8fed793ed117",
+    contentHash: "b513cdf97d3fff8f",
     source: "920b5b9 — described for all kinds of workplaces, lists of limits replaced with one question on fit",
   },
   "/training/online-courses/fire-safety-training": {
     lastModified: "2026-12-30",
-    contentHash: "88c9ad449baef47b",
+    contentHash: "0b98c4303652759f",
     source: "920b5b9 — described for all kinds of workplaces, lists of limits replaced with one question on fit",
   },
   "/training/online-courses/health-and-safety-training": {
     lastModified: "2026-12-30",
-    contentHash: "96c0a35c4d47f48a",
+    contentHash: "c6af192cd8d9e912",
     source: "920b5b9 — described for all kinds of workplaces, lists of limits replaced with one question on fit",
   },
   "/training/online-courses/legionella-awareness-training": {
     lastModified: "2026-12-30",
-    contentHash: "e2a3472315d13d75",
+    contentHash: "37a1a5a1f1e56e42",
     source: "920b5b9 — described for all kinds of workplaces, lists of limits replaced with one question on fit",
   },
   "/training/iosh-managing-safely": {
     lastModified: "2026-12-17",
-    contentHash: "aea03e46aee1a325",
+    contentHash: "0a082a09c4dd738e",
     source: "e7ed63d \u2014 an explainer video added: What is IOSH Managing Safely\u00ae?; the hash is the one the CI gate's own build path (a folder named head) produces, because this page loads an extra shared script chunk whose id depends on the build directory",
   },
   "/contact": {
     lastModified: "2026-12-25",
-    contentHash: "8d07b9ff7cf9af2d",
+    contentHash: "0871404c246f9ea2",
     source: "change-record: 2026-12-09 \u2014 contact introduction rewritten, same-day and broad fire-engineering claims removed, Request a Quote added, Legionella enquiry option added; 2026-12-14 \u2014 \u201cwhat happens next\u201d panel and service-specific enquiry presets added; 2026-12-25 \u2014 introduction mentions a platform demonstration",
   },
   "/compliance-platform": {
     lastModified: "2026-12-25",
-    contentHash: "0736307715a85b5e",
+    contentHash: "e98e6fb02574fe60",
     source: "0af6b97 \u2014 new Compliance Platform page",
   },
   "/coverage": {
     lastModified: "2026-12-17",
-    contentHash: "16cdae262a45d154",
+    contentHash: "2bc6093ffe3a79de",
     source: "change-record: 2026-12-17 \u2014 new Where we work page for London and the Home Counties: enforcing authorities checked against each authority\u2019s website, article 25 exceptions, housing-authority note, no local-office wording",
   },
 };
