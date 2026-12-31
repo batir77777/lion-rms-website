@@ -54,6 +54,9 @@ export const COMPANY_INFO_PATH = "/company-information";
  */
 export const LION_DIGITAL_URL = "https://www.liondigital.solutions";
 
+/** The Lion RMS company page on LinkedIn, linked from the footer. */
+export const LINKEDIN_COMPANY_URL = "https://www.linkedin.com/company/lion-rms/";
+
 export const IMAGES = {
   hero: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2000&q=80",
   fireSafety: "/img/services/fire-5.jpg",
