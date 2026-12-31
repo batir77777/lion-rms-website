@@ -224,7 +224,7 @@ describe("The 404 stays out of the sitemap and out of search", () => {
       "/": ["2026-12-30", "149c5faa5e3d0991"],
       "/about": ["2026-12-25", "83e155b215ca7865"],
       "/services": ["2026-12-25", "c098af4807e969b9"],
-      "/services/fire-safety": ["2026-12-31", "ad01c9eb91849cd1"],
+      "/services/fire-safety": ["2026-12-31", "6455e47f8cf3984f"],
       // Date moved 2026-12-17: new title, description, credentials, engagement steps, FAQs and links, now including Where we work.
       "/services/fire-safety-consultancy": ["2026-12-25", "994739727ed7f2cd"],
       // Dates and hashes moved 2026-12-17 on these five pages: an explainer video was added to each (six-video library).
@@ -239,10 +239,10 @@ describe("The 404 stays out of the sitemap and out of search", () => {
       "/services/health-safety-training": ["2026-12-30", "eda0caf0cbefc008"],
       "/services/compliance-support": ["2026-12-25", "3499f3c7e21214db"],
       "/sectors": ["2026-12-16", "878117a38343b150"],
-      "/sectors/residential-blocks-hmos": ["2026-12-15", "727bd7516771b8de"],
-      "/sectors/offices-commercial-workplaces": ["2026-07-29", "56c7a96c0cb09ede"],
-      "/sectors/education": ["2026-07-29", "77edd9a0f3ff2985"],
-      "/sectors/industrial-warehousing": ["2026-10-31", "56e58074daa542c0"],
+      "/sectors/residential-blocks-hmos": ["2026-12-31", "4ffea7e4af9a722e"],
+      "/sectors/offices-commercial-workplaces": ["2026-12-31", "8458e3fe4d2ac999"],
+      "/sectors/education": ["2026-12-31", "b43b9de6d11ce8e4"],
+      "/sectors/industrial-warehousing": ["2026-12-31", "dccb519258b8b4bb"],
       "/case-studies": ["2026-11-01", "fecf91b86d877597"],
       "/case-studies/residential-portfolio-fire-risk-assessment": ["2026-11-01", "38a4f6449e5f1d9f"],
       "/case-studies/mixed-use-fire-strategy-change-of-use": ["2026-11-01", "48fe82f23d106530"],

@@ -345,8 +345,8 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   // visible content is unchanged. All nine hashes are from a real-font Linux CI run.
   "/services/fire-safety": {
     lastModified: "2026-12-31",
-    contentHash: "ad01c9eb91849cd1",
-    source: "0af6b97 \u2014 platform panel added",
+    contentHash: "6455e47f8cf3984f",
+    source: "db624fd \u2014 lists the new e-bike battery guide",
   },
   "/services/fire-safety-consultancy": {
     lastModified: "2026-12-25",
@@ -431,24 +431,24 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
     source: "4367fa8 \u2014 Who we help moved here from the homepage",
   },
   "/sectors/residential-blocks-hmos": {
-    lastModified: "2026-12-15",
-    contentHash: "727bd7516771b8de",
-    source: "b495010 \u2014 Legionella Risk Assessment added to the relevant services links",
+    lastModified: "2026-12-31",
+    contentHash: "4ffea7e4af9a722e",
+    source: "db624fd \u2014 lists the new e-bike battery guide",
   },
   "/sectors/offices-commercial-workplaces": {
-    lastModified: "2026-07-29",
-    contentHash: "56c7a96c0cb09ede",
-    source: "1e19d62 — sector pages link related guides",
+    lastModified: "2026-12-31",
+    contentHash: "8458e3fe4d2ac999",
+    source: "db624fd \u2014 lists the new e-bike battery guide",
   },
   "/sectors/education": {
-    lastModified: "2026-07-29",
-    contentHash: "77edd9a0f3ff2985",
-    source: "1e19d62 — sector pages link related guides",
+    lastModified: "2026-12-31",
+    contentHash: "b43b9de6d11ce8e4",
+    source: "db624fd \u2014 lists the new e-bike battery guide",
   },
   "/sectors/industrial-warehousing": {
-    lastModified: "2026-10-31",
-    contentHash: "56e58074daa542c0",
-    source: "aa35f69 — sector given a page; retitled Manufacturing, Industrial & Warehousing and rewritten to lead with health and safety",
+    lastModified: "2026-12-31",
+    contentHash: "dccb519258b8b4bb",
+    source: "db624fd \u2014 lists the new e-bike battery guide",
   },
   "/case-studies": {
     lastModified: "2026-11-01",

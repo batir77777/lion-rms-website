@@ -228,8 +228,7 @@ describe("Structured data and dates", () => {
     // "/services/compliance-support" left this list on 25 December 2026: the
     // page gained a visible panel introducing the Lion RMS platform.
     const DATES = {
-      "/sectors/offices-commercial-workplaces": "2026-07-29",
-      "/sectors/education": "2026-07-29",
+      // The two sector pages left on 31 December 2026: each lists the new e-bike battery guide.
       "/faq": "2026-08-01",
       "/check": "2026-08-01",
     };
@@ -237,7 +236,7 @@ describe("Structured data and dates", () => {
       .filter(([route, date]) => AUTHORED_PAGE_DATES[route].lastModified !== date)
       .map(([route]) => route);
     assert.deepEqual(drifted, []);
-    assert.equal(Object.keys(DATES).length, 4);
+    assert.equal(Object.keys(DATES).length, 2);
   });
 
   test("the three detail pages share one date, whatever it is", async () => {

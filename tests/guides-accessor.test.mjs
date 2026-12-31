@@ -54,10 +54,12 @@ const EXPECTED_SLUGS = [
   // what-is-a-fire-strategy, published on the director's authorisation of
   // 25 December 2026.
   "what-is-a-fire-strategy",
+  // 31 December 2026, for the director to approve in its pull request.
+  "e-bike-battery-fire-safety-flats",
 ];
 
 describe("Guides accessor layer", () => {
-  test("exposes exactly the twelve published guides", async () => {
+  test("exposes exactly the thirteen published guides", async () => {
     const { publishedGuides } = await import("../lib/guides");
     const guides = publishedGuides();
     assert.equal(guides.length, EXPECTED_SLUGS.length);
@@ -108,7 +110,8 @@ describe("Guides accessor layer", () => {
     // Assessment content, and fire-safety no longer covers it. Count drops
     // from 6 to 5; the guide reappears below under its new service.
     const fireSafety = getGuidesForService("fire-safety");
-    assert.equal(fireSafety.length, 5);
+    // Six again from 31 December 2026: e-bike-battery-fire-safety-flats.
+    assert.equal(fireSafety.length, 6);
     for (const g of fireSafety) assert.ok(g.relatedServices.includes("fire-safety"));
 
     // PR 6 adds fire-compartmentation-survey-explained under the same
