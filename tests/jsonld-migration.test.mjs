@@ -126,6 +126,8 @@ before(() => {
 const ROUTES_ADDED_SINCE_PR10 = [
   // Where we work (16 December 2026, private preview, noindex): a BreadcrumbList only.
   "coverage",
+  // Starting prices, 31 December 2026.
+  "prices",
   // Lion RMS platform page (25 December 2026): BreadcrumbList, FAQPage and VideoObject.
   "compliance-platform",
   // Video guides (16 December 2026): the index and the first video's own page.

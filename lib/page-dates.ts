@@ -473,7 +473,7 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   "/prices": {
     lastModified: "2026-12-31",
     contentHash: "bcee980954f4f121",
-    source: "Starting prices set by the director, 31 December 2026 — lib/prices.ts",
+    source: "change-record: 2026-12-31 — new page, starting prices set by the director (lib/prices.ts)",
   },
   "/faq": {
     lastModified: "2026-08-01",

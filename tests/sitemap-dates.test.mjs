@@ -273,8 +273,9 @@ describe("Authored-page content hashes", () => {
   // 29 with /compliance-platform (2026-12-25).
   // 30 with /training/online-courses (2026-12-28).
   // 34 with a page for each of the four online courses (2026-12-30).
-  test("all 34 authored routes are registered", () => {
-    assert.equal(AUTHORED_ROUTES.length, 34);
+  // 35 with the prices page (2026-12-31).
+  test("all 35 authored routes are registered", () => {
+    assert.equal(AUTHORED_ROUTES.length, 35);
   });
 
   test("every recorded hash matches the page as built", () => {
