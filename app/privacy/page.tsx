@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   },
 };
 
-const LAST_UPDATED = "30 December 2026";
+const LAST_UPDATED = "31 December 2026";
 
 export default function PrivacyPage() {
   return (
@@ -82,6 +82,7 @@ export default function PrivacyPage() {
               <li><strong>Business data:</strong> company name, job title, premises address</li>
               <li><strong>Enquiry data:</strong> the content of messages you send us via our contact form or email, the page of this website you used the form from and, if you came to the form from one of our free templates, a tag that says which one</li>
               <li><strong>Self-check data:</strong> if you ask for your Free Compliance Self-Check result to be emailed to you, your email address, your score and the questions you answered &ldquo;no&rdquo; to</li>
+              <li><strong>Checklist emails data:</strong> if you ask for our emails on a free download page, your email address, your company name if you give it, the page you were on and the words you agreed to</li>
               <li><strong>Order data:</strong> if you buy training online, your name, email address, invoice address, what you bought and, if you buy for a business, its name. You type your card details on a page run by Stripe, and we never see your card number</li>
               <li><strong>Technical data:</strong> when you visit this website, our hosting provider, Vercel, processes your IP address and browser details in its server logs so that pages can be delivered and the site kept secure. We do not use this to identify you</li>
               <li><strong>Communication data:</strong> records of emails and calls between us</li>
@@ -96,6 +97,7 @@ export default function PrivacyPage() {
               <li>When you fill in our contact form</li>
               <li>When you email or call us directly</li>
               <li>When you ask for your Free Compliance Self-Check result to be emailed to you</li>
+              <li>When you ask for our checklist emails on a free download page</li>
               <li>When you buy training on our training web app, learn.lionrms.uk</li>
               <li>Automatically when you visit our website (hosting server logs only; see section 10)</li>
               <li>When we carry out a site visit or assessment and you provide us with information</li>
@@ -119,6 +121,7 @@ export default function PrivacyPage() {
                   ["Sending you a quote or proposal", "Contract / Legitimate interests"],
                   ["Maintaining a record of assessments carried out", "Legal obligation / Legitimate interests"],
                   ["Sending service-related updates (non-marketing)", "Legitimate interests"],
+                  ["Sending you new checklists, safety tips and news about our services and training, if you asked for them", "Consent"],
                   ["Understanding how our pages perform in Google search (aggregate Search Console data)", "Legitimate interests"],
                   ["Complying with legal or regulatory obligations", "Legal obligation"],
                 ].map(([purpose, basis]) => (
@@ -139,14 +142,17 @@ export default function PrivacyPage() {
               We will only send you marketing communications if you have given us your explicit consent, or if you are an existing client and the communication relates to similar services (&ldquo;soft opt-in&rdquo; under PECR).
             </p>
             <p className="mt-3">
-              You can opt out at any time by emailing <a href={SITE.emailHref} className="text-teal-700 underline underline-offset-2 hover:text-teal-800">{SITE.email}</a> or clicking the unsubscribe link in any marketing email.
+              The free download pages have an optional box where you can ask for new checklists, safety tips and news about our services and training. We only add you if you tick the box, and you can download everything without it.
+            </p>
+            <p className="mt-3">
+              You can opt out at any time by replying to the email, by emailing <a href={SITE.emailHref} className="text-teal-700 underline underline-offset-2 hover:text-teal-800">{SITE.email}</a>.
             </p>
           </Section>
 
           <Section title="6. Who we share your data with">
             <p>We do not sell your personal data. We may share it with:</p>
             <ul className="mt-3 space-y-1.5 list-disc pl-5">
-              <li><strong>Service providers:</strong> email tools, website hosting (Vercel) and form processing (Formspree), which handles what you send through our contact form and the self-check email option</li>
+              <li><strong>Service providers:</strong> email tools, website hosting (Vercel) and form processing (Formspree), which handles what you send through our contact form, the self-check email option and the checklist emails box</li>
               <li><strong>Stripe:</strong> takes card payments for online training orders. It receives your card details, your email address and what you bought, and also uses some of these for its own legal duties and to prevent fraud</li>
               <li><strong>Professional advisors:</strong> accountants, insurers, legal advisors where necessary</li>
               <li><strong>Regulators or authorities:</strong> where required by law (e.g. HSE, local fire authority)</li>
@@ -173,6 +179,7 @@ export default function PrivacyPage() {
               <tbody className="divide-y divide-slate-100">
                 {[
                   ["Enquiries, contact form and self-check submissions that do not lead to a contract", "Only as long as needed to reply and deal with any follow-up (see the note below)"],
+                  ["Checklist emails", "Until you ask us to stop. We then keep only your email address, so that we do not email you again by mistake"],
                   ["Client records and assessment reports", "7 years from end of contract"],
                   ["Invoices and financial records", "6 years from the end of the financial year they relate to (HMRC requirement), longer where the law requires"],
                   ["Online training orders that were paid", "7 years from payment"],

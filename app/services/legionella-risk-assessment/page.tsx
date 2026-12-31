@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import ServiceHero from "@/components/ServiceHero";
 import EnquiryBand from "@/components/EnquiryBand";
+import PriceNote from "@/components/PriceNote";
 import AtAGlance from "@/components/AtAGlance";
 import Reveal from "@/components/Reveal";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
@@ -33,7 +34,7 @@ import { DEFAULT_OG_IMAGE, buildFaqPageSchema, buildVideoObjectSchema } from "@/
  * scheme or trade-body membership, sampling or laboratory services,
  * temperature-monitoring programmes, flushing, disinfection, descaling, tank
  * cleaning or any remedial or water-treatment work, cooling-tower or
- * evaporative-system assessment, or any price or turnaround time.
+ * evaporative-system assessment, or any turnaround time. The starting price comes from lib/prices.ts.
  *
  * Before publication the director confirms: the insurance position and the
  * service scope in the list above.
@@ -266,6 +267,8 @@ export default function LegionellaRiskAssessmentPage() {
             </div>
           </div>
 
+          <PriceNote id="legionella" />
+
           {/* Who */}
           <div id="who-it-is-for" className="scroll-mt-28">
             <div className="mb-6 max-w-2xl">
@@ -408,7 +411,7 @@ export default function LegionellaRiskAssessmentPage() {
       <EnquiryBand
         id="enquiry"
         heading="Ask about a Legionella risk assessment"
-        body="Tell us about the property or premises and its water system and we will confirm what the assessment involves. Prices are provided on enquiry."
+        body="Tell us about the property or premises and its water system and we will confirm what the assessment involves. You see the price before you decide."
         href={ENQUIRY_HREF}
         label="Request a Legionella risk assessment"
       />

@@ -97,6 +97,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/about",
     "/case-studies",
     "/faq",
+    "/prices",
     "/sectors",
     "/check",
     "/contact",

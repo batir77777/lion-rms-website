@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import ServiceHero from "@/components/ServiceHero";
 import EnquiryBand from "@/components/EnquiryBand";
+import PriceNote from "@/components/PriceNote";
 import ProcessSteps from "@/components/ProcessSteps";
 import Reveal from "@/components/Reveal";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
@@ -237,6 +238,8 @@ export default async function ServiceDetailPage({
               ))}
             </div>
           )}
+
+          {(cat.slug === "fire-safety" || cat.slug === "health-safety") && <PriceNote id={cat.slug === "fire-safety" ? "fire" : "health-safety"} />}
 
           {/* Opt-in "how an engagement works" block. Only a category that declares `approach` renders it. */}
           {cat.approach && (

@@ -33,6 +33,8 @@ export interface DownloadNextSteps {
   /** Contact-form preset for the panel's enquiry link (must exist in ContactForm). */
   enquiryService: "fire-risk-assessment" | "legionella-risk-assessment" | "iosh-managing-safely" | "training";
   enquiryLabel: string;
+  /** Which starting price to show under the panel (lib/prices.ts). */
+  priceId: "fire" | "health-safety" | "legionella";
 }
 
 const FRA: NextStep = {
@@ -73,6 +75,7 @@ export const DOWNLOAD_NEXT_STEPS: Record<string, DownloadNextSteps> = {
     lead: "If a fault, a recurring false alarm or a change to the building has made you doubt the arrangements, a competent assessor can look at the whole picture.",
     steps: [FRA, CONSULT, CHECK],
     enquiryService: "fire-risk-assessment",
+    priceId: "fire",
     enquiryLabel: "Enquire about a fire risk assessment",
   },
   "fire-drill-record": {
@@ -80,6 +83,7 @@ export const DOWNLOAD_NEXT_STEPS: Record<string, DownloadNextSteps> = {
     lead: "Drills test the procedure; the fire risk assessment is where the procedure, the people at risk and the building are judged together.",
     steps: [FRA, FIRE_TRAINING, CHECK],
     enquiryService: "fire-risk-assessment",
+    priceId: "fire",
     enquiryLabel: "Enquire about a fire risk assessment",
   },
   "monthly-emergency-lighting-test-record": {
@@ -87,6 +91,7 @@ export const DOWNLOAD_NEXT_STEPS: Record<string, DownloadNextSteps> = {
     lead: "Whether the escape routes are adequately lit is a judgement made in the fire risk assessment, not by the test log.",
     steps: [FRA, CONSULT, CHECK],
     enquiryService: "fire-risk-assessment",
+    priceId: "fire",
     enquiryLabel: "Enquire about a fire risk assessment",
   },
   "fire-safety-logbook-maintenance-tracker": {
@@ -94,6 +99,7 @@ export const DOWNLOAD_NEXT_STEPS: Record<string, DownloadNextSteps> = {
     lead: "If the logbook is up to date but the fire risk assessment is not, the records are answering the wrong question.",
     steps: [FRA, CONSULT, CHECK],
     enquiryService: "fire-risk-assessment",
+    priceId: "fire",
     enquiryLabel: "Enquire about a fire risk assessment",
   },
   "fire-safety-checklist": {
@@ -101,6 +107,7 @@ export const DOWNLOAD_NEXT_STEPS: Record<string, DownloadNextSteps> = {
     lead: "A checklist is a useful start. If the premises, the people using them or the use of the building have changed, the assessment needs to follow.",
     steps: [FRA, CONSULT, CHECK],
     enquiryService: "fire-risk-assessment",
+    priceId: "fire",
     enquiryLabel: "Enquire about a fire risk assessment",
   },
   "fire-door-visual-inspection-checklist": {
@@ -116,6 +123,7 @@ export const DOWNLOAD_NEXT_STEPS: Record<string, DownloadNextSteps> = {
       FRA,
     ],
     enquiryService: "fire-risk-assessment",
+    priceId: "fire",
     enquiryLabel: "Enquire about a fire risk assessment",
   },
   "workplace-health-safety-inspection-checklist": {
@@ -142,6 +150,7 @@ export const DOWNLOAD_NEXT_STEPS: Record<string, DownloadNextSteps> = {
       },
     ],
     enquiryService: "training",
+    priceId: "health-safety",
     enquiryLabel: "Ask about health and safety support",
   },
   "legionella-record-sheets": {
@@ -156,7 +165,7 @@ export const DOWNLOAD_NEXT_STEPS: Record<string, DownloadNextSteps> = {
       },
       {
         title: "Do the people doing the checks understand them?",
-        text: "Online Legionella awareness training for people who help to look after hot and cold water in offices, shops and similar buildings.",
+        text: "Online Legionella awareness training for people who help to look after hot and cold water in a building.",
         href: "/training/online-courses/legionella-awareness-training",
         cta: "Legionella awareness training",
       },
@@ -168,6 +177,7 @@ export const DOWNLOAD_NEXT_STEPS: Record<string, DownloadNextSteps> = {
       },
     ],
     enquiryService: "legionella-risk-assessment",
+    priceId: "legionella",
     enquiryLabel: "Enquire about a legionella risk assessment",
   },
 };
