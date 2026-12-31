@@ -178,6 +178,9 @@ const ROUTES_ADDED_SINCE_PR10 = [
   "news/tata-steel-blast-furnace-gas-prosecution-december-2026",
   // 25 December 2026: published on the director's authorisation.
   "guides/what-is-a-fire-strategy",
+  // 31 December 2026: battery safety guide and its download.
+  "guides/e-bike-battery-fire-safety-flats",
+  "downloads/e-bike-battery-safety-pack",
 ];
 const CONTENT_CHANGED_SINCE_PR10 = new Set([
   "services/fire-safety → Service",

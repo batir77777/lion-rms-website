@@ -54,10 +54,12 @@ const EXPECTED_SLUGS = [
   // what-is-a-fire-strategy, published on the director's authorisation of
   // 25 December 2026.
   "what-is-a-fire-strategy",
+  // 31 December 2026, for the director to approve in its pull request.
+  "e-bike-battery-fire-safety-flats",
 ];
 
 describe("Guides accessor layer", () => {
-  test("exposes exactly the twelve published guides", async () => {
+  test("exposes exactly the thirteen published guides", async () => {
     const { publishedGuides } = await import("../lib/guides");
     const guides = publishedGuides();
     assert.equal(guides.length, EXPECTED_SLUGS.length);
