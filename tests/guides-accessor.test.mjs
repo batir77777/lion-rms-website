@@ -110,7 +110,8 @@ describe("Guides accessor layer", () => {
     // Assessment content, and fire-safety no longer covers it. Count drops
     // from 6 to 5; the guide reappears below under its new service.
     const fireSafety = getGuidesForService("fire-safety");
-    assert.equal(fireSafety.length, 5);
+    // Six again from 31 December 2026: e-bike-battery-fire-safety-flats.
+    assert.equal(fireSafety.length, 6);
     for (const g of fireSafety) assert.ok(g.relatedServices.includes("fire-safety"));
 
     // PR 6 adds fire-compartmentation-survey-explained under the same

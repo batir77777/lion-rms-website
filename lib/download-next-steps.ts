@@ -156,7 +156,16 @@ export const DOWNLOAD_NEXT_STEPS: Record<string, DownloadNextSteps> = {
   "e-bike-battery-safety-pack": {
     heading: "House rules tell people what to do. The assessment decides whether they are the right rules.",
     lead: "Where bikes are stored and charged, and how that affects the way out, is judged in the fire risk assessment for the building.",
-    steps: [FRA, CONSULT, CHECK],
+    steps: [
+      {
+        title: "Does your fire risk assessment cover e-bikes?",
+        text: "The Fire Safety Order requires the responsible person to carry out and keep up to date a suitable and sufficient fire risk assessment, which is what the house rules should follow.",
+        href: "/services/fire-safety#fire-risk-assessments",
+        cta: "Fire risk assessments",
+      },
+      CONSULT,
+      CHECK,
+    ],
     enquiryService: "fire-risk-assessment",
     priceId: "fire",
     enquiryLabel: "Enquire about a fire risk assessment",
