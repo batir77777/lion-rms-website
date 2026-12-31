@@ -346,7 +346,7 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   "/services/fire-safety": {
     lastModified: "2026-12-31",
     contentHash: "6455e47f8cf3984f",
-    source: "change-record: 2026-12-31 \u2014 lists the new e-bike battery guide",
+    source: "db624fd \u2014 lists the new e-bike battery guide",
   },
   "/services/fire-safety-consultancy": {
     lastModified: "2026-12-25",
@@ -433,22 +433,22 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   "/sectors/residential-blocks-hmos": {
     lastModified: "2026-12-31",
     contentHash: "4ffea7e4af9a722e",
-    source: "change-record: 2026-12-31 \u2014 lists the new e-bike battery guide",
+    source: "db624fd \u2014 lists the new e-bike battery guide",
   },
   "/sectors/offices-commercial-workplaces": {
     lastModified: "2026-12-31",
     contentHash: "8458e3fe4d2ac999",
-    source: "change-record: 2026-12-31 \u2014 lists the new e-bike battery guide",
+    source: "db624fd \u2014 lists the new e-bike battery guide",
   },
   "/sectors/education": {
     lastModified: "2026-12-31",
     contentHash: "b43b9de6d11ce8e4",
-    source: "change-record: 2026-12-31 \u2014 lists the new e-bike battery guide",
+    source: "db624fd \u2014 lists the new e-bike battery guide",
   },
   "/sectors/industrial-warehousing": {
     lastModified: "2026-12-31",
     contentHash: "dccb519258b8b4bb",
-    source: "change-record: 2026-12-31 \u2014 lists the new e-bike battery guide",
+    source: "db624fd \u2014 lists the new e-bike battery guide",
   },
   "/case-studies": {
     lastModified: "2026-11-01",
