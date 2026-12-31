@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import ChecklistEmails from "@/components/ChecklistEmails";
 import DownloadNextSteps from "@/components/DownloadNextSteps";
+import PriceNote from "@/components/PriceNote";
 import { DOWNLOAD_NEXT_STEPS } from "@/lib/download-next-steps";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -427,6 +429,14 @@ export default async function DownloadRoute({
         {!withdrawn && DOWNLOAD_NEXT_STEPS[item.slug] && (
           <DownloadNextSteps data={DOWNLOAD_NEXT_STEPS[item.slug]} slug={item.slug} />
         )}
+
+        {!withdrawn && DOWNLOAD_NEXT_STEPS[item.slug]?.priceId && (
+          <div className="print:hidden">
+            <PriceNote id={DOWNLOAD_NEXT_STEPS[item.slug].priceId} />
+          </div>
+        )}
+
+        {!withdrawn && <ChecklistEmails resource={item.title} />}
 
         <Reveal>
           <div>

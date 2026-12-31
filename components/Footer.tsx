@@ -133,6 +133,9 @@ export default function Footer() {
               <Link href="/coverage" className="block font-semibold text-teal-400 transition hover:text-teal-300">
                 Where we work &rarr;
               </Link>
+              <Link href="/prices" className="block font-semibold text-teal-400 transition hover:text-teal-300">
+                Our prices &rarr;
+              </Link>
               <Link href="/sectors" className="block font-semibold text-teal-400 transition hover:text-teal-300">
                 Sectors we serve &rarr;
               </Link>

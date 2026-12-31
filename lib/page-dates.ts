@@ -344,7 +344,7 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
   // components renumber webpack chunk ids in their Flight payload, and their
   // visible content is unchanged. All nine hashes are from a real-font Linux CI run.
   "/services/fire-safety": {
-    lastModified: "2026-12-25",
+    lastModified: "2026-12-31",
     contentHash: "bfeffc29d1d4036c",
     source: "0af6b97 \u2014 platform panel added",
   },
@@ -359,7 +359,7 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
     source: "e7ed63d \u2014 an explainer video added: What is a fire strategy?",
   },
   "/services/health-safety": {
-    lastModified: "2026-12-25",
+    lastModified: "2026-12-31",
     contentHash: "c499e10c16fa8c1b",
     source: "0af6b97 \u2014 platform panel added",
   },
@@ -416,7 +416,7 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
     source: "920b5b9 — described for all kinds of workplaces, lists of limits replaced with one question on fit",
   },
   "/services/legionella-risk-assessment": {
-    lastModified: "2026-12-30",
+    lastModified: "2026-12-31",
     contentHash: "5ce8f8639819fde0",
     source: "8991d08 — link to the online Legionella awareness course added",
   },
@@ -469,6 +469,11 @@ export const AUTHORED_PAGE_DATES: Record<string, PageDate> = {
     lastModified: "2026-11-01",
     contentHash: "20a2f80080c9dfa0",
     source: "601ba29 \u2014 unverified testimonials removed from case-study detail pages",
+  },
+  "/prices": {
+    lastModified: "2026-12-31",
+    contentHash: "0000000000000000",
+    source: "Starting prices set by the director, 31 December 2026 — lib/prices.ts",
   },
   "/faq": {
     lastModified: "2026-08-01",
