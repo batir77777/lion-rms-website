@@ -589,8 +589,10 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     // service is for and where, in words people search. The description names
     // the assessor's membership (a fact already shown on the page) and nothing
     // the site cannot support — no scheme, no response time, no guarantee.
-    metaTitle: "Fire Safety Consultancy London and Home Counties",
-    metaDescription: "Fire safety consultant in London and the Home Counties: PAS 79 fire risk assessments, training and advice for landlords, duty holders and Responsible Persons.",
+    // 1 January 2027: "consultant" is the word people search for, and the
+    // starting price is the one on /prices. Batir approved this wording.
+    metaTitle: "Fire Safety Consultant in London & Home Counties",
+    metaDescription: "Fire safety consultant in London and the Home Counties. Fire risk assessments from £245 plus VAT, with clear advice for landlords and managing agents.",
     showCredentials: true,
     short: "Fire safety advice and support for buildings already in use — fire risk assessments, training, and day-to-day guidance for landlords, duty holders and Responsible Persons.",
     // Reused verbatim from the sentence that used to introduce this content on
