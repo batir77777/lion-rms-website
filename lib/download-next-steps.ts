@@ -72,7 +72,7 @@ const CHECK: NextStep = {
 export const DOWNLOAD_NEXT_STEPS: Record<string, DownloadNextSteps> = {
   "weekly-fire-alarm-test-record": {
     heading: "A record shows the test happened. It does not show the system is right.",
-    lead: "If a fault, a recurring false alarm or a change to the building has made you doubt the arrangements, a competent assessor can look at the whole picture.",
+    lead: "If a fault, a recurring false alarm or a change to the building has made you doubt the arrangements, a competent assessor can look at the whole picture. Lion RMS carries out fire risk assessments in London and the Home Counties, including for landlords and managing agents.",
     steps: [FRA, CONSULT, CHECK],
     enquiryService: "fire-risk-assessment",
     priceId: "fire",
@@ -80,7 +80,7 @@ export const DOWNLOAD_NEXT_STEPS: Record<string, DownloadNextSteps> = {
   },
   "fire-drill-record": {
     heading: "A drill record shows people got out. It does not show the plan is right.",
-    lead: "Drills test the procedure; the fire risk assessment is where the procedure, the people at risk and the building are judged together.",
+    lead: "Drills test the procedure; the fire risk assessment is where the procedure, the people at risk and the building are judged together. Lion RMS carries out fire risk assessments in London and the Home Counties, for offices, residential blocks and other premises.",
     steps: [FRA, FIRE_TRAINING, CHECK],
     enquiryService: "fire-risk-assessment",
     priceId: "fire",
@@ -128,7 +128,7 @@ export const DOWNLOAD_NEXT_STEPS: Record<string, DownloadNextSteps> = {
   },
   "workplace-health-safety-inspection-checklist": {
     heading: "An inspection finds hazards. It does not replace a risk assessment, or training for the people running it.",
-    lead: "Three things commonly follow a workplace inspection: a proper health and safety review, a separate assessment of the water systems, and managers who understand their responsibilities.",
+    lead: "Three things commonly follow a workplace inspection: a proper health and safety review, a separate assessment of the water systems, and managers who understand their responsibilities. Lion RMS helps businesses in London and the Home Counties with health and safety risk assessments and audits.",
     steps: [
       {
         title: "Health and safety consultancy",
