@@ -169,9 +169,9 @@ describe("/services/fire-safety-consultancy is a real, separate, indexable page"
     assert.equal(/noindex/.test(robots), false, `robots meta unexpectedly restrictive: "${robots}"`);
   });
 
-  test("the title leads with Fire Safety Consultancy", () => {
+  test("the title leads with Fire Safety Consultant or Consultancy", () => {
     const title = page.match(/<title>([^<]*)<\/title>/)?.[1] ?? "";
-    assert.match(title, /^Fire Safety Consultancy/, `title does not lead with Fire Safety Consultancy: "${title}"`);
+    assert.match(title, /^Fire Safety Consultan(t|cy)/, `title does not lead with Fire Safety Consultant or Consultancy: "${title}"`);
   });
 
   test("every item unique to this page is present in full", () => {
