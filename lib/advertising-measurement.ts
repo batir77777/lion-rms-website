@@ -30,6 +30,7 @@ export function readAdvertisingChoice(): Choice | null {
         typeof value.expires === "number" && value.expires > Date.now()) {
       return value.choice;
     }
+    window.localStorage.removeItem(KEY);
     return null;
   } catch { return sessionChoice; }
 }
@@ -39,7 +40,7 @@ function stopPixel() {
   const w = pixelWindow();
   // If the SDK is still downloading, discard queued measurements on withdrawal.
   if (w.oaiq === queued && queued?.q) queued.q.length = 0;
-  w.oaiq?.("consent", false);
+  try { w.oaiq?.("consent", false); } catch { /* still remove known cookies */ }
   // Also remove known first-party measurement cookies if the SDK is not loaded.
   for (const name of ["__oppref", "__obref"]) {
     if (document.cookie.split(";").some((cookie) => cookie.trim().startsWith(name + "="))) {
@@ -83,8 +84,13 @@ export function setAdvertisingChoice(choice: Choice) {
   try {
     window.localStorage.setItem(KEY, JSON.stringify({ choice, expires: Date.now() + MAX_AGE }));
     sessionChoice = null;
-  } catch { /* browser storage unavailable: choice applies to this page session only */ }
-  syncAdvertisingPixel();
+  } catch {
+    // If saving a denial fails, also try to remove any previously stored allowance.
+    if (choice === "deny") {
+      try { window.localStorage.removeItem(KEY); } catch { /* choice remains denied for this page */ }
+    }
+  }
+  try { syncAdvertisingPixel(); } catch { /* the consent choice is still effective for future events */ }
   window.dispatchEvent(new Event(CONSENT_CHANGE));
 }
 
