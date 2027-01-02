@@ -1,9 +1,5 @@
-// The privacy policy says the site sets no cookies, stores nothing on the visitor's
-// device and runs no analytics. This ties that statement to the code: if anyone adds
-// a cookie, browser storage, an analytics script or a tracking pixel, this fails until
-// the policy (app/privacy/page.tsx, sections 2, 3, 8 and 10) has been revisited and the
-// director has approved the change. It does not decide what is allowed; it makes the
-// two stay in step.
+// Director-approved change 2 January 2027: optional OpenAI measurement is the only
+// allowed tracking integration. Keep the existing guard for all other code.
 
 import { test, describe } from "node:test";
 import assert from "node:assert/strict";
@@ -24,12 +20,13 @@ function sourceFiles(dir) {
 }
 
 const SOURCES = ["app", "components", "lib"].flatMap(sourceFiles);
-const TRACKING = /document\.cookie|localStorage|sessionStorage|indexedDB|gtag\(|googletagmanager|google-analytics|@vercel\/analytics|@vercel\/speed-insights|plausible|fbq\(|connect\.facebook|hotjar|clarity\.ms|matomo/i;
+const TRACKING = /document\.cookie|localStorage|sessionStorage|indexedDB|gtag\(|googletagmanager|google-analytics|@vercel\/analytics|@vercel\/speed-insights|plausible|fbq\(|connect\.facebook|hotjar|clarity\.ms|matomo|oaiq|bzrcdn\\.openai\\.com|bzr\\.openai\\.com/i;
 
 describe("Privacy policy matches what the site does", () => {
-  test("no source file sets a cookie, uses browser storage or loads an analytics or tracking script", () => {
+  test("no unauthorised storage or tracking code outside the dedicated consent module", () => {
     const hits = [];
     for (const rel of SOURCES) {
+      if (rel.replaceAll(path.sep, "/") === "lib/advertising-measurement.ts") continue;
       const text = fs.readFileSync(path.join(root, rel), "utf8");
       // Comments that explain why we do not do this are fine.
       const code = text.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
@@ -59,9 +56,14 @@ describe("Privacy policy matches what the site does", () => {
     assert.ok(!/book a call or demo/i.test(src), "the policy still mentions a booking system");
   });
 
-  test("the policy says what is true: no cookies, Search Console only, Formspree and Vercel named", () => {
+  test("the policy discloses optional advertising measurement and existing providers", () => {
     const src = fs.readFileSync(path.join(root, "app/privacy/page.tsx"), "utf8");
-    assert.match(src, /does not set cookies/);
+    assert.match(src, /only if you choose Allow measurement/);
+    assert.match(src, /__oppref/);
+    assert.match(src, /__obref/);
+    assert.match(src, /180 days/);
+    assert.match(src, /withdraw consent/);
+    assert.match(src, /OpenAI/);
     assert.match(src, /Google Search Console/);
     assert.match(src, /Formspree/);
     assert.match(src, /Vercel/);
