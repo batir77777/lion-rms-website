@@ -3,6 +3,7 @@
 import { useSearchParams } from "next/navigation";
 import { useRef, useState } from "react";
 import { SITE } from "@/lib/site";
+import { measureSuccessfulEnquiry } from "@/lib/advertising-measurement";
 
 /*
  * Presets that `?service=` may select. A value absent from this map is
@@ -103,6 +104,7 @@ export default function ContactForm() {
         body: new FormData(form),
       });
       if (res.ok) {
+        if (!String(new FormData(form).get("_gotcha") || "")) measureSuccessfulEnquiry();
         setState("success");
         setFieldErrors({});
         setTouched({});

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import AdvertisingConsent from "@/components/AdvertisingConsent";
 import Logo from "@/components/Logo";
 import { NAV, SITE, CREDENTIALS, COMPANY_INFO_PATH, COVERAGE_FULL, CTA_PRIMARY_LABEL, CTA_SECONDARY_LABEL, CTA_SECONDARY_HREF, FOOTER_SERVICE_LINKS, LINKEDIN_COMPANY_URL, LION_DIGITAL_URL } from "@/lib/site";
 import { KNOWLEDGE_SECTIONS } from "@/components/KnowledgeCentreNav";
@@ -213,6 +214,8 @@ export default function Footer() {
             <Link href="/privacy" className="text-sm text-slate-400 transition hover:text-white">
               Privacy Policy — how we handle your data
             </Link>
+            <span className="text-slate-700" aria-hidden>&middot;</span>
+            <AdvertisingConsent />
             <span className="text-slate-700" aria-hidden>&middot;</span>
             <p className="text-sm text-slate-400">
               MIFireE &middot; CMIOSH Chartered
