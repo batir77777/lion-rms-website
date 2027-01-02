@@ -155,7 +155,7 @@ export default function PrivacyPage() {
             <p>We do not sell your personal data. We may share it with:</p>
             <ul className="mt-3 space-y-1.5 list-disc pl-5">
               <li><strong>Service providers:</strong> email tools, website hosting (Vercel) and form processing (Formspree), which handles what you send through our contact form, the self-check email option and the checklist emails box</li>
-              <li><strong>OpenAI:</strong> if you consent, receives optional advertising measurement information to match successful enquiries to advertising. See <a href="https://openai.com/policies/privacy-policy/" className="text-teal-700 underline">OpenAI’s privacy policy</a>.</li>
+              <li><strong>OpenAI:</strong> if you consent, receives optional advertising measurement information to match successful enquiries to advertising and measure and improve its advertising services. Lion RMS and OpenAI generally act as independent data controllers for this information; for restricted processing OpenAI acts as our processor. See <a href="https://openai.com/policies/privacy-policy/" className="text-teal-700 underline">OpenAI’s privacy policy</a> and <a href="https://openai.com/policies/ad-tools-dpa/" className="text-teal-700 underline">Ad Tools Data Processing Addendum</a>.</li>
               <li><strong>Stripe:</strong> takes card payments for online training orders. It receives your card details, your email address and what you bought, and also uses some of these for its own legal duties and to prevent fraud</li>
               <li><strong>Professional advisors:</strong> accountants, insurers, legal advisors where necessary</li>
               <li><strong>Regulators or authorities:</strong> where required by law (e.g. HSE, local fire authority)</li>
@@ -167,7 +167,7 @@ export default function PrivacyPage() {
 
           <Section title="7. International transfers">
             <p>
-              Some of our service providers are based outside the UK. Where data is transferred outside the UK, we ensure appropriate safeguards are in place in accordance with UK GDPR Article 46 (e.g. Standard Contractual Clauses or adequacy decisions).
+              Some of our service providers are based outside the UK. Where data is transferred outside the UK, we use applicable safeguards (for example, Standard Contractual Clauses or adequacy decisions). The OpenAI Ad Tools Data Processing Addendum includes the UK transfer terms for eligible advertising data sent to OpenAI in the US.
             </p>
           </Section>
 
@@ -226,7 +226,7 @@ export default function PrivacyPage() {
               We use a small browser-storage entry to remember your advertising measurement choice for up to 180 days. Optional OpenAI advertising measurement loads only if you choose Allow measurement. If you decline, the advertising pixel is not loaded; you can still use the entire website.
             </p>
             <p className="mt-3">
-              When you allow measurement, the OpenAI pixel sets first-party cookies named <code>__oppref</code> (ad-click reference, 30 days) and <code>__obref</code> (random browser reference, 365 days). Supported contact identifiers may be hashed in the browser for matching. We use this for advertising measurement and opt the enquiry event out of future user-level personalisation. OpenAI’s retention of received event data is separate from browser cookie lifetimes.
+              When you allow measurement, the OpenAI pixel sets first-party cookies named <code>__oppref</code> (ad-click reference, 30 days) and <code>__obref</code> (random browser reference, 365 days). Supported contact identifiers may be hashed in the browser for matching. We use this for advertising measurement and opt the enquiry event out of future user-level personalisation. OpenAI’s retention of received event data is separate from browser cookie lifetimes and is governed by its agreement and applicable data protection law. We will retain advertising reports only as needed to evaluate and account for our campaigns.
             </p>
             <p className="mt-3">
               You may withdraw consent at any time using the Advertising cookie settings button in the footer. This stops further measurement and removes the measurement cookies; it does not undo processing that occurred before withdrawal.
