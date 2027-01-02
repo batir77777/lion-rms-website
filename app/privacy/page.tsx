@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   },
 };
 
-const LAST_UPDATED = "31 December 2026";
+const LAST_UPDATED = "2 January 2027";
 
 export default function PrivacyPage() {
   return (
@@ -85,6 +85,7 @@ export default function PrivacyPage() {
               <li><strong>Checklist emails data:</strong> if you ask for our emails on a free download page, your email address, your company name if you give it, the page you were on and the words you agreed to</li>
               <li><strong>Order data:</strong> if you buy training online, your name, email address, invoice address, what you bought and, if you buy for a business, its name. You type your card details on a page run by Stripe, and we never see your card number</li>
               <li><strong>Technical data:</strong> when you visit this website, our hosting provider, Vercel, processes your IP address and browser details in its server logs so that pages can be delivered and the site kept secure. We do not use this to identify you</li>
+              <li><strong>Optional advertising measurement:</strong> if you allow it, OpenAI receives an ad-click identifier, browser reference, event details (such as a successful enquiry), technical information and, when supported, hashed contact identifiers. We do not intentionally send enquiry messages or assessment contents to OpenAI.</li>
               <li><strong>Communication data:</strong> records of emails and calls between us</li>
             </ul>
             <p className="mt-3">
@@ -99,7 +100,7 @@ export default function PrivacyPage() {
               <li>When you ask for your Free Compliance Self-Check result to be emailed to you</li>
               <li>When you ask for our checklist emails on a free download page</li>
               <li>When you buy training on our training web app, learn.lionrms.uk</li>
-              <li>Automatically when you visit our website (hosting server logs only; see section 10)</li>
+              <li>Automatically through hosting server logs and, only with your permission, optional advertising measurement (see section 10)</li>
               <li>When we carry out a site visit or assessment and you provide us with information</li>
             </ul>
           </Section>
@@ -123,6 +124,7 @@ export default function PrivacyPage() {
                   ["Sending service-related updates (non-marketing)", "Legitimate interests"],
                   ["Sending you new checklists, safety tips and news about our services and training, if you asked for them", "Consent"],
                   ["Understanding how our pages perform in Google search (aggregate Search Console data)", "Legitimate interests"],
+                  ["Measuring which ChatGPT ads lead to a successful enquiry", "Consent"],
                   ["Complying with legal or regulatory obligations", "Legal obligation"],
                 ].map(([purpose, basis]) => (
                   <tr key={purpose}>
@@ -153,12 +155,13 @@ export default function PrivacyPage() {
             <p>We do not sell your personal data. We may share it with:</p>
             <ul className="mt-3 space-y-1.5 list-disc pl-5">
               <li><strong>Service providers:</strong> email tools, website hosting (Vercel) and form processing (Formspree), which handles what you send through our contact form, the self-check email option and the checklist emails box</li>
+              <li><strong>OpenAI:</strong> if you consent, receives optional advertising measurement information to match successful enquiries to advertising. See <a href="https://openai.com/policies/privacy-policy/" className="text-teal-700 underline">OpenAI’s privacy policy</a>.</li>
               <li><strong>Stripe:</strong> takes card payments for online training orders. It receives your card details, your email address and what you bought, and also uses some of these for its own legal duties and to prevent fraud</li>
               <li><strong>Professional advisors:</strong> accountants, insurers, legal advisors where necessary</li>
               <li><strong>Regulators or authorities:</strong> where required by law (e.g. HSE, local fire authority)</li>
             </ul>
             <p className="mt-3">
-              All third-party processors are required to handle your data securely and only for the purposes we specify.
+              Where a provider acts as our processor, we require it to handle your data securely and in accordance with our instructions. Some providers also process data under their own privacy policies.
             </p>
           </Section>
 
@@ -186,6 +189,7 @@ export default function PrivacyPage() {
                   ["Online training orders that were started but not paid", "Up to about 30 days"],
                   ["Email correspondence with clients", "7 years"],
                   ["Search Console performance data (aggregate, held by Google)", "16 months, as set by Google"],
+                  ["Advertising measurement cookies", "Ad-click reference: 30 days; browser reference: 365 days; both removed on withdrawal. Consent preference: up to 180 days."],
                   ["Website server logs (held by Vercel)", "A short period set by Vercel, typically between one hour and a few days"],
                 ].map(([type, period]) => (
                   <tr key={type}>
@@ -219,7 +223,13 @@ export default function PrivacyPage() {
 
           <Section title="10. Cookies and similar technologies">
             <p>
-              This website does not set cookies and does not store anything on your device. We do not use analytics or advertising cookies, tracking pixels or tag managers, so there is no cookie banner.
+              We use a small browser-storage entry to remember your advertising measurement choice for up to 180 days. Optional OpenAI advertising measurement loads only if you choose Allow measurement. If you decline, the advertising pixel is not loaded; you can still use the entire website.
+            </p>
+            <p className="mt-3">
+              When you allow measurement, the OpenAI pixel sets first-party cookies named <code>__oppref</code> (ad-click reference, 30 days) and <code>__obref</code> (random browser reference, 365 days). Supported contact identifiers may be hashed in the browser for matching. We use this for advertising measurement and opt the enquiry event out of future user-level personalisation. OpenAI’s retention of received event data is separate from browser cookie lifetimes.
+            </p>
+            <p className="mt-3">
+              You may withdraw consent at any time using the Advertising cookie settings button in the footer. This stops further measurement and removes the measurement cookies; it does not undo processing that occurred before withdrawal.
             </p>
             <p className="mt-3">
               We use Google Search Console, which shows us aggregated information about how our pages appear and are clicked in Google search. That information does not identify you.
