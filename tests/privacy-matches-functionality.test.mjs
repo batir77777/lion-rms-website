@@ -20,7 +20,7 @@ function sourceFiles(dir) {
 }
 
 const SOURCES = ["app", "components", "lib"].flatMap(sourceFiles);
-const TRACKING = /document\.cookie|localStorage|sessionStorage|indexedDB|gtag\(|googletagmanager|google-analytics|@vercel\/analytics|@vercel\/speed-insights|plausible|fbq\(|connect\.facebook|hotjar|clarity\.ms|matomo|oaiq|bzrcdn\\.openai\\.com|bzr\\.openai\\.com/i;
+const TRACKING = /document\.cookie|localStorage|sessionStorage|indexedDB|gtag\(|googletagmanager|google-analytics|@vercel\/analytics|@vercel\/speed-insights|plausible|fbq\(|connect\.facebook|hotjar|clarity\.ms|matomo|oaiq|bzrcdn\.openai\.com|bzr\.openai\.com/i;
 
 describe("Privacy policy matches what the site does", () => {
   test("no unauthorised storage or tracking code outside the dedicated consent module", () => {
