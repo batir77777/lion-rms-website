@@ -11,6 +11,7 @@ async function setup(hostname = "www.lionrms.uk", initial = null) {
     localStorage: {
       getItem: () => stored,
       setItem: (_, value) => { stored = value; },
+      removeItem: () => { stored = null; },
     },
     dispatchEvent() {},
   };
@@ -63,6 +64,7 @@ test("expired or invalid consent, and preview hosts, do not load SDK", async () 
   const a = await setup("www.lionrms.uk", JSON.stringify({ choice: "allow", expires: Date.now()-1 }));
   a.api.syncAdvertisingPixel();
   assert.equal(a.scripts.length, 0);
+  assert.equal(window.localStorage.getItem("lionrms-ads-consent-v1"), null);
   const b = await setup("preview.vercel.app");
   b.api.setAdvertisingChoice("allow");
   b.api.measureSuccessfulEnquiry();
@@ -75,6 +77,7 @@ test("storage error cannot override a denial with an earlier saved allowance", a
   window.localStorage.setItem = () => { throw Error("blocked"); };
   api.setAdvertisingChoice("deny");
   assert.equal(api.readAdvertisingChoice(), "deny");
+  assert.equal(window.localStorage.getItem("lionrms-ads-consent-v1"), null);
   api.measureSuccessfulEnquiry();
   assert.deepEqual(commands(), [["consent", false]]);
 });
